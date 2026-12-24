@@ -1,0 +1,22 @@
+version: "2"
+
+linters:
+  # standard：errcheck、govet、ineffassign、staticcheck、unused
+  default: standard
+  enable:
+    - bodyclose     # HTTP 响应体未关闭
+    - errorlint     # 错误比较与断言未使用 errors.Is / errors.As
+    - gocritic      # 常见的可疑写法
+    - noctx         # 发起 HTTP 请求或执行 SQL 时未传 context
+    - rowserrcheck  # 未检查 sql.Rows.Err
+    - sqlclosecheck # sql.Rows / sql.Stmt 未关闭
+    - unconvert     # 多余的类型转换
+
+formatters:
+  enable:
+    - gofmt
+    - goimports
+  settings:
+    goimports:
+      local-prefixes:
+        - folio

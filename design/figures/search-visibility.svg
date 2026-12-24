@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="286" viewBox="0 0 800 286" role="img" aria-labelledby="title desc">
+  <title id="title">同一篇公开笔记，链接先能打开，标题稍后才能搜到</title>
+  <desc id="desc">从左向右表示先后顺序。MySQL 提交后链接可读。消息经过 Kafka，搜索组写入 ES，直到索引刷新后才能搜到标题。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0L10 5L0 10L3 5Z" fill="#365f85"/>
+    </marker>
+    <g id="paper" stroke="#385266" stroke-width="1.7">
+      <path d="M-21-25Q-7-26 9-25L21-13L20 25Q1 24-21 25Z" fill="#fff"/>
+      <path d="M9-25V-13H21" fill="#deedfc"/>
+      <path d="M-13-11H2M-13 7H12M-13 15H4" stroke="#7996ad"/>
+      <path d="M-13-2H11" stroke="#f4c566" stroke-width="5"/>
+    </g>
+    <g id="mail" fill="#ebe5fd" stroke="#635981" stroke-width="1.7">
+      <path d="M-20-13Q2-14 20-13L19 13H-20Z"/>
+      <path d="M-19-12L0 2L19-12M-19 12L-6-2M19 12L6-2" fill="none"/>
+    </g>
+    <g id="lens" fill="none" stroke="#385266" stroke-width="2.5">
+      <circle cx="-3" cy="-3" r="10"/>
+      <path d="M4 4L13 13" stroke-width="4"/>
+    </g>
+    <g id="tick" fill="#fff" stroke="#16745f" stroke-width="2">
+      <circle r="11"/>
+      <path d="M-5 0L-1 4L6-4" fill="none"/>
+    </g>
+  </defs>
+  <rect width="800" height="286" fill="#fff"/>
+  <g font-family="Droid Sans Fallback,sans-serif" font-size="16" text-anchor="middle" fill="#263c48" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(151 42)">
+      <path d="M-41-22V16Q-20 29 1 16V-22Z" fill="#dfedfc" stroke="#385266" stroke-width="1.6"/>
+      <ellipse cx="-20" cy="-22" rx="21" ry="7" fill="white" stroke="#385266" stroke-width="1.6"/>
+      <path d="M-41-10Q-21 3 1-10M-41 3Q-21 16 1 3" fill="none" stroke="#385266" stroke-width="1.6"/>
+      <use href="#paper" x="16" y="2"/>
+      <use href="#mail" x="36" y="14"/>
+    </g>
+    <g transform="translate(340 42)">
+      <path d="M-72-19Q0-21 72-19L71 19Q0 21-72 19Z" fill="#f4f2ff" stroke="#9489ae" stroke-width="1.6"/>
+      <use href="#mail" x="-47" opacity=".4"/><use href="#mail"/>
+      <path d="M29 0H61" fill="none" stroke="#635981" stroke-width="2" marker-end="url(#arrow)"/>
+    </g>
+    <g transform="translate(528 42)">
+      <path d="M-37-26H5L15-15V24H-37Z" fill="#e2edfa" stroke="#56758f" stroke-width="1.6"/>
+      <path d="M-29-22H12L25-10V28H-29Z" fill="#eff6ff" stroke="#56758f" stroke-width="1.6"/>
+      <use href="#paper" x="1" y="2"/>
+      <use href="#tick" x="24" y="17"/>
+    </g>
+    <g transform="translate(700 42)">
+      <use href="#paper" x="-6"/>
+      <circle cx="13" cy="5" r="16" fill="#d9f1e5" stroke="#16745f" stroke-width="2"/>
+      <path d="M24 17L36 29" stroke="#16745f" stroke-width="5"/>
+      <path d="M4 5H22" stroke="#f4c566" stroke-width="6"/>
+    </g>
+    <g font-weight="bold">
+      <text x="151" y="95">发布事务提交</text>
+      <text x="340" y="95">消息转发到 Kafka</text>
+      <text x="528" y="95">搜索组写入 ES</text>
+      <text x="700" y="95">索引刷新</text>
+    </g>
+    <path d="M100 118Q423 117 785 118" stroke="#365f85" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+    <text x="51" y="123" fill="#51697d">时间</text>
+    <path d="M151 118V272M340 118V272M528 118V272M700 118V272" stroke="#a0b7c9" stroke-dasharray="5 6" stroke-width="1.4" fill="none"/>
+    <g stroke="#365f85" stroke-width="2" fill="#fff">
+      <circle cx="151" cy="118" r="5"/><circle cx="340" cy="118" r="5"/>
+      <circle cx="528" cy="118" r="5"/><circle cx="700" cy="118" r="5"/>
+    </g>
+    <g transform="translate(27 170) rotate(-40)" fill="none" stroke="#385266" stroke-width="2.3">
+      <rect x="-17" y="-6" width="19" height="12" rx="6"/><rect x="-2" y="-6" width="19" height="12" rx="6"/>
+      <path d="M-7 0H7" stroke="#fff" stroke-width="6"/><path d="M-7 0H7"/>
+    </g>
+    <use href="#lens" x="27" y="241"/>
+    <text x="88" y="176" font-weight="bold">打开链接</text>
+    <text x="88" y="247" font-weight="bold">搜索标题</text>
+    <path d="M151 146Q473 145 780 146L779 194Q467 195 151 194Z" fill="#d9f1e5" stroke="#629b88" stroke-width="1.6"/>
+    <use href="#tick" x="176" y="170"/>
+    <text x="198" y="176" text-anchor="start" fill="#146d59" font-weight="bold">可以阅读</text>
+    <path d="M151 217Q427 216 700 217V265Q430 266 151 265Z" fill="#fff3dd" stroke="#b07846" stroke-width="1.6" stroke-dasharray="6 4"/>
+    <path d="M528 217V265" stroke="#b07846" stroke-width="1.5" stroke-dasharray="5 4"/>
+    <text x="340" y="247" fill="#8f4c21">还没搜到，等待写入索引</text>
+    <text x="614" y="247" fill="#8f4c21">已写入，仍搜不到</text>
+    <path d="M700 217Q738 216 780 217L779 265H700Z" fill="#d9f1e5" stroke="#629b88" stroke-width="1.6"/>
+    <text x="740" y="247" fill="#146d59" font-weight="bold">能搜到</text>
+  </g>
+</svg>

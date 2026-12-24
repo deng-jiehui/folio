@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 444" width="800" height="444" role="img" aria-labelledby="title desc">
+  <title id="title">从热门榜的四个 ID 取回三张首页卡片</title>
+  <desc id="desc">沿榜单顺序批量读 Redis。A 和 C 命中详情，B 和 D 一起查 MySQL。B 已撤下，D 回填 Redis。游客看到 A、C、D，下一页从 D 之后继续。</desc>
+  <defs>
+    <marker id="blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10L3 5Z" fill="#365f85"/></marker>
+    <marker id="green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10L3 5Z" fill="#16745f"/></marker>
+    <g id="db" stroke="#385266" stroke-width="1.6">
+      <path d="M-17-12V13C-17 21 17 21 17 13V-12Z"/>
+      <ellipse cy="-12" rx="17" ry="6" fill="#fff"/>
+      <path d="M-17-4C-17 4 17 4 17-4M-17 5C-17 13 17 13 17 5" fill="none"/>
+    </g>
+    <g id="slot">
+      <path d="M-33-17Q0-18 33-17L32 17Q-1 18-33 17Z" fill="#dfedfc" stroke="#496e90" stroke-width="1.5"/>
+      <path d="M0 29V65" fill="none" stroke="#365f85" stroke-width="1.8" marker-end="url(#blue)"/>
+    </g>
+    <g id="sheet" stroke="#385266" stroke-width="1.6">
+      <path d="M-37-22Q-6-23 24-22L37-9L36 22Q1 23-37 22Z"/>
+      <path d="M24-22V-9H37" fill="white"/>
+      <path d="M-1-6H16M-1 2H24M-1 10H17" fill="none" stroke="#668291"/>
+    </g>
+    <g id="miss">
+      <path d="M-41-21Q-3-22 41-21L40 21Q0 22-41 21Z" fill="#fff5e6" stroke="#b07846" stroke-width="1.6" stroke-dasharray="5 4"/>
+      <text y="6" fill="#94491e" font-size="16">未命中</text>
+      <path d="M0 28V91" stroke="#365f85" fill="none" stroke-width="1.9" marker-end="url(#blue)"/>
+    </g>
+    <g id="hit">
+      <use href="#sheet" fill="#d9f1e5"/>
+      <path d="M0 29V216" stroke="#16745f" stroke-width="1.9" marker-end="url(#green)"/>
+      <text x="12" y="126" text-anchor="start" fill="#146d59" font-size="15">复用</text>
+    </g>
+    <g id="card" stroke="#385266" stroke-width="1.55">
+      <path d="M-57-35Q0-36 57-35L56 35Q1 36-57 35Z" fill="white"/>
+      <path d="M-46-24H-11V9H-46Z" fill="#d9f1e5" stroke="none"/>
+      <path d="M-2-17H44M-2-7H31M-2 4H39" fill="none" stroke="#7391a3" stroke-width="2"/>
+      <circle cx="-40" cy="21" r="6" fill="#dfedfc" stroke="#64839b"/>
+      <path d="M-28 21H2" stroke="#7391a3"/>
+      <path d="M37 26C18 14 35 11 37 17C41 10 56 15 37 26Z" stroke="#c7644f" fill="#ffebe4"/>
+    </g>
+  </defs>
+  <rect width="800" height="444" fill="white"/>
+  <g font-family="Droid Sans Fallback,sans-serif" text-anchor="middle" font-size="17" fill="#263c48" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M152 11Q424 9 697 11L696 67Q425 69 152 67Z" stroke="#597896" stroke-width="1.6" fill="#f5f9ff"/>
+    <path d="M152 100Q428 98 698 100L696 171Q424 173 152 171Z" stroke="#8cb4a7" stroke-width="1.55" fill="#f3faf6"/>
+    <path d="M152 219Q425 217 697 219L696 306Q421 308 152 306Z" stroke="#a2b5c5" stroke-width="1.5" fill="#f5f9fc"/>
+    <path d="M11 337Q414 335 788 337" fill="none" stroke="#a9bdcc" stroke-width="1.5" stroke-dasharray="5 6"/>
+    <use href="#db" x="30" y="39" fill="#dfedfc"/>
+    <use href="#db" x="30" y="136" fill="#d9f1e5"/>
+    <use href="#db" x="30" y="259" fill="#dfedfc"/>
+    <g text-anchor="start" font-size="16">
+      <text x="59" y="35" font-weight="bold">Redis</text><text x="59" y="56">热门榜</text>
+      <text x="59" y="132" font-weight="bold">Redis</text><text x="59" y="153">详情缓存</text>
+      <text x="59" y="255" font-weight="bold">MySQL</text><text x="59" y="276">发布表</text>
+      <text x="22" y="393" font-weight="bold">游客看到的</text><text x="22" y="417">首页卡片</text>
+    </g>
+    <g fill="#51697d" font-size="15">
+      <text x="285" y="88">按 ID 批量读详情</text>
+      <text x="425" y="200">批量查库</text>
+      <text x="743" y="45">下一页</text>
+    </g>
+    <path d="M704 15V63" stroke="#ae5f35" stroke-width="2"/>
+    <use href="#slot" x="215" y="39"/><use href="#slot" x="355" y="39"/>
+    <use href="#slot" x="495" y="39"/><use href="#slot" x="635" y="39"/>
+    <g font-weight="bold" fill="#295987">
+      <text x="215" y="45">A</text><text x="355" y="45">B</text><text x="495" y="45">C</text><text x="635" y="45">D</text>
+    </g>
+    <use href="#hit" x="215" y="136"/><use href="#miss" x="355" y="136"/>
+    <use href="#hit" x="495" y="136"/><use href="#miss" x="635" y="136"/>
+    <text x="197" y="142">A</text><text x="477" y="142">C</text>
+    <use href="#sheet" x="355" y="257" fill="#ffdfd4" opacity=".55" stroke-dasharray="5 4"/>
+    <text x="337" y="263" fill="#9d5024">B</text>
+    <text x="355" y="299" font-size="15" fill="#9d5024">已撤下</text>
+    <use href="#sheet" x="635" y="257" fill="#dfeafb"/>
+    <text x="617" y="263">D</text>
+    <path d="M635 286V352" fill="none" stroke="#365f85" stroke-width="1.9" marker-end="url(#blue)"/>
+    <path d="M679 257H738Q751 257 751 244V165" fill="none" stroke="#16745f" stroke-width="1.9" marker-end="url(#green)"/>
+    <use href="#sheet" x="751" y="136" fill="#d9f1e5"/>
+    <text x="733" y="142">D</text><text x="725" y="209" fill="#146d59" font-size="15">回填</text>
+    <use href="#card" x="215" y="395"/><use href="#card" x="495" y="395"/><use href="#card" x="635" y="395"/>
+    <text x="187" y="394">A</text><text x="467" y="394">C</text><text x="607" y="394">D</text>
+    <g fill="none" stroke="#365f85" stroke-width="1.8" marker-end="url(#blue)">
+      <path d="M280 395H430"/><path d="M557 395H573"/>
+    </g>
+    <text x="355" y="382" fill="#9d5024" font-size="15">跳过 B</text>
+  </g>
+</svg>

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="247" viewBox="0 0 800 247" role="img" aria-labelledby="title">
+  <title id="title">同一消息被领取两次。消息 ID 不变，确认时只认最近一次领取的凭证。</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10L3 5Z" fill="#385266"/></marker>
+  </defs>
+  <rect width="800" height="247" fill="white"/>
+  <g font-family="Droid Sans Fallback,sans-serif" font-size="16" fill="#22384e" text-anchor="middle">
+  <text x="192" y="26" font-size="18" fill="#263c48" text-anchor="middle" font-weight="bold">首次领取</text>
+  <path d="M10 44q181 -2 363 0l-1 79q-182 2 -362 -1Z" fill="#f3f7fa" stroke="#385266" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="translate(49 83)">
+  <path d="M-19 -13L19 -14L18 13L-19 14ZM-19 -13L0 3L19 -14" fill="#fff" stroke="#385266" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="82" y="89" font-size="18" fill="#263c48" text-anchor="start" font-weight="bold">消息 M</text>
+  <path d="M186 60q81 -2 163 0l-1 46q-82 2 -162 -1Z" fill="#daedfc" stroke="#385266" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="267.5" y="89.12" font-size="18" fill="#263c48" text-anchor="middle" font-weight="bold">凭证 A</text>
+  <path d="M175 45v76" fill="none" stroke="#889dac" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+  <text x="605" y="26" font-size="18" fill="#263c48" text-anchor="middle" font-weight="bold">租约到期，重新领取</text>
+  <path d="M423 44q181 -2 363 0l-1 79q-182 2 -362 -1Z" fill="#f3f7fa" stroke="#385266" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="translate(462 83)">
+  <path d="M-19 -13L19 -14L18 13L-19 14ZM-19 -13L0 3L19 -14" fill="#fff" stroke="#385266" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="495" y="89" font-size="18" fill="#263c48" text-anchor="start" font-weight="bold">消息 M</text>
+  <path d="M599 60q81 -2 163 0l-1 46q-82 2 -162 -1Z" fill="#ebe3ff" stroke="#385266" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="680.5" y="89.12" font-size="18" fill="#263c48" text-anchor="middle" font-weight="bold">凭证 B</text>
+  <path d="M588 45v76" fill="none" stroke="#889dac" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 4"/>
+  <path d="M379 83H416" fill="none" stroke="#385266" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M14 143H785" fill="none" stroke="#a3b7c4" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5"/>
+  <g transform="translate(27 161)" opacity=".47" stroke-dasharray="5 4">
+  <path d="M0 0q65 -2 130 0l-1 48q-65 2 -129 -1Z" fill="#daedfc" stroke="#385266" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="92" y="191" font-size="16" fill="#51697d" text-anchor="middle">旧凭证 A</text>
+  <path d="M164 185H199" fill="none" stroke="#385266" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <text x="285" y="182" font-size="17" fill="#914527" text-anchor="middle" font-weight="bold">与 B 不符</text>
+  <text x="285" y="211" font-size="16" fill="#263c48" text-anchor="middle">更新 0 行</text>
+  <path d="M431 161q65 -2 131 0l-1 48q-66 2 -130 -1Z" fill="#ebe3ff" stroke="#385266" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="496.5" y="190.44" font-size="16" fill="#263c48" text-anchor="middle">新凭证 B</text>
+  <path d="M570 185H607" fill="none" stroke="#385266" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <text x="692" y="182" font-size="17" fill="#146d59" text-anchor="middle" font-weight="bold">与 B 匹配</text>
+  <text x="692" y="211" font-size="16" fill="#263c48" text-anchor="middle">写入发送时间</text>
+  </g>
+</svg>

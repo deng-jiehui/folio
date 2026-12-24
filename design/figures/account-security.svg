@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="325" viewBox="0 0 800 325" role="img" aria-labelledby="title">
+<title id="title">账号安全页示意。修改密码会退出所有设备，也可以只退出当前设备或单独让全部设备下线。</title>
+<g font-family="Droid Sans Fallback,sans-serif" font-size="15" fill="#22384e" stroke-linejoin="round" stroke-linecap="round">
+  <rect x="1" y="1" width="798" height="323" rx="10" fill="#fff" stroke="#bfced9"/>
+  <g transform="translate(24 14)">
+    <path d="M0 0H22V7H8V12H19V19H8V27H0Z" stroke="none" stroke-width="0" fill="#16745f"/>
+    <text x="27" y="24" font-size="29" font-weight="bold" font-family="Georgia,serif">Folio</text>
+  </g>
+  <path d="M1 55l798 0" stroke="#dce4eb" stroke-width="1" fill="none"/>
+  <path d="M125 17l0 22" stroke="#dce4eb" stroke-width="1" fill="none"/>
+  <text x="143" y="34" font-size="17" font-weight="bold">账号安全</text>
+  <circle cx="759" cy="28" r="16" fill="#d8eafa"/>
+  <text x="759" y="33" text-anchor="middle">作</text>
+  <path d="M395 81l0 220" stroke="#dce4eb" stroke-width="1" fill="none"/>
+  <text x="32" y="98" font-size="19" font-weight="bold">修改密码</text>
+  <text x="32" y="125" fill="#607488">修改后，请使用新密码重新登录。</text>
+  <rect x="32" y="141" width="330" height="38" rx="6" fill="#f7f9fb" stroke="#cfdae3"/>
+  <g transform="translate(54 160) scale(1)">
+    <path d="M-6 -1H6V8H-6ZM-4 -1V-4A4 4 0 0 1 4 -4V-1M0 3V4" stroke="#607488" stroke-width="1.55" fill="none"/>
+  </g>
+  <text x="76" y="166" fill="#607488">当前密码</text>
+  <rect x="32" y="192" width="330" height="38" rx="6" fill="#f7f9fb" stroke="#cfdae3"/>
+  <g transform="translate(54 211) scale(1)">
+    <path d="M-6 -1H6V8H-6ZM-4 -1V-4A4 4 0 0 1 4 -4V-1M0 3V4" stroke="#607488" stroke-width="1.55" fill="none"/>
+  </g>
+  <text x="76" y="217" fill="#607488">新密码</text>
+  <rect x="32" y="251" width="330" height="40" rx="6" fill="#146d59"/>
+  <text x="197" y="276.25" fill="#fff" text-anchor="middle">修改密码</text>
+  <text x="429" y="98" font-size="19" font-weight="bold">登录管理</text>
+  <g transform="translate(445 136) scale(1.13)">
+    <path d="M0 -8H-8V8H0M-2 0H9M5 -4L9 0L5 4" stroke="#146d59" stroke-width="1.55" fill="none"/>
+  </g>
+  <text x="471" y="142" font-size="17" font-weight="bold">退出当前设备</text>
+  <text x="429" y="171" fill="#607488">其他设备可以继续使用。</text>
+  <rect x="638" y="120" width="126" height="36" rx="6" fill="#fff" stroke="#cfdae3"/>
+  <text x="701" y="143.25" text-anchor="middle">退出登录</text>
+  <path d="M429 195l335 0" stroke="#dce4eb" stroke-width="1" fill="none"/>
+  <g transform="translate(445 230) scale(1.12)">
+    <path d="M-4 -4a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M-8 8Q-8 2 0 2Q8 2 8 8" stroke="#146d59" stroke-width="1.55" fill="none"/>
+  </g>
+  <text x="471" y="236" font-size="17" font-weight="bold">退出所有设备</text>
+  <rect x="638" y="213" width="126" height="36" rx="6" fill="#fff" stroke="#efd2ce"/>
+  <text x="701" y="236.25" fill="#b7483f" text-anchor="middle">全端下线</text>
+  <text x="429" y="265" fill="#607488">包括当前设备。下次使用时需要重新登录。</text>
+</g>
+</svg>

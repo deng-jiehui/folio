@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="262" viewBox="0 0 800 262" role="img" aria-labelledby="title">
+  <title id="title">正文和图片都从 MinIO 读取，图片经过 Folio 检查权限后获取临时地址。</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10L3 5Z" fill="#385266"/></marker>
+  </defs>
+  <rect width="800" height="262" fill="white"/>
+  <g font-family="Droid Sans Fallback,sans-serif" font-size="16" fill="#22384e" text-anchor="middle">
+  <path d="M16 19q122 -2 245 0l-1 95q-123 2 -244 -1Z" fill="#daedfc" stroke="#385266" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="translate(54 67)">
+  <path d="M-17 -22L5 -22L17 -11L16 22L-17 21ZM5 -22V-11H17" fill="#fff" stroke="#385266" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M-10 -3H10M-10 4H7M-10 11H3" fill="none" stroke="#385266" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="92" y="57" font-size="17" fill="#263c48" text-anchor="start" font-weight="bold">详情响应</text>
+  <text x="92" y="88" font-size="16" fill="#263c48" text-anchor="start">正文临时地址</text>
+  <path d="M601 19q91 -2 182 0l-1 95q-91 2 -181 -1Z" fill="#d9f1e5" stroke="#385266" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="translate(644 66)">
+  <path d="M-25 -16V14C-25 27 25 27 25 14V-16" fill="#fff" stroke="#385266" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M-25 -16C-25 -28 25 -28 25 -16C25 -4 -25 -4 -25 -16Z" fill="#fff" stroke="#385266" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M-25 0C-25 11 25 11 25 0" fill="none" stroke="#385266" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="720" y="59" font-size="17" fill="#146d59" text-anchor="middle" font-weight="bold">MinIO</text>
+  <text x="720" y="87" font-size="16" fill="#263c48" text-anchor="middle">正文</text>
+  <path d="M16 144q122 -2 245 0l-1 95q-123 2 -244 -1Z" fill="#daedfc" stroke="#385266" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M31 172q23 -2 46 0l-1 36q-23 2 -45 -1Z" fill="#fff" stroke="#385266" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M33 205l13 -16l8 8l7 -9l13 18" fill="#d9f1e5" stroke="#385266" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="66" cy="180" r="4" fill="#ffedc6" stroke="#385266" stroke-width="1.6"/>
+  <text x="92" y="182" font-size="17" fill="#263c48" text-anchor="start" font-weight="bold">Markdown 插图</text>
+  <text x="92" y="213" font-size="16" fill="#263c48" text-anchor="start">Folio 图片地址</text>
+  <path d="M601 144q91 -2 182 0l-1 95q-91 2 -181 -1Z" fill="#d9f1e5" stroke="#385266" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="translate(644 191)">
+  <path d="M-25 -16V14C-25 27 25 27 25 14V-16" fill="#fff" stroke="#385266" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M-25 -16C-25 -28 25 -28 25 -16C25 -4 -25 -4 -25 -16Z" fill="#fff" stroke="#385266" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M-25 0C-25 11 25 11 25 0" fill="none" stroke="#385266" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="720" y="184" font-size="17" fill="#146d59" text-anchor="middle" font-weight="bold">MinIO</text>
+  <text x="720" y="212" font-size="16" fill="#263c48" text-anchor="middle">图片</text>
+  <path d="M266 67Q433 65 594 67" fill="none" stroke="#385266" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <text x="430" y="50" font-size="17" fill="#22567b" text-anchor="middle" font-weight="bold">签发临时地址</text>
+  <text x="430" y="97" font-size="16" fill="#263c48" text-anchor="middle">地址有效期 2 分钟</text>
+  <path d="M16 129H784" fill="none" stroke="#a3b7c4" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5"/>
+  <path d="M266 191H316" fill="none" stroke="#385266" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M325 145q103 -2 206 0l-1 95q-103 2 -205 -1Z" fill="#ffedc6" stroke="#385266" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="translate(355 191)">
+  <path d="M-10 -2V-10C-10 -24 10 -24 10 -10V-2" fill="none" stroke="#385266" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M-16 -3q16 -2 32 0l-1 22q-16 2 -31 -1Z" fill="#ffedc6" stroke="#385266" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="0" cy="6" r="2.7" fill="#385266" stroke="none" stroke-width="1.6"/>
+  <path d="M0 7V12" fill="none" stroke="#385266" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="388" y="184" font-size="16" fill="#263c48" text-anchor="start" font-weight="bold">检查当前权限</text>
+  <text x="388" y="212" font-size="16" fill="#263c48" text-anchor="start">签发限时地址</text>
+  <path d="M537 191H594" fill="none" stroke="#385266" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <text x="566" y="173" font-size="15" fill="#263c48" text-anchor="middle">跳转</text>
+  </g>
+</svg>

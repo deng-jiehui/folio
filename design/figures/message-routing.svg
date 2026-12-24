@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="316" viewBox="0 0 800 316" role="img" aria-labelledby="title desc">
+  <title id="title">作者把正文从 A 换成 B 后，两条消息分别发给谁</title>
+  <desc id="desc">发布事务向发件箱写两条消息。搜索组和缓存组各读一次变更消息。清理消息带着旧文件 A 的名字，最早十分钟后才转发给清理组。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10L3 5Z" fill="#385266"/></marker>
+    <g id="mail" stroke="#385266" stroke-width="1.8" stroke-linejoin="round">
+      <path d="M-21 -14Q1 -15 21 -14L20 14L-21 15Z"/>
+      <path d="M-21 -14L0 3L21 -14M-20 14L-5 0M20 14L6 -1" fill="none"/>
+    </g>
+    <g id="sheet" stroke="#385266" stroke-width="1.7" stroke-linejoin="round">
+      <path d="M-18 -24L6 -24L18 -12L17 24Q0 25 -18 23Z"/>
+      <path d="M6 -24V-12H18" fill="white"/>
+      <path d="M-11 14H10"/>
+    </g>
+    <g id="log" stroke="#385266" stroke-width="1.7" stroke-linejoin="round">
+      <path d="M-72 -23Q-10 -25 72 -23L71 23Q0 25 -72 22Z" fill="#f3f7fa"/>
+      <path d="M-31 -23L-32 22M32 -23L31 23M-61 -7L-42 -7M-61 1H-47M-61 9H-43M42 -7H62M42 1H59M42 9H56" stroke="#8ba0ad"/>
+      <use href="#mail"/>
+    </g>
+  </defs>
+  <rect width="800" height="316" fill="#fff"/>
+  <g font-family="Droid Sans Fallback,sans-serif" font-size="17" fill="#263c48" text-anchor="middle">
+    <g font-weight="bold">
+      <text x="108" y="25">MySQL 同一事务</text>
+      <text x="424" y="25">Kafka 主题</text>
+      <text x="669" y="25">各组独立处理</text>
+    </g>
+    <g stroke="#385266" stroke-width="1.8" stroke-linejoin="round">
+      <path d="M12 41Q96 39 204 41L203 301Q115 304 13 301Z" fill="#f2faf6"/>
+      <path d="M24 127Q96 125 192 127L191 286L25 287Z" fill="#fff"/>
+      <path d="M25 211Q113 209 191 210" fill="none" stroke="#abbcc4" stroke-dasharray="5 5"/>
+    </g>
+    <use href="#sheet" x="49" y="81" fill="#ffedc6" opacity=".48" stroke-dasharray="5 3"/>
+    <text x="48" y="88" opacity=".6">A</text>
+    <path d="M75 81Q106 80 137 81" fill="none" stroke="#385266" stroke-width="2" marker-end="url(#arrow)"/>
+    <text x="106" y="70" font-size="15">发布</text>
+    <use href="#sheet" x="165" y="81" fill="#d6ebfd"/><text x="164" y="88">B</text>
+    <path d="M67 127H150" stroke="white" stroke-width="5"/>
+    <text x="108" y="133" font-size="16">发件箱</text>
+    <use href="#mail" x="58" y="170" fill="#e9e3ff"/>
+    <text x="134" y="165">笔记变更</text><text x="134" y="189" fill="#57447e" font-size="16">笔记 ID</text>
+    <use href="#mail" x="58" y="249" fill="#ffedc6"/>
+    <text x="134" y="243">数据清理</text><text x="134" y="267" fill="#78531b" font-size="16">旧文件 A</text>
+    <g fill="none" stroke="#385266" stroke-width="2" stroke-linecap="round" marker-end="url(#arrow)">
+      <path d="M211 170C278 170 274 124 343 124"/>
+      <path d="M211 249Q275 248 343 249"/>
+      <path d="M504 124C550 124 529 77 576 77"/>
+      <path d="M504 124C550 124 529 170 576 170"/>
+      <path d="M504 249Q545 248 576 249"/>
+    </g>
+    <text x="271" y="110" font-size="16">即可转发</text>
+    <g stroke="#385266" stroke-width="1.8" stroke-linecap="round">
+      <circle cx="277" cy="249" r="15" fill="#ffedc6"/>
+      <path d="M277 239V249L285 254" fill="none"/>
+    </g>
+    <text x="277" y="222" font-size="16">最早 10 分钟后</text>
+    <use href="#log" x="424" y="124" fill="#e9e3ff"/>
+    <use href="#log" x="424" y="249" fill="#ffedc6"/>
+    <text x="424" y="85">folio.events</text><text x="424" y="211">folio.cleanup</text>
+    <path d="M511 206Q647 204 787 206" stroke="#adbec7" stroke-dasharray="5 5" fill="none"/>
+    <use href="#sheet" x="609" y="75" fill="#d6ebfd"/><text x="608" y="82">B</text>
+    <g stroke="#385266" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="627" cy="91" r="11" fill="#fff"/><path d="M635 99L645 109" stroke-width="3"/>
+      <g stroke-dasharray="5 3" opacity=".58" fill="#ffedc6">
+        <path d="M587 149L636 148L635 189L587 188Z"/>
+        <path d="M587 160H635"/>
+      </g>
+      <path d="M622 176L640 194M640 176L622 194" stroke="#b64e41" stroke-width="3"/>
+      <use href="#sheet" x="611" y="239" stroke-dasharray="5 3" fill="#ffedc6" opacity=".55"/>
+      <path d="M589 250H634L630 282L593 281Z" fill="#e0edf3"/>
+      <path d="M585 250H638M601 259L602 274M612 259V274M623 259L622 274"/>
+    </g>
+    <text x="610" y="180" fill="#866636">A</text><text x="610" y="246" fill="#866636">A</text>
+    <g text-anchor="start">
+      <g font-weight="bold"><text x="662" y="72">搜索组</text><text x="662" y="164">缓存组</text><text x="662" y="244">清理组</text></g>
+      <g font-size="16"><text x="662" y="96">用 B 更新索引</text><text x="662" y="188">删除旧详情</text><text x="662" y="268">核对后回收 A</text></g>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="264" viewBox="0 0 740 264" role="img" aria-labelledby="t">
+ <title id="t">修改同一篇已发布笔记的请求先锁同一条发布记录</title>
+ <defs>
+  <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10L3 5Z" fill="#3b5061"/></marker>
+  <g id="sheet" stroke="#394f60" stroke-width="1.7" stroke-linejoin="round"><path d="M-21-20L10-21L21-10L20 20L-22 19Z"/><path d="M10-21V-10H21" fill="#fff"/><path d="M-13-8H1M-14 1H12M-14 10H8"/></g>
+ </defs>
+ <rect width="740" height="264" fill="white"/>
+ <g font-family="Droid Sans Fallback,sans-serif" fill="#243945" font-size="17" text-anchor="middle">
+  <g stroke="#3b5061" stroke-width="1.8" fill="none" marker-end="url(#a)">
+   <path d="M138 42C208 42 188 114 256 114"/><path d="M138 103Q182 101 256 128"/><path d="M148 165Q182 168 256 142"/><path d="M138 226C201 225 189 156 256 156"/>
+  </g>
+  <g fill="#ffdfa3"><use href="#sheet" x="34" y="42"/><use href="#sheet" x="34" y="103"/><use href="#sheet" x="34" y="165"/></g><use href="#sheet" x="34" y="226" fill="#c0e1fd"/>
+  <text x="95" y="48">保存修改</text><text x="95" y="109">发布修改</text><text x="100" y="171" font-size="16">放弃修改稿</text><text x="95" y="232">删除整篇</text>
+  <text x="388" y="28" font-weight="bold">发布表 posts</text><text x="632" y="28" font-weight="bold">草稿表 post_drafts</text>
+  <path d="M262 103H511V166H262Z" fill="#c9e6fc"/><path d="M543 103H722V166H543Z" fill="#ffdf9b"/>
+  <g fill="none" stroke="#364d5b" stroke-width="1.8"><path d="M262 49Q389 47 511 49L510 219L262 220ZM262 103H510M262 166H510M332 49V219"/><path d="M543 103L722 102L721 166H543ZM612 103V166"/></g>
+  <text x="297" y="82">99</text><text x="297" y="141">100</text><text x="297" y="199">101</text><text x="422" y="82">其他笔记</text><text x="396" y="141">发布版</text><text x="421" y="199">其他笔记</text>
+  <g stroke="#354958" stroke-width="2.3" transform="translate(473 134)"><path d="M-11-3V-12A11 11 0 0 1 11-12V-3" fill="none"/><rect x="-17" y="-5" width="34" height="25" rx="5" fill="#ffbb6c"/><path d="M0 4V12" stroke-width="4"/></g>
+  <text x="577" y="141">100</text><text x="665" y="141">修改稿</text><text x="388" y="249" fill="#265f87">先锁住 100 这一行</text><text x="632" y="196">拿到锁后再处理修改稿</text>
+ </g>
+</svg>

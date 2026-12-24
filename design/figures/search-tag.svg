@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="325" viewBox="0 0 800 325" role="img" aria-labelledby="title">
+  <title id="title">读者从搜索结果进入 redis 标签。只按标签浏览时看到按发布时间排列的笔记。</title>
+  <rect width="800" height="325" fill="white"/>
+  <g font-family="Droid Sans Fallback,sans-serif" font-size="16" fill="#22384e" text-anchor="middle">
+  <g transform="translate(0 0)">
+  <rect x="1" y="1" width="798" height="323" rx="10" fill="#fff" stroke="#bfced9"/>
+  <path d="M1 55H799" fill="none" stroke="#dce4eb" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M22 14H44V21H30V26H41V33H30V41H22Z" fill="#16745f" stroke="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="49" y="38" text-anchor="start" font-family="Georgia,serif" font-size="29" font-weight="bold">Folio</text>
+  <text x="136" y="34" font-size="16" fill="#146d59" text-anchor="start" font-weight="bold">标签浏览</text>
+  <circle cx="766" cy="28" r="16" fill="#ffe1a9" stroke="none" stroke-width="1.6"/>
+  <text x="766" y="33" font-size="14" fill="#263c48" text-anchor="middle">A</text>
+  <rect x="27" y="76" width="114" height="38" rx="7" fill="#d9f1e5" stroke="none"/>
+  <text x="84" y="102" font-size="19" fill="#146d59" text-anchor="middle" font-weight="bold"># redis</text>
+  <text x="612" y="101" font-size="16" fill="#51697d" text-anchor="start">按发布时间倒序</text>
+  <path d="M27 130h743" fill="none" stroke="#dce4eb" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="48" cy="162" r="16" fill="#d8eafa" stroke="none" stroke-width="1.6"/>
+  <text x="48" y="167" font-size="14" fill="#263c48" text-anchor="middle">作</text>
+  <text x="75" y="168" font-size="16" fill="#263c48" text-anchor="start">作者</text>
+  <text x="169" y="168" font-size="17" fill="#263c48" text-anchor="start" font-weight="bold">如何统计每天的活跃用户</text>
+  <text x="459" y="168" font-size="15" fill="#146d59" text-anchor="start"># redis　# 数据统计</text>
+  <text x="696" y="168" font-size="15" fill="#51697d" text-anchor="start">今天</text>
+  <path d="M27 195h743" fill="none" stroke="#dce4eb" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="48" cy="227" r="16" fill="#d9f1e5" stroke="none" stroke-width="1.6"/>
+  <text x="48" y="232" font-size="14" fill="#263c48" text-anchor="middle">C</text>
+  <text x="75" y="233" font-size="16" fill="#263c48" text-anchor="start">用户 C</text>
+  <text x="169" y="233" font-size="17" fill="#263c48" text-anchor="start" font-weight="bold">分片位图的内存开销</text>
+  <text x="459" y="233" font-size="15" fill="#146d59" text-anchor="start"># redis　# 内存</text>
+  <text x="696" y="233" font-size="15" fill="#51697d" text-anchor="start">昨天</text>
+  <path d="M27 260h743" fill="none" stroke="#dce4eb" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="48" cy="292" r="16" fill="#d9f1e5" stroke="none" stroke-width="1.6"/>
+  <text x="48" y="297" font-size="14" fill="#263c48" text-anchor="middle">D</text>
+  <text x="75" y="298" font-size="16" fill="#263c48" text-anchor="start">用户 D</text>
+  <text x="169" y="298" font-size="17" fill="#263c48" text-anchor="start" font-weight="bold">分片位图与签到统计</text>
+  <text x="459" y="298" font-size="15" fill="#146d59" text-anchor="start"># redis　# 位图</text>
+  <text x="696" y="298" font-size="15" fill="#51697d" text-anchor="start">3 天前</text>
+  </g>
+  </g>
+</svg>

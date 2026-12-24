@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="330" viewBox="0 0 800 330" role="img" aria-labelledby="title">
+  <title id="title">首页卡片的数据来源。标题、摘要、标签、头像、昵称和互动总数都来自公开详情。红心和收藏图标的状态来自读者自己的互动记录。</title>
+  <defs>
+    <marker id="cache" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10L3 5Z" fill="#16745f"/></marker>
+    <marker id="viewer" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10L3 5Z" fill="#a45527"/></marker>
+    <g id="db" stroke="#385266" stroke-width="1.6">
+      <path d="M-20-14V15C-20 24 20 24 20 15V-14Z"/>
+      <ellipse cy="-14" rx="20" ry="7" fill="white"/>
+      <path d="M-20-5C-20 4 20 4 20-5M-20 5C-20 14 20 14 20 5" fill="none"/>
+    </g>
+  </defs>
+  <rect width="800" height="330" fill="white"/>
+  <g font-family="Droid Sans Fallback,sans-serif" font-size="16" fill="#263c48" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 46Q222 44 438 46L437 294Q228 296 13 294Z" fill="#fff" stroke="#385266" stroke-width="1.75"/>
+    <text x="225" y="28" text-anchor="middle" font-size="17" font-weight="bold">用户 A 看到的首页卡片</text>
+    <path d="M30 62Q117 61 197 62L196 103Q116 104 30 103Z" fill="#d9f1e5"/>
+    <circle cx="56" cy="82" r="15" fill="#d8eafa" stroke="#537994"/>
+    <text x="56" y="88" text-anchor="middle">作</text>
+    <text x="83" y="88">作者</text>
+    <path d="M30 116Q219 114 413 116L412 212Q231 214 30 212Z" fill="#d9f1e5"/>
+    <text x="43" y="145" font-size="19" font-weight="bold">用一张图理解 MySQL 联合索引</text>
+    <text x="43" y="174" font-size="15" fill="#51697d">从一条查询开始，看索引列的顺序如何影响扫描范围。</text>
+    <text x="43" y="200" font-size="15" fill="#146d59"># MySQL　 # 索引</text>
+    <g transform="translate(275 265)">
+      <circle r="17" fill="#ffedcf"/>
+      <path d="M0 8C-16-2-7-13 0-6C7-13 16-2 0 8Z" stroke="#cb5346" stroke-width="1.6" fill="#ec836f"/>
+      <rect x="24" y="-15" width="38" height="30" rx="5" fill="#d9f1e5"/>
+      <text x="43" y="6" text-anchor="middle">86</text>
+      <circle cx="80" r="17" fill="#ffedcf"/>
+      <path d="M74-8H86V8L80 3L74 8Z" fill="white" stroke="#486276" stroke-width="1.75"/>
+      <rect x="104" y="-15" width="38" height="30" rx="5" fill="#d9f1e5"/>
+      <text x="123" y="6" text-anchor="middle">32</text>
+    </g>
+    <g font-weight="bold" font-size="17">
+      <text x="554" y="92">Redis 公开详情</text>
+      <text x="554" y="229">MySQL 点赞表和收藏表</text>
+    </g>
+    <use href="#db" x="519" y="100" fill="#d9f1e5"/>
+    <use href="#db" x="519" y="237" fill="#ffedcf"/>
+    <g fill="#51697d" font-size="15">
+      <text x="554" y="119">公开内容和互动总数</text>
+      <text x="554" y="146">未命中时批量查库并回填</text>
+      <text x="554" y="255">用户 A 点过赞，未收藏</text>
+    </g>
+    <path d="M451 82H430M451 156H430M450 225H428M355 300V286M275 300V286" stroke="white" stroke-width="7"/>
+    <g fill="none" stroke="#16745f" stroke-width="1.8" marker-end="url(#cache)">
+      <path d="M491 100H465V93Q465 82 454 82H205"/>
+      <path d="M465 156H420"/>
+      <path d="M465 100V214Q465 225 454 225H329Q318 225 318 236V245"/>
+      <path d="M398 225V245"/>
+    </g>
+    <g fill="#16745f"><circle cx="465" cy="100" r="3"/><circle cx="465" cy="156" r="3"/><circle cx="398" cy="225" r="3"/></g>
+    <g fill="none" stroke="#a45527" stroke-width="1.8" marker-end="url(#viewer)">
+      <path d="M519 265V300Q519 312 507 312H286Q275 312 275 301V286"/>
+      <path d="M355 312V286"/>
+    </g>
+    <circle cx="355" cy="312" r="3" fill="#a45527"/>
+  </g>
+</svg>

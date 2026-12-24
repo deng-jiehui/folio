@@ -1,0 +1,17 @@
+flowchart TB
+    A[客户端] -->|业务请求| B[API 服务]
+    A -->|凭签名上传或下载| C[MinIO]
+    B -->|确认文件| C
+    B -->|同一事务| D[MySQL · 笔记与消息]
+    D -->|领取消息| E[后台转发任务]
+    E --> F[Kafka]
+    F -->|笔记变更| G[搜索消费组]
+    F -->|笔记变更| H[缓存消费组]
+    F -->|数据清理| K[清理消费组]
+    K -->|回收文件| C
+    G -->|更新索引| I[Elasticsearch]
+    H -->|删除缓存| J[Redis]
+    classDef store fill:#ddf1e9
+    classDef task fill:#ede8fc
+    class C,D,I,J store
+    class E,F,G,H,K task

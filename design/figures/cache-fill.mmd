@@ -1,0 +1,14 @@
+sequenceDiagram
+    participant D as 详情请求
+    participant R as Redis 公开详情
+    participant L as 首页请求
+    D->>R: 未命中
+    Note over D: 查到旧标题，开始统计互动
+    Note over D,L: 作者发布新标题，后台删除缓存
+    L->>R: 批量读取，这篇未命中
+    Note over L: 查到新标题
+    L->>R: 回填新标题
+    Note over R: 已有新版
+    D->>R: 统计完成，尝试回填旧标题
+    R-->>D: 键已存在，跳过写入
+    Note over R: 仍是新版

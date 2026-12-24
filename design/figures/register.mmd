@@ -1,0 +1,16 @@
+sequenceDiagram
+    participant R as Redis
+    participant S as 服务端
+    participant M as MySQL
+    Note over S: 收到注册请求
+    S->>M: 按邮箱预查账号
+    M-->>S: 账号不存在
+    S->>R: 校验验证码
+    Note over R: 匹配成功，删除验证码
+    R-->>S: 校验通过
+    Note over S: 用 bcrypt 计算密码哈希
+    S->>M: 插入用户，检查唯一索引
+    M-->>S: 返回新用户 ID
+    S->>M: 按 ID 回查用户
+    M-->>S: 用户资料
+    Note over S: 向客户端返回公开资料

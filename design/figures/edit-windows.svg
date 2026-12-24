@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="284" viewBox="0 0 740 284" role="img" aria-labelledby="t">
+ <title id="t">两个窗口基于版本 5 编辑，数据库只在提交请求期间持有行锁</title>
+ <defs>
+  <g id="window" stroke="#384f5e" stroke-width="1.7"><path d="M-76-32Q0-34 76-32L75 33L-76 32Z"/><path d="M-76-13H76"/><circle cx="-63" cy="-23" r="2"/><circle cx="-53" cy="-23" r="2"/></g>
+  <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10L3 5Z" fill="#3b5061"/></marker>
+ </defs>
+ <rect width="740" height="284" fill="white"/>
+ <g font-family="Droid Sans Fallback,sans-serif" fill="#263c48" font-size="17" text-anchor="middle">
+  <text x="151" y="25">10:00　打开编辑页</text><text x="396" y="25">10:06　保存新标题</text><text x="634" y="25">10:10　点击发布</text>
+  <g fill="#cde7fb"><use href="#window" x="151" y="80"/><use href="#window" x="151" y="167"/></g>
+  <use href="#window" x="396" y="80" fill="#cef1e1"/><use href="#window" x="634" y="167" fill="#ffdbcd"/>
+  <text x="151" y="96">窗口一　版本 5</text><text x="151" y="183">窗口二　版本 5</text><text x="396" y="96">保存成功，升到 6</text><text x="634" y="183" fill="#94392f">5 ≠ 6，拒绝发布</text>
+  <g fill="none" stroke="#3b5061" stroke-width="2" marker-end="url(#a)"><path d="M235 80H311"/><path d="M235 168H548"/><path d="M71 244H720"/></g>
+  <text x="389" y="153">仍显示版本 5 的旧标题</text>
+  <path d="M395 117V132M395 176V232M634 204V232" stroke="#698391" stroke-dasharray="5 4" stroke-width="1.7"/>
+  <text x="39" y="250">行锁</text><path d="M369 235H421V253H369ZM609 235H659V253H609Z" fill="#ffc574" stroke="#614f37" stroke-width="1.7"/>
+  <text x="209" y="233">编辑期间不持锁</text><text x="395" y="276">锁行，写入版本 6</text><text x="634" y="276">再次锁行，核对版本</text>
+ </g>
+</svg>

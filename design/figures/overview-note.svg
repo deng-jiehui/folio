@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="456" viewBox="0 0 800 456" role="img" aria-labelledby="title">
+ <title id="title">Folio 首页原型。最新发布下方默认选中全部，也可以按标签浏览笔记。</title>
+ <defs>
+  <g id="heart"><path d="M0 5C-12 -2 -5 -12 0 -6C5 -12 12 -2 0 5Z"/></g>
+  <path id="bookmark" d="M-5 -7H5V7L0 3L-5 7Z"/>
+  <g id="lines" stroke="#365776" stroke-width="1.5" fill="none"><path d="M0 0H25M0 7H17"/></g>
+ </defs>
+ <rect x="1" y="1" width="798" height="454" rx="10" fill="#fff" stroke="#bfced9"/>
+ <g font-family="Droid Sans Fallback,sans-serif" fill="#22384e" font-size="15">
+  <path d="M1 62H799M172 62V455M172 115H799M195 310H776" stroke="#dce4eb"/>
+  <path d="M24 18H46V25H32V30H43V37H32V45H24Z" fill="#16745f"/><text x="51" y="42" font-family="Georgia,serif" font-size="29" font-weight="bold">Folio</text>
+  <rect x="194" y="14" width="343" height="35" rx="7" fill="#f2f5f8"/><g stroke="#65788c" stroke-width="1.8" fill="none"><circle cx="215" cy="30" r="6"/><path d="M219 34L225 40"/></g><text x="237" y="37" fill="#607488">搜索笔记</text>
+  <rect x="628" y="14" width="100" height="35" rx="6" fill="#146d59"/><text x="640" y="37" fill="white">＋ 写笔记</text><circle cx="762" cy="31" r="17" fill="#ffe1a9"/><text x="754" y="37">A</text>
+  <rect x="13" y="78" width="146" height="36" rx="6" fill="#e2f4ed"/><path d="M28 96L36 89L44 96V104H28Z" fill="none" stroke="#156d58" stroke-width="2"/>
+  <text x="57" y="102" fill="#106c56" font-weight="bold">社区首页</text><text x="57" y="143">我的关注</text><path d="M27 138H43M27 132H39M27 144H35" stroke="#50697d" stroke-width="1.7"/>
+  <path d="M23 165H148" stroke="#dce4eb"/><text x="26" y="192" font-size="13" fill="#627589">个人空间</text>
+  <g stroke="#50697d" stroke-width="1.6" fill="none" stroke-linejoin="round"><path d="M29 211H42V227H29ZM32 216H39M32 221H37M28 251H43V264H28ZM31 248H40M33 255H38"/><use href="#bookmark" x="36" y="296"/><circle cx="36" cy="334" r="8"/><path d="M36 329V334L40 337M28 368H44M31 368L32 380H41L42 368M34 365H39"/></g>
+  <text x="57" y="225">已发布</text><text x="57" y="263">草稿箱</text><text x="57" y="301">我的收藏</text><text x="57" y="339">最近浏览</text><text x="57" y="377">回收站</text>
+  <text x="196" y="96" fill="#146d59" font-weight="bold" font-size="17">最新发布</text><path d="M196 114H264" stroke="#146d59" stroke-width="3"/><text x="292" y="96">近期热门</text>
+  <g transform="translate(195 129)" text-anchor="middle" font-size="14" fill="#43596d">
+   <rect width="60" height="29" rx="6" fill="#e2f4ed"/><text x="30" y="20" fill="#106c56" font-weight="bold">全部</text>
+   <g fill="#f2f5f8">
+    <rect x="70" width="75" height="29" rx="6"/><rect x="155" width="48" height="29" rx="6"/>
+    <rect x="213" width="68" height="29" rx="6"/><rect x="291" width="62" height="29" rx="6"/>
+    <rect x="363" width="71" height="29" rx="6"/><rect x="444" width="62" height="29" rx="6"/>
+    <rect x="516" width="62" height="29" rx="6"/>
+   </g>
+   <text x="107" y="20">MySQL</text><text x="179" y="20">Go</text><text x="247" y="20">Redis</text>
+   <text x="322" y="20">并发</text><text x="398" y="20">Kafka</text><text x="475" y="20">索引</text><text x="547" y="20">网络</text>
+  </g>
+  <g transform="translate(0 50)">
+  <g font-size="13" fill="#607488"><text x="272" y="147">12 分钟前</text><text x="287" y="292">1 小时前</text></g>
+  <circle cx="206" cy="142" r="11" fill="#d8eafa"/><text x="199" y="147" font-size="13">作</text><text x="225" y="147" font-size="14">作者</text>
+  <text x="195" y="180" font-size="20" font-weight="bold">用一张图理解 MySQL 联合索引</text><text x="195" y="208" fill="#52697b">从一条查询开始，看索引列的顺序如何影响扫描范围。</text>
+  <circle cx="206" cy="287" r="11" fill="#ffdfcc"/><text x="199" y="292" font-size="13">B</text><text x="225" y="292" font-size="14">用户 B</text>
+  <text x="195" y="325" font-size="20" font-weight="bold">用 Go 实现一个并发任务队列</text><text x="195" y="353" fill="#52697b">限制同时运行的任务数，并在退出前等所有任务完成。</text>
+  <g font-size="14"><g fill="#126d5a"><text x="195" y="240"># MySQL　 # 索引</text><text x="195" y="385"># Go　 # 并发</text></g>
+   <g fill="#54697a"><text x="476" y="240">86</text><text x="539" y="240">32</text><text x="476" y="385">54</text><text x="539" y="385">19</text></g></g>
+  <g stroke-width="1.6" stroke="#50697d" fill="none"><use href="#heart" x="459" y="236" fill="#ec836f" stroke="#d66352"/><use href="#bookmark" x="524" y="235"/><use href="#heart" x="459" y="381"/><use href="#bookmark" x="524" y="380" fill="#f5c476"/></g>
+  <g transform="translate(602 135)"><rect width="171" height="106" rx="6" fill="#e1effb"/><path d="M85 37V53M27 68V53H144V68M85 53V68" stroke="#365776" stroke-width="2" fill="none"/><g stroke="#365776" stroke-width="1.6"><rect x="60" y="11" width="51" height="27" rx="3" fill="#ffda91"/><path d="M76 11V38M94 11V38"/><path d="M8 68H47V93H8ZM66 68H105V93H66ZM124 68H163V93H124Z" fill="white"/></g><use href="#lines" x="15" y="77"/><use href="#lines" x="73" y="77"/><use href="#lines" x="131" y="77"/></g>
+  <g transform="translate(602 279)"><rect width="171" height="106" rx="6" fill="#e0f3e9"/><g stroke="#345769" stroke-width="1.7"><path d="M15 42H81V66H15Z" fill="#fff"/><path d="M37 42V66M59 42V66M81 54H108V20H128M108 54H128M108 54V87H128" fill="none"/><rect x="128" y="9" width="28" height="22" rx="4" fill="#ffda91"/><rect x="128" y="43" width="28" height="22" rx="4" fill="#c2ddff"/><rect x="128" y="76" width="28" height="22" rx="4" fill="#ffb9a3"/></g></g>
+  </g>
+ </g>
+</svg>

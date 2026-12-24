@@ -1,0 +1,11 @@
+sequenceDiagram
+    participant C as 客户端
+    participant A as Folio
+    participant O as MinIO
+    C->>A: 申请图片上传地址
+    A-->>C: 对象名、上传地址、图片地址
+    C->>O: 用上传地址直传　　写入临时文件
+    C->>A: 带对象名请求确认
+    A->>O: 读取临时文件
+    A->>O: 校验通过后写入正式文件
+    A-->>C: 确认成功

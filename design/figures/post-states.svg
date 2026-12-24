@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="600" viewBox="0 0 760 600" role="img" aria-labelledby="title">
+  <title id="title">同一篇笔记在草稿箱和已发布列表中的变化</title>
+  <defs>
+    <g id="tray" stroke="#384956" stroke-width="1.8" stroke-linejoin="round">
+      <path d="M-46 0L-36-27Q0-29 36-27L46 0V34H-46Z" fill="#e4e9ec"/>
+      <path d="M-40-4Q0-7 40-4" fill="none" stroke="#93a4ac"/>
+    </g>
+    <g id="front">
+      <path d="M-46 0L-18 1L-13 7H13L18 0L46-1L45 33Q0 35-45 33Z" stroke="#384956" stroke-width="1.8" stroke-linejoin="round"/>
+    </g>
+    <g id="paper" stroke="#384956" stroke-width="1.7" stroke-linejoin="round">
+      <path d="M-30 6L-29-51L16-52L30-38L29 8Z"/>
+      <path d="M16-52L16-38H30" fill="#fff"/>
+      <path d="M-19-10L18-11M-19-5H9" opacity=".55"/>
+    </g>
+    <g id="a" transform="rotate(-4)"><use href="#paper" fill="#b8e0fd"/><text y="-17" font-size="26" font-weight="bold">A</text></g>
+    <g id="b" transform="rotate(4)"><use href="#paper" fill="#ffda8b"/><text y="-17" font-size="26" font-weight="bold">B</text></g>
+    <g id="oldA" opacity=".46" stroke-dasharray="5 4"><use href="#a"/></g>
+    <g id="oldB" opacity=".46" stroke-dasharray="5 4"><use href="#b"/></g>
+    <g id="backs"><use href="#tray" x="-56"/><use href="#tray" x="56"/></g>
+    <g id="fronts">
+      <use href="#front" x="-56" fill="#fff4d9"/><use href="#front" x="56" fill="#d9f3e6"/>
+      <text x="-56" y="26">草稿箱</text><text x="56" y="26">已发布</text>
+    </g>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10L3 5Z" fill="#405769"/></marker>
+  </defs>
+  <rect width="760" height="600" fill="white"/>
+  <g font-family="Droid Sans Fallback, sans-serif" font-size="16" text-anchor="middle" fill="#253843">
+    <g transform="translate(380 65)"><use href="#backs"/><use href="#a" x="-56"/><use href="#fronts"/></g>
+    <g transform="translate(380 205)"><use href="#backs"/><use href="#oldA" x="-56"/><use href="#a" x="56"/><use href="#fronts"/></g>
+    <g transform="translate(380 345)"><use href="#backs"/><use href="#b" x="-56"/><use href="#a" x="56"/><use href="#fronts"/></g>
+    <g stroke="#405769" stroke-width="2.3" fill="none" marker-end="url(#arrow)">
+      <path d="M324 106Q327 127 389 125T436 145"/>
+      <path d="M436 246Q435 265 374 265T324 285"/>
+      <path d="M379 387V403L141 404Q129 404 129 416V469"/>
+      <path d="M380 387L380 469"/>
+      <path d="M381 387V403L619 402Q631 402 631 416V469"/>
+    </g>
+    <g font-size="18" text-anchor="start">
+      <text x="505" y="62">新建草稿 A</text>
+      <text x="460" y="131">首次发布 A</text>
+      <text x="460" y="273">编辑 A，保存为 B</text>
+      <text x="505" y="344">读者仍看到 A</text>
+    </g>
+    <g font-size="17">
+      <path d="M68 420H190V449H68ZM319 420H441V449H319ZM570 420H692V449H570Z" fill="white"/>
+      <text x="129" y="441">发布 B</text><text x="380" y="441">放弃修改稿 B</text><text x="631" y="441">删除整篇</text>
+    </g>
+    <g transform="translate(129 529)"><use href="#backs"/><use href="#oldB" x="-56"/><use href="#oldA" transform="translate(32 -9) rotate(-9)"/><use href="#b" x="70"/><use href="#fronts"/></g>
+    <g transform="translate(380 529)"><use href="#backs"/><use href="#oldB" x="-56"/><use href="#a" x="56"/><use href="#fronts"/></g>
+    <g transform="translate(631 529)"><use href="#backs"/><use href="#oldB" x="-56"/><use href="#oldA" x="56"/><use href="#fronts"/></g>
+    <text x="129" y="590">B 替换 A</text><text x="380" y="590">保留 A</text><text x="631" y="590">A 进入回收站，丢弃 B</text>
+  </g>
+</svg>

@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="355" viewBox="0 0 800 355" role="img" aria-labelledby="title">
+<title id="title">Folio 请求路径。客户端从 API 取得签名地址，直接向 MinIO 传输文件。API 访问 MySQL、Redis 和 ES。</title>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10L3 5Z" fill="#344e63"/></marker></defs>
+<rect width="800" height="355" fill="white"/>
+<g font-family="Droid Sans Fallback,sans-serif" text-anchor="middle" stroke-linecap="round" stroke-linejoin="round">
+<g transform="translate(94 93) scale(1)"><path d="M-48 -32L47 -33L48 26H-47Z" fill="#dcedfc" stroke="#344e63" stroke-width="1.8" />
+<path d="M-47 26L-57 35Q-13 38 58 35L48 26Z" fill="white" stroke="#344e63" stroke-width="1.8" />
+<path d="M-35 -19H-5V12H-35Z" fill="white" stroke="#344e63" stroke-width="1.8" />
+<path d="M6 -16h28M6 -5h24M6 6h15" fill="none" stroke="#344e63" stroke-width="1.8" />
+<path d="M-34 10l10 -15 7 8 6 -4 5 10" fill="#dbf3e6" stroke="#344e63" stroke-width="1.8" />
+</g>
+<text x="94" y="154" font-size="18" fill="#344e63" font-weight="bold">客户端</text>
+<g transform="translate(376 99) scale(1.37)"><g transform="translate(-30 -21) scale(1)"><path d="M0 1Q30 -1 60 0l-0.5 18q-30 1.8 -59 0Z" fill="#dcedfc" stroke="#344e63" stroke-width="1.55" />
+</g>
+<circle cx="-20" cy="-12" r="2.6" fill="white" stroke="#344e63" stroke-width="1.6"/><path d="M4 -12h17" fill="none" stroke="#344e63" stroke-width="1.8" />
+<g transform="translate(-30 1) scale(1)"><path d="M0 1Q30 -1 60 0l-0.5 18q-30 1.8 -59 0Z" fill="#dcedfc" stroke="#344e63" stroke-width="1.55" />
+</g>
+<circle cx="-20" cy="10" r="2.6" fill="white" stroke="#344e63" stroke-width="1.6"/><path d="M4 10h17" fill="none" stroke="#344e63" stroke-width="1.8" />
+</g>
+<text x="376" y="158" font-size="18" fill="#344e63" font-weight="bold">Folio API</text>
+<path d="M164 76Q232 74 316 76" fill="none" stroke="#344e63" stroke-width="1.9" marker-end="url(#arrow)"/>
+<text x="240" y="60" font-size="16" fill="#233c50">发布、阅读、搜索</text>
+<path d="M316 123Q232 125 164 123" fill="none" stroke="#344e63" stroke-width="1.9" marker-end="url(#arrow)"/>
+<text x="241" y="151" font-size="15" fill="#233c50">返回数据或签名地址</text>
+<g transform="translate(94 262) scale(1)"><path d="M-36 -18L-28 22Q0 36 28 22L36 -18Z" fill="#dbf3e6" stroke="#344e63" stroke-width="1.8" />
+<path d="M-36 -18C-35 -31 35 -31 36 -18C36 -5 -36 -5 -36 -18Z" fill="white" stroke="#344e63" stroke-width="1.8" />
+<g transform="translate(-7 -23) scale(0.69)"><path d="M-18 -24L7 -25L19 -13L18 24L-18 25Z" fill="white" stroke="#344e63" stroke-width="1.8" />
+<path d="M7 -24V-13H18M-10 -4h20M-10 4h20M-10 12h12" fill="none" stroke="#344e63" stroke-width="1.8" />
+</g>
+<path d="M-34 -15Q0 -4 34 -15L28 22Q0 36 -28 22Z" fill="#dbf3e6" stroke="#344e63" stroke-width="1.8" />
+</g>
+<text x="94" y="319" font-size="18" fill="#344e63" font-weight="bold">MinIO</text>
+<text x="94" y="342" font-size="15" fill="#51697d">正文和图片</text>
+<path d="M70 167V218" fill="none" stroke="#344e63" stroke-width="1.9" marker-end="url(#arrow)"/>
+<path d="M119 218V167" fill="none" stroke="#344e63" stroke-width="1.9" marker-end="url(#arrow)"/>
+<text x="206" y="198" font-size="16" fill="#51697d">上传或下载文件</text>
+<path d="M432 82Q483 38 518 38" fill="none" stroke="#344e63" stroke-width="1.9" marker-end="url(#arrow)"/>
+<path d="M433 104Q477 154 518 154" fill="none" stroke="#344e63" stroke-width="1.9" marker-end="url(#arrow)"/>
+<path d="M376 179V248Q376 276 403 276H518" fill="none" stroke="#344e63" stroke-width="1.9" marker-end="url(#arrow)"/>
+<g transform="translate(564 39) scale(1)"><path d="M-29 -17v35C-29 30 29 30 29 17v-34Z" fill="#dbf3e6" stroke="#344e63" stroke-width="1.8" />
+<path d="M-29 -17C-29 -29 29 -29 29 -17S-29 -5 -29 -17Z" fill="#f3fdf8" stroke="#344e63" stroke-width="1.8" />
+<path d="M-29 -5c0 12 58 12 58 0M-29 7c0 12 58 12 58 0" fill="none" stroke="#344e63" stroke-width="1.8" />
+</g>
+<text x="695" y="35" font-size="18" fill="#344e63" font-weight="bold">MySQL</text>
+<text x="695" y="60" font-size="15" fill="#51697d">业务数据、发件箱</text>
+<g transform="translate(564 154) scale(1)"><g transform="translate(0 14) scale(1)"><path d="M-31 0L0 -12L31 0L0 12Z" fill="#dbf3e6" stroke="#344e63" stroke-width="1.8" />
+</g>
+<g transform="translate(0 0) scale(1)"><path d="M-31 0L0 -12L31 0L0 12Z" fill="#dbf3e6" stroke="#344e63" stroke-width="1.8" />
+</g>
+<g transform="translate(0 -14) scale(1)"><path d="M-31 0L0 -12L31 0L0 12Z" fill="#dbf3e6" stroke="#344e63" stroke-width="1.8" />
+</g>
+</g>
+<text x="695" y="150" font-size="18" fill="#344e63" font-weight="bold">Redis</text>
+<text x="695" y="175" font-size="15" fill="#51697d">会话、缓存、热门榜</text>
+<g transform="translate(557 276) scale(1)"><path d="M-18 -24L7 -25L19 -13L18 24L-18 25Z" fill="#dbf3e6" stroke="#344e63" stroke-width="1.8" />
+<path d="M7 -24V-13H18M-10 -4h20M-10 4h20M-10 12h12" fill="none" stroke="#344e63" stroke-width="1.8" />
+</g>
+<circle cx="574" cy="282" r="12" fill="white" stroke="#344e63" stroke-width="1.6"/><path d="M583 291l9 9" fill="none" stroke="#344e63" stroke-width="3" />
+<text x="695" y="272" font-size="18" fill="#344e63" font-weight="bold">Elasticsearch</text>
+<text x="695" y="297" font-size="15" fill="#51697d">搜索、标签、最新发布</text>
+</g>
+</svg>

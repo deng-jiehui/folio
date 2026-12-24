@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="284" viewBox="0 0 800 284" role="img" aria-labelledby="title">
+  <title id="title">同一篇公开笔记的六个并发详情请求，缓存未命中时，同一进程可以合并笔记、作者和互动总数的查询。</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10L3 5Z" fill="#385266"/></marker>
+  </defs>
+  <rect width="800" height="284" fill="white"/>
+  <g font-family="Droid Sans Fallback,sans-serif" font-size="16" fill="#22384e" text-anchor="middle">
+  <text x="201" y="30" font-size="18" fill="#263c48" text-anchor="middle" font-weight="bold">同一个服务进程</text>
+  <g transform="translate(48 68)">
+  <circle cx="0" cy="-9" r="10" fill="#daedfc" stroke="#385266" stroke-width="1.6"/>
+  <path d="M-18 18Q-17 3 0 3Q17 3 18 18Z" fill="#daedfc" stroke="#385266" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g transform="translate(109 68)">
+  <circle cx="0" cy="-9" r="10" fill="#daedfc" stroke="#385266" stroke-width="1.6"/>
+  <path d="M-18 18Q-17 3 0 3Q17 3 18 18Z" fill="#daedfc" stroke="#385266" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g transform="translate(170 68)">
+  <circle cx="0" cy="-9" r="10" fill="#ffedc6" stroke="#385266" stroke-width="1.6"/>
+  <path d="M-18 18Q-17 3 0 3Q17 3 18 18Z" fill="#ffedc6" stroke="#385266" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g transform="translate(231 68)">
+  <circle cx="0" cy="-9" r="10" fill="#ffedc6" stroke="#385266" stroke-width="1.6"/>
+  <path d="M-18 18Q-17 3 0 3Q17 3 18 18Z" fill="#ffedc6" stroke="#385266" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g transform="translate(292 68)">
+  <circle cx="0" cy="-9" r="10" fill="#ffe3db" stroke="#385266" stroke-width="1.6"/>
+  <path d="M-18 18Q-17 3 0 3Q17 3 18 18Z" fill="#ffe3db" stroke="#385266" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g transform="translate(353 68)">
+  <circle cx="0" cy="-9" r="10" fill="#ffe3db" stroke="#385266" stroke-width="1.6"/>
+  <path d="M-18 18Q-17 3 0 3Q17 3 18 18Z" fill="#ffe3db" stroke="#385266" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <path d="M27 105q175 -2 350 0l-1 65q-175 2 -349 -1Z" fill="#daedfc" stroke="#385266" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="201" y="143" font-size="16" fill="#263c48" text-anchor="middle">同一篇笔记，共用一次查询结果</text>
+  <path d="M201 176v29" fill="none" stroke="#385266" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <g transform="translate(201 231)">
+  <path d="M-25 -16V14C-25 27 25 27 25 14V-16" fill="#d9f1e5" stroke="#385266" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M-25 -16C-25 -28 25 -28 25 -16C25 -4 -25 -4 -25 -16Z" fill="#fff" stroke="#385266" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M-25 0C-25 11 25 11 25 0" fill="none" stroke="#385266" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="201" y="276" font-size="16" fill="#146d59" text-anchor="middle" font-weight="bold">只回源 1 次</text>
+  <text x="600" y="30" font-size="18" fill="#263c48" text-anchor="middle" font-weight="bold">分到三个服务进程</text>
+  <g transform="translate(447 68)">
+  <circle cx="0" cy="-9" r="10" fill="#daedfc" stroke="#385266" stroke-width="1.6"/>
+  <path d="M-18 18Q-17 3 0 3Q17 3 18 18Z" fill="#daedfc" stroke="#385266" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g transform="translate(508 68)">
+  <circle cx="0" cy="-9" r="10" fill="#daedfc" stroke="#385266" stroke-width="1.6"/>
+  <path d="M-18 18Q-17 3 0 3Q17 3 18 18Z" fill="#daedfc" stroke="#385266" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g transform="translate(569 68)">
+  <circle cx="0" cy="-9" r="10" fill="#ffedc6" stroke="#385266" stroke-width="1.6"/>
+  <path d="M-18 18Q-17 3 0 3Q17 3 18 18Z" fill="#ffedc6" stroke="#385266" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g transform="translate(630 68)">
+  <circle cx="0" cy="-9" r="10" fill="#ffedc6" stroke="#385266" stroke-width="1.6"/>
+  <path d="M-18 18Q-17 3 0 3Q17 3 18 18Z" fill="#ffedc6" stroke="#385266" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g transform="translate(691 68)">
+  <circle cx="0" cy="-9" r="10" fill="#ffe3db" stroke="#385266" stroke-width="1.6"/>
+  <path d="M-18 18Q-17 3 0 3Q17 3 18 18Z" fill="#ffe3db" stroke="#385266" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g transform="translate(752 68)">
+  <circle cx="0" cy="-9" r="10" fill="#ffe3db" stroke="#385266" stroke-width="1.6"/>
+  <path d="M-18 18Q-17 3 0 3Q17 3 18 18Z" fill="#ffe3db" stroke="#385266" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <path d="M423 105q53 -2 107 0l-1 65q-54 2 -106 -1Z" fill="#daedfc" stroke="#385266" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="476.5" y="142.94" font-size="16" fill="#263c48" text-anchor="middle">进程 1</text>
+  <path d="M477 176v29" fill="none" stroke="#385266" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <g transform="translate(477 231)">
+  <path d="M-25 -16V14C-25 27 25 27 25 14V-16" fill="#d9f1e5" stroke="#385266" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M-25 -16C-25 -28 25 -28 25 -16C25 -4 -25 -4 -25 -16Z" fill="#fff" stroke="#385266" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M-25 0C-25 11 25 11 25 0" fill="none" stroke="#385266" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <path d="M546 105q53 -2 107 0l-1 65q-54 2 -106 -1Z" fill="#daedfc" stroke="#385266" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="599.5" y="142.94" font-size="16" fill="#263c48" text-anchor="middle">进程 2</text>
+  <path d="M600 176v29" fill="none" stroke="#385266" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <g transform="translate(600 231)">
+  <path d="M-25 -16V14C-25 27 25 27 25 14V-16" fill="#d9f1e5" stroke="#385266" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M-25 -16C-25 -28 25 -28 25 -16C25 -4 -25 -4 -25 -16Z" fill="#fff" stroke="#385266" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M-25 0C-25 11 25 11 25 0" fill="none" stroke="#385266" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <path d="M669 105q53 -2 107 0l-1 65q-54 2 -106 -1Z" fill="#daedfc" stroke="#385266" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="722.5" y="142.94" font-size="16" fill="#263c48" text-anchor="middle">进程 3</text>
+  <path d="M723 176v29" fill="none" stroke="#385266" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <g transform="translate(723 231)">
+  <path d="M-25 -16V14C-25 27 25 27 25 14V-16" fill="#d9f1e5" stroke="#385266" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M-25 -16C-25 -28 25 -28 25 -16C25 -4 -25 -4 -25 -16Z" fill="#fff" stroke="#385266" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M-25 0C-25 11 25 11 25 0" fill="none" stroke="#385266" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="603" y="276" font-size="16" fill="#146d59" text-anchor="middle" font-weight="bold">可能各回源 1 次</text>
+  <path d="M400 9V268" fill="none" stroke="#a3b7c4" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 5"/>
+  </g>
+</svg>

@@ -1,0 +1,15 @@
+flowchart TD
+    subgraph L[Redis Lua · 校验验证码]
+    direction TB
+    A[HGET 读取验证码] -->|不存在| B[验证码失效，重新获取]
+    A -->|存在| C[与输入值比较]
+    C -->|相同| D[DEL 删除整个 Hash<br/>校验通过]
+    C -->|不同| E[HINCRBY 输错次数加一]
+    E -->|不足 5 次| F[保留原到期时间<br/>允许重试]
+    E -->|达到 5 次| G[DEL 删除整个 Hash<br/>次数用完，重新获取]
+    end
+    style L fill:#fff,stroke:#647485,stroke-dasharray:6 5
+    style B fill:#fff0ce
+    style D fill:#dcf2e9
+    style F fill:#fff0ce
+    style G fill:#fff0ce

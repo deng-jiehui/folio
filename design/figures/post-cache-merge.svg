@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="420" viewBox="0 0 800 420" role="img" aria-labelledby="title">
+  <title id="title">读者 A 查到旧版，读者 B 和刚发布新版的作者先后打开详情，等待同一次回源。两位读者共用旧版，作者重查主库后看到新版。</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0L10 5L0 10L3 5Z" fill="#385266"/>
+    </marker>
+    <g id="person" stroke="#385266" stroke-width="1.7">
+      <circle cy="-11" r="11"/>
+      <path d="M-20 20Q-19 3 0 3Q19 3 20 20Z"/>
+    </g>
+    <g id="info">
+      <circle r="17" fill="#d9f1e5"/>
+      <text y="6">作</text>
+    </g>
+    <g id="counts" stroke="#385266" stroke-width="1.6">
+      <path d="M-13 11C-38-4-22-17-13-7C-5-18 11-5-13 11Z" fill="#f28771"/>
+      <path d="M7-11H24L23 11L15 6L7 11Z" fill="#ffda8b"/>
+    </g>
+    <g id="glass" stroke="#385266" stroke-width="1.7">
+      <path d="M-13-18Q-13-7-2 0Q-13 7-13 18H13Q13 7 2 0Q13-7 13-18Z" fill="#fff1ce"/>
+      <path d="M-9-11H9L0-1ZM-9 15L0 8L9 15Z" fill="#e6a340" stroke="none"/>
+      <path d="M-16-18H16M-16 18H16" stroke-width="2.5"/>
+    </g>
+    <g id="sheet" stroke="#385266" stroke-width="1.7">
+      <path d="M-28-30L14-31L28-17L27 30L-28 31Z"/>
+      <path d="M14-31V-17H28" fill="white"/>
+      <path d="M-17 14L17 13M-17 20H7" opacity=".55"/>
+    </g>
+    <g id="new">
+      <use href="#sheet" fill="#c7eedf"/>
+      <text y="5" font-weight="bold">新版</text>
+    </g>
+    <g id="old">
+      <use href="#sheet" fill="#daedfc"/>
+      <text y="5" font-weight="bold">旧版</text>
+    </g>
+    <g id="screen" stroke="#385266" stroke-width="1.7">
+      <path d="M-47-34Q0-36 47-34L46 34Q0 36-47 34Z" fill="white"/>
+      <path d="M-46-18H46" fill="none" stroke="#b5c8d5"/>
+      <path d="M-37-26h1m7 0h1m7 0h1" stroke-width="3"/>
+    </g>
+    <g id="open" stroke="#385266" stroke-width="1.8">
+      <path d="M-22-24Q0-25 22-24L21 22L-22 23Z" fill="#daedfc"/>
+      <path d="M-13-13H13M-13-4H4M-13 5H-6" stroke="#739ab5" stroke-width="3"/>
+      <path d="M3 1L28 12L18 15L24 26L17 29L11 18L4 25Z" fill="white"/>
+    </g>
+    <g id="database" stroke="#385266" stroke-width="1.7">
+      <path d="M-25-16V14C-25 27 25 27 25 14V-16" fill="#d9f1e5"/>
+      <ellipse cy="-16" rx="25" ry="10" fill="white"/>
+      <path d="M-25 0C-25 11 25 11 25 0" fill="none"/>
+    </g>
+    <g id="waiting">
+      <use href="#glass" x="403"/>
+      <path d="M430 0Q460 1 494 0" stroke="#aa7a34" stroke-width="2" stroke-dasharray="6 6" fill="none"/>
+      <text x="403" y="55" fill="#995012">等待</text>
+    </g>
+    <g id="read">
+      <use href="#screen" x="622"/>
+      <text x="622" y="5" font-weight="bold">旧版</text>
+      <path d="M591 15L653 14M591 23H640" stroke="#82a7bf" stroke-width="3"/>
+    </g>
+  </defs>
+  <rect width="800" height="420" fill="white"/>
+  <g font-family="Droid Sans Fallback,sans-serif" font-size="16" fill="#263c48" text-anchor="middle" stroke-linecap="round" stroke-linejoin="round">
+    <text x="45" y="24" font-weight="bold">时间</text>
+    <path d="M83 18Q424 16 779 18" fill="none" stroke="#385266" stroke-width="2" marker-end="url(#arrow)"/>
+    <path d="M17 166Q230 167 491 166M519 166Q644 165 782 166M17 295Q241 294 491 295M519 295Q650 296 782 295" fill="none" stroke="#b5c8d5" stroke-width="1.5" stroke-dasharray="6 6"/>
+    <g transform="translate(0 88)">
+      <use href="#person" x="45" fill="#b9dffc"/>
+      <use href="#old" x="145"/>
+      <use href="#info" x="257"/><use href="#counts" x="369"/>
+      <use href="#old" x="505"/>
+      <use href="#read"/>
+      <g fill="none" stroke="#385266" stroke-width="2" marker-end="url(#arrow)">
+        <path d="M76 0Q93-1 106 0"/><path d="M184 0Q208 1 229 0"/>
+        <path d="M285 0Q310-1 334 0"/><path d="M404 0Q435 1 466 0"/>
+        <path d="M543 0Q553-1 564 0"/>
+      </g>
+      <text x="45" y="55" font-weight="bold">读者 A</text><text x="145" y="55">查到旧版</text>
+      <text x="257" y="55">查作者</text><text x="369" y="55">统计互动</text>
+      <text x="505" y="-43" font-weight="bold">回源完成</text><text x="622" y="57">看到旧版</text>
+    </g>
+    <path d="M505 119Q504 242 505 346" fill="none" stroke="#385266" stroke-width="2"/>
+    <g transform="translate(0 222)">
+      <use href="#person" x="45" fill="#b9dffc"/>
+      <use href="#open" x="188"/><use href="#waiting"/>
+      <path d="M76 0Q117 1 155 0" fill="none" stroke="#385266" stroke-width="2" marker-end="url(#arrow)"/>
+      <path d="M227 0Q298 1 376 0" stroke="#aa7a34" stroke-width="2" stroke-dasharray="6 6" fill="none"/>
+      <circle cx="505" r="4" fill="#385266"/><use href="#read"/>
+      <path d="M505 0Q535-1 564 0" stroke="#385266" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+      <text x="45" y="55" font-weight="bold">读者 B</text><text x="188" y="55">打开详情</text>
+      <text x="622" y="57">复用同一份详情</text>
+    </g>
+    <g transform="translate(0 346)">
+      <use href="#person" x="45" fill="#ffdf9f"/>
+      <use href="#sheet" transform="translate(190 0) rotate(-8)" fill="#daedfc" opacity=".45" stroke-dasharray="5 4"/>
+      <use href="#new" transform="translate(224 0) rotate(4)"/>
+      <use href="#open" x="316"/><use href="#waiting"/>
+      <circle cx="505" r="4" fill="#385266"/>
+      <use href="#database" x="600"/>
+      <use href="#screen" x="731"/><text x="731" y="5" font-weight="bold" fill="#146d59">新版</text>
+      <path d="M700 15L762 14M700 23H749" stroke="#70b69e" stroke-width="3"/>
+      <g fill="none" stroke="#385266" stroke-width="2" marker-end="url(#arrow)">
+        <path d="M76 0Q110-1 148 0"/><path d="M263 0Q273-1 284 0"/>
+        <path d="M505 0Q532-1 564 0"/><path d="M636 0Q657 1 673 0"/>
+      </g>
+      <path d="M354 0Q365 1 377 0" stroke="#aa7a34" stroke-width="2" stroke-dasharray="6 6" fill="none"/>
+      <text x="45" y="55" font-weight="bold">作者</text><text x="209" y="55">发布新版</text>
+      <text x="316" y="55">打开详情</text><text x="600" y="55">重查主库</text>
+      <text x="731" y="57" fill="#146d59" font-weight="bold">看到新版</text>
+    </g>
+  </g>
+</svg>

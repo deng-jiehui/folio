@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 750 311" width="750" height="311" role="img" aria-labelledby="title">
+ <title id="title">笔记 100 的正文引用和插图地址。发布时文件留在 MinIO，正文引用从草稿表转入发布表。</title>
+ <defs>
+  <marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path fill="#365367" d="M0 0L10 5L0 10Z"/></marker>
+  <g id="file" stroke="#365367" stroke-width="1.8" stroke-linejoin="round"><path d="M0 0L139 -1L162 22L161 126L-1 127Z"/><path d="M139 0V22H161" fill="#fff"/></g>
+  <g id="record" stroke="#365367" stroke-width="1.8"><path d="M0 0L201 -1V53L1 54Z"/><path d="M55 0V53"/></g>
+ </defs>
+ <rect width="750" height="311" fill="white"/>
+ <g font-family="Droid Sans Fallback,sans-serif" text-anchor="middle" fill="#263c48" font-size="17">
+  <text x="122" y="25" font-weight="bold">MySQL</text><text x="511" y="25" font-weight="bold">MinIO 正式文件</text>
+  <text x="122" y="57">保存草稿后 · 草稿表</text>
+  <use href="#record" x="21" y="70" fill="#ffe0a0"/><text x="49" y="103">100</text><text x="149" y="103">note.md</text>
+  <text x="122" y="187">首次发布后 · 发布表</text>
+  <use href="#record" x="21" y="199" fill="#c9e5fb"/><text x="49" y="232">100</text><text x="149" y="232">note.md</text>
+  <path d="M294 49Q514 46 737 49L736 253L292 252Z" fill="#f5fbf9" stroke="#78a794" stroke-dasharray="6 4" stroke-width="1.8"/>
+  <use href="#file" x="310" y="88" fill="#d4f2e5"/><use href="#file" x="555" y="88" fill="#d4f2e5"/>
+  <g stroke="#365367" stroke-width="2.1" fill="none" marker-end="url(#tip)"><path d="M226 96Q267 97 304 125"/><path d="M226 226Q269 220 304 181"/><path d="M476 159Q511 158 548 159"/></g>
+  <text x="390" y="117">note.md</text><path d="M329 133H451M329 143H425M329 184H441M329 194H410" stroke="#78958e" stroke-width="2"/>
+  <text x="391" y="169">![插图](地址)</text><text x="512" y="143" font-size="15">经 Folio</text>
+  <text x="634" y="117">图 1.png</text><path d="M577 130H694V196H577Z" fill="#fff" stroke="#365367" stroke-width="1.5"/><circle cx="672" cy="145" r="8" fill="#ffc469"/><path d="M578 190L611 149L643 179L660 163L693 190V195H578Z" fill="#98c9b7" stroke="#365367" stroke-width="1.5"/>
+  <text x="376" y="290">发布前后，两个表先后指向同一份正文，图片地址保存在正文中</text>
+ </g>
+</svg>

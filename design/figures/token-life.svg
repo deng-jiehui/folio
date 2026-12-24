@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="287" viewBox="0 0 760 287" role="img" aria-labelledby="title">
+  <title id="title">同一台手机登录、访问令牌过期、续期和退出时的本地凭证</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10L3 5Z" fill="#405769"/></marker>
+    <g id="token" stroke="#384956" stroke-width="1.8" stroke-linejoin="round">
+      <path d="M-32-16Q0-18 31-16Q38-16 38-9L37 10Q37 17 30 16L-32 17Q-39 17-38 10L-38-9Q-38-16-32-16Z"/>
+      <path d="M-20 3a6 6 0 1 1 4-6L-7-3V1H-11V5H-15V1Z" fill="white" stroke-width="1.5"/>
+    </g>
+    <g id="phone" stroke="#384956" stroke-width="2" stroke-linecap="round" fill="#edf1f4">
+      <path d="M-43-81Q0-83 43-81Q55-81 55-69L54 69Q54 81 43 81L-42 82Q-55 82-55 70L-56-69Q-56-81-43-81Z"/>
+      <path d="M-48-61L47-62L46 60L-47 61Z" fill="white" stroke-width="1.5"/>
+      <path d="M-10-71L11-72M-13 71H13"/>
+    </g>
+  </defs>
+  <rect width="760" height="287" fill="white"/>
+  <g font-family="Droid Sans Fallback, sans-serif" font-size="17" text-anchor="middle" fill="#253843">
+    <text x="86" y="26" font-size="18">登录成功</text>
+    <use href="#phone" x="86" y="130"/>
+    <g transform="translate(86 104)"><use href="#token" fill="#b8e0fd"/><text x="14" y="6" font-weight="bold">A1</text></g>
+    <g transform="translate(86 156)"><use href="#token" fill="#b9ecd5"/><text x="14" y="6" font-weight="bold">R1</text></g>
+    <text x="86" y="244">用 A1 访问草稿箱</text><text x="86" y="270">手机保留 R1</text>
+    <text x="282" y="26" font-size="18">A1 过期</text>
+    <use href="#phone" x="282" y="130"/>
+    <g transform="translate(282 104)" opacity=".45" stroke-dasharray="5 4"><use href="#token" fill="#b8e0fd"/><text x="14" y="6" font-weight="bold">A1</text></g>
+    <g transform="translate(282 156)"><use href="#token" fill="#b9ecd5"/><text x="14" y="6" font-weight="bold">R1</text></g>
+    <text x="282" y="244">再次访问收到 401</text><text x="282" y="270">令牌无效或已过期</text>
+    <text x="478" y="26" font-size="18">续期成功</text>
+    <use href="#phone" x="478" y="130"/>
+    <g transform="translate(478 104)"><use href="#token" fill="#b8e0fd"/><text x="14" y="6" font-weight="bold">A2</text></g>
+    <g transform="translate(478 156)"><use href="#token" fill="#b9ecd5"/><text x="14" y="6" font-weight="bold">R2</text></g>
+    <text x="478" y="244">用 R1 换取新令牌</text><text x="478" y="270">R1 随即失效</text>
+    <text x="674" y="26" font-size="18">退出手机</text>
+    <use href="#phone" x="674" y="130"/>
+    <g transform="translate(674 104)" opacity=".45" stroke-dasharray="5 4"><use href="#token" fill="#b8e0fd"/><text x="14" y="6" font-weight="bold">A2</text></g>
+    <g transform="translate(674 156)" opacity=".45" stroke-dasharray="5 4"><use href="#token" fill="#b9ecd5"/><text x="14" y="6" font-weight="bold">R2</text></g>
+    <text x="674" y="244">提交 R2 后退出</text><text x="674" y="270">清除本地凭证</text>
+    <g stroke="#405769" stroke-width="2.3" fill="none" marker-end="url(#arrow)">
+      <path d="M150 130Q185 127 218 130"/><path d="M346 130Q380 133 414 130"/><path d="M542 130Q575 127 610 130"/>
+    </g>
+  </g>
+</svg>

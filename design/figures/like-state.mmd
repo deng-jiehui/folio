@@ -1,0 +1,11 @@
+flowchart TD
+    A[第 11 位读者点赞成功] --> B[再次打开公开详情]
+    B -->|个人状态| C[MySQL 有这条点赞关系]
+    B -->|互动总数| D[Redis 命中旧计数]
+    C --> E[点赞按钮亮起]
+    D --> F[仍显示 10 个赞]
+    E --> G[缓存过期后再查库<br/>按钮亮起，显示 11 个赞]
+    F --> G
+    style E fill:#dcf2e9
+    style F fill:#fff0ce
+    style G fill:#dcf2e9

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="287" viewBox="0 0 800 287" role="img" aria-labelledby="title">
+  <title id="title">编辑资料和公开主页的页面示意。读者能看到昵称、头像和简介，看不到作者的邮箱。</title>
+  <rect width="800" height="287" fill="white"/>
+  <g font-family="Droid Sans Fallback,sans-serif" font-size="16" fill="#22384e" text-anchor="middle">
+  <g transform="translate(0 0)">
+  <rect x="1" y="1" width="389" height="285" rx="10" fill="#fff" stroke="#bfced9"/>
+  <path d="M1 55H390" fill="none" stroke="#dce4eb" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M22 14H44V21H30V26H41V33H30V41H22Z" fill="#16745f" stroke="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="49" y="38" text-anchor="start" font-family="Georgia,serif" font-size="29" font-weight="bold">Folio</text>
+  <text x="136" y="34" font-size="16" fill="#146d59" text-anchor="start" font-weight="bold">编辑资料</text>
+  <circle cx="357" cy="28" r="16" fill="#d8eafa" stroke="none" stroke-width="1.6"/>
+  <text x="357" y="33" font-size="14" fill="#263c48" text-anchor="middle">作</text>
+  <circle cx="50" cy="101" r="21" fill="#d8eafa" stroke="none" stroke-width="1.6"/>
+  <text x="50" y="106" font-size="14" fill="#263c48" text-anchor="middle">作</text>
+  <text x="90" y="106" font-size="15" fill="#51697d" text-anchor="start">昵称</text>
+  <rect x="145" y="82" width="216" height="38" rx="7" fill="#f3f7fa" stroke="#dce4eb"/>
+  <text x="159" y="107" font-size="16" fill="#263c48" text-anchor="start">作者</text>
+  <text x="28" y="155" font-size="15" fill="#51697d" text-anchor="start">个人简介</text>
+  <rect x="28" y="165" width="333" height="46" rx="7" fill="#f3f7fa" stroke="#dce4eb"/>
+  <text x="43" y="194" font-size="16" fill="#263c48" text-anchor="start">写点 MySQL 和 Redis 的学习笔记。</text>
+  <rect x="246" y="232" width="115" height="34" rx="6" fill="#146d59" stroke="none"/>
+  <text x="303.5" y="255" font-size="15" fill="#fff" text-anchor="middle" font-weight="bold">保存资料</text>
+  </g>
+  <g transform="translate(409 0)">
+  <rect x="1" y="1" width="389" height="285" rx="10" fill="#fff" stroke="#bfced9"/>
+  <path d="M1 55H390" fill="none" stroke="#dce4eb" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M22 14H44V21H30V26H41V33H30V41H22Z" fill="#16745f" stroke="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="49" y="38" text-anchor="start" font-family="Georgia,serif" font-size="29" font-weight="bold">Folio</text>
+  <text x="136" y="34" font-size="16" fill="#146d59" text-anchor="start" font-weight="bold">个人主页</text>
+  <circle cx="357" cy="28" r="16" fill="#ffe1a9" stroke="none" stroke-width="1.6"/>
+  <text x="357" y="33" font-size="14" fill="#263c48" text-anchor="middle">A</text>
+  <circle cx="52" cy="111" r="22" fill="#d8eafa" stroke="none" stroke-width="1.6"/>
+  <text x="52" y="116" font-size="14" fill="#263c48" text-anchor="middle">作</text>
+  <text x="92" y="118" font-size="21" fill="#263c48" text-anchor="start" font-weight="bold">作者</text>
+  <rect x="261" y="95" width="102" height="34" rx="6" fill="#e2f4ed" stroke="none"/>
+  <text x="312.0" y="118" font-size="15" fill="#146d59" text-anchor="middle" font-weight="bold">＋ 关注</text>
+  <text x="29" y="174" font-size="16" fill="#263c48" text-anchor="start">写点 MySQL 和 Redis 的学习笔记。</text>
+  <path d="M28 208h332" fill="none" stroke="#dce4eb" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="30" y="250" font-size="16" fill="#263c48" text-anchor="start">关注 16</text>
+  <text x="159" y="250" font-size="16" fill="#263c48" text-anchor="start">粉丝 127</text>
+  <text x="277" y="250" font-size="16" fill="#263c48" text-anchor="start">获赞 368</text>
+  </g>
+  </g>
+</svg>

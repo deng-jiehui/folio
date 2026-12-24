@@ -1,0 +1,10 @@
+flowchart LR
+    B[A 关注 C] --> X
+    A[A 关注 B] --> X[固定关注者 A]
+    A --> Y[固定被关注者 B]
+    C[D 关注 B] --> Y
+    X --> P[A 的关注列表<br/>B 和 C]
+    Y --> Q[B 的粉丝列表<br/>A 和 D]
+    style A fill:#fff0ce
+    style P fill:#dcf2e9
+    style Q fill:#dcf2e9

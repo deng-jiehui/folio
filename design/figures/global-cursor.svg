@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 290" width="740" height="290" role="img" aria-labelledby="title">
+ <title id="title">跨库合并草稿箱的分页示例。第一页展示 A、B、C，D、E、F 留给下一页。</title>
+ <defs>
+  <g id="paper" stroke="#385266" stroke-width="1.7" stroke-linejoin="round"><path d="M-42 -27L27 -28L42 -13L41 27L-41 26Z"/><path d="M27 -27V-13H41" fill="white"/></g>
+  <g id="a"><use href="#paper" fill="#c8e7ff"/><text y="6">A　10:06</text></g>
+  <g id="b"><use href="#paper" fill="#cff2e1"/><text y="6">B　10:05</text></g>
+  <g id="c"><use href="#paper" fill="#c8e7ff"/><text y="6">C　10:04</text></g>
+  <g id="d"><use href="#paper" fill="#cff2e1"/><text y="6">D　10:03</text></g>
+  <g id="e"><use href="#paper" fill="#c8e7ff"/><text y="6">E　10:02</text></g>
+  <g id="f"><use href="#paper" fill="#cff2e1"/><text y="6">F　10:01</text></g>
+ </defs>
+ <rect width="740" height="290" fill="white"/>
+ <g font-family="Droid Sans Fallback,sans-serif" fill="#243d4e" text-anchor="middle" font-size="15">
+  <g font-size="17"><text x="183" y="25">库 A · 最近保存的三篇</text><text x="555" y="25">库 B · 最近保存的三篇</text></g>
+  <use href="#a" x="74" y="73"/><use href="#c" x="183" y="73"/><use href="#e" x="292" y="73"/>
+  <use href="#b" x="447" y="73"/><use href="#d" x="556" y="73"/><use href="#f" x="665" y="73"/>
+  <path d="M178 111Q184 136 245 136H257L247 128M257 136L247 144M557 111Q553 136 497 136H483L493 128M483 136L493 144" stroke="#385266" stroke-width="2" fill="none"/>
+  <text x="370" y="142" font-size="17">按保存时间、ID 合并</text>
+  <path d="M28 165L356 164L355 237L27 238Z" fill="#fff4d8" stroke="#bd8832" stroke-width="1.6"/>
+  <use href="#a" x="80" y="201"/><use href="#b" x="188" y="201"/><use href="#c" x="296" y="201"/>
+  <use href="#d" x="444" y="201"/><use href="#e" x="552" y="201"/><use href="#f" x="660" y="201"/>
+  <path d="M370 163V241" stroke="#ba522a" stroke-width="2" stroke-dasharray="5 4"/>
+  <g font-size="17"><text x="191" y="268">第一页返回 A、B、C</text><text x="542" y="268">两个库都从 C 之后继续</text></g>
+ </g>
+</svg>

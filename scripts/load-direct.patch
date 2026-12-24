@@ -1,0 +1,33 @@
+--- cache.go
++++ direct.go
+@@ -80,17 +80,15 @@
+ func (h *Handler) detail(ctx context.Context, viewer uint64, id idgen.ID) (*PostResponse, error) {
+-	d, err := h.cachedPublic(ctx, viewer, id)
+-	if err != nil {
+-		return nil, err
+-	}
+-	if d == nil {
+-		d, err = h.readDetail(ctx, viewer, id)
+-		if err != nil {
+-			return nil, err
+-		}
+-	}
+-	url, err := h.svc.storage.presignGet(ctx, d.ContentKey)
+-	if err != nil {
+-		return nil, err
+-	}
+-	return &PostResponse{postFields: d.postFields, Counts: &d.Counts, ContentURL: url}, nil
++	p, err := findPost(ctx, h.svc.db, id)
++	if err != nil {
++		return nil, err
++	}
++	d, err := h.detailForViewer(ctx, detailRead{post: p}, viewer, false)
++	if err != nil {
++		return nil, err
++	}
++	url, err := h.svc.storage.presignGet(ctx, d.ContentKey)
++	if err != nil {
++		return nil, err
++	}
++	return &PostResponse{postFields: d.postFields, Counts: &d.Counts, ContentURL: url}, nil
+ }

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="289" viewBox="0 0 800 289" role="img" aria-labelledby="title">
+  <title id="title">按笔记 ID 分库推演。两篇笔记各自保留草稿、发布版和待发消息。同一读者的收藏散在两库。</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10L3 5Z" fill="#385266"/></marker>
+  </defs>
+  <rect width="800" height="289" fill="white"/>
+  <g font-family="Droid Sans Fallback,sans-serif" font-size="16" fill="#22384e" text-anchor="middle">
+  <path d="M15 15q181 -2 362 0l-1 196q-181 2 -361 -1Z" fill="#f3f7fa" stroke="#385266" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="translate(63 53)">
+  <path d="M-25 -16V14C-25 27 25 27 25 14V-16" fill="#d9f1e5" stroke="#385266" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M-25 -16C-25 -28 25 -28 25 -16C25 -4 -25 -4 -25 -16Z" fill="#fff" stroke="#385266" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M-25 0C-25 11 25 11 25 0" fill="none" stroke="#385266" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="105" y="59" font-size="18" fill="#263c48" text-anchor="start" font-weight="bold">库 A　《联合索引》</text>
+  <path d="M31 92q52 -2 105 0l-1 43q-53 2 -104 -1Z" fill="#daedfc" stroke="#385266" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="83.5" y="118.94" font-size="16" fill="#263c48" text-anchor="middle">修改稿</text>
+  <path d="M142 92q52 -2 105 0l-1 43q-53 2 -104 -1Z" fill="#daedfc" stroke="#385266" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="194.5" y="118.94" font-size="16" fill="#263c48" text-anchor="middle">发布版</text>
+  <path d="M253 92q52 -2 105 0l-1 43q-53 2 -104 -1Z" fill="#ebe3ff" stroke="#385266" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="305.5" y="118.94" font-size="16" fill="#263c48" text-anchor="middle">outbox</text>
+  <path d="M31 150q163 -2 326 0l-1 43q-163 2 -325 -1Z" fill="#d9f1e5" stroke="#385266" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="translate(59 172)">
+  <path d="M-6 -8H6V8L0 4L-6 8Z" fill="#f5c476" stroke="#385266" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="82" y="178" font-size="16" fill="#263c48" text-anchor="start">用户 A 收藏了《联合索引》</text>
+  <path d="M196 216v38h96" fill="none" stroke="#385266" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M422 15q181 -2 362 0l-1 196q-181 2 -361 -1Z" fill="#f3f7fa" stroke="#385266" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="translate(470 53)">
+  <path d="M-25 -16V14C-25 27 25 27 25 14V-16" fill="#d9f1e5" stroke="#385266" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M-25 -16C-25 -28 25 -28 25 -16C25 -4 -25 -4 -25 -16Z" fill="#fff" stroke="#385266" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M-25 0C-25 11 25 11 25 0" fill="none" stroke="#385266" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="512" y="59" font-size="18" fill="#263c48" text-anchor="start" font-weight="bold">库 B　《任务队列》</text>
+  <path d="M438 92q52 -2 105 0l-1 43q-53 2 -104 -1Z" fill="#daedfc" stroke="#385266" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="490.5" y="118.94" font-size="16" fill="#263c48" text-anchor="middle">修改稿</text>
+  <path d="M549 92q52 -2 105 0l-1 43q-53 2 -104 -1Z" fill="#daedfc" stroke="#385266" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="601.5" y="118.94" font-size="16" fill="#263c48" text-anchor="middle">发布版</text>
+  <path d="M660 92q52 -2 105 0l-1 43q-53 2 -104 -1Z" fill="#ebe3ff" stroke="#385266" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="712.5" y="118.94" font-size="16" fill="#263c48" text-anchor="middle">outbox</text>
+  <path d="M438 150q163 -2 326 0l-1 43q-163 2 -325 -1Z" fill="#d9f1e5" stroke="#385266" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="translate(466 172)">
+  <path d="M-6 -8H6V8L0 4L-6 8Z" fill="#f5c476" stroke="#385266" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="489" y="178" font-size="16" fill="#263c48" text-anchor="start">用户 A 收藏了《任务队列》</text>
+  <path d="M603 216v38h-96" fill="none" stroke="#385266" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M298 230q102 -2 205 0l-1 49q-103 2 -204 -1Z" fill="#d9f1e5" stroke="#385266" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="400.5" y="260.28" font-size="17" fill="#263c48" text-anchor="middle" font-weight="bold">合并用户 A 的收藏</text>
+  </g>
+</svg>

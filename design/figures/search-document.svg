@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="403" viewBox="0 0 800 403" role="img" aria-labelledby="title desc">
+  <title id="title">把一篇公开笔记整理成一份 ES 文档</title>
+  <desc id="desc">发布记录里的标题同时写入全文搜索和前缀联想字段。按文件名读取 MinIO 中的正文，把原文写入文档。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10L3 5Z" fill="#385266"/></marker>
+    <marker id="green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10L3 5Z" fill="#16745f"/></marker>
+  </defs>
+  <rect width="800" height="403" fill="white"/>
+  <g font-family="Droid Sans Fallback,sans-serif" font-size="16" fill="#263c48" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M15 14Q146 12 287 14L286 265Q150 267 16 265Z" fill="#f5faff" stroke="#385266" stroke-width="1.7"/>
+    <path d="M16 15Q146 13 286 15V52Q150 54 16 52Z" fill="#daedfc"/>
+    <path d="M16 52Q150 54 286 52" stroke="#385266" stroke-width="1.4" fill="none"/>
+    <text x="151" y="40" font-weight="bold" font-size="18" text-anchor="middle">MySQL 发布记录</text>
+    <path d="M74 69Q175 67 259 69L258 97Q160 96 74 98Z" fill="#ffedc6"/>
+    <g fill="#51697d">
+      <text x="30" y="89">标题</text>
+      <text x="30" y="124">摘要</text>
+      <text x="30" y="158">标签</text>
+      <text x="30" y="245">正文文件名</text>
+    </g>
+    <text x="82" y="89" font-weight="bold">分片位图与签到统计</text>
+    <text x="82" y="124">按天记录签到情况</text>
+    <text x="82" y="158">redis、位图</text>
+    <path d="M29 173H272M30 219H273" stroke="#bdcfde" stroke-dasharray="4 5"/>
+    <text x="151" y="202" text-anchor="middle">笔记 ID、首次发布时间、发布版本</text>
+    <path d="M128 227Q188 226 245 227L244 254H128Z" fill="#d9f1e5"/>
+    <text x="186" y="246" fill="#146d59" text-anchor="middle">正文.md</text>
+
+    <path d="M17 309Q138 307 263 309L286 332L285 388Q129 390 16 388Z" stroke="#385266" stroke-width="1.65" fill="#fff"/>
+    <path d="M263 309L263 332L286 332" stroke="#385266" stroke-width="1.6" fill="#d9f1e5"/>
+    <text x="34" y="337" font-size="17" font-weight="bold">MinIO</text>
+    <text x="118" y="337" fill="#146d59">正文.md</text>
+    <path d="M33 348Q149 346 263 348L262 376Q150 374 32 376Z" fill="#d9f1e5"/>
+    <text x="40" y="368">用位图记录每位用户的签到…</text>
+    <path d="M186 258Q187 279 186 302" fill="none" stroke="#16745f" stroke-width="1.9" marker-end="url(#green)"/>
+    <text x="173" y="291" text-anchor="end" fill="#146d59">按文件名读取</text>
+
+    <path d="M389 14Q567 12 755 14L785 44Q787 219 784 388Q592 391 390 388Q387 207 389 14Z" fill="#fff" stroke="#385266" stroke-width="1.8"/>
+    <path d="M390 15Q564 13 755 15L784 44V52Q575 54 390 52Z" fill="#d9f1e5"/>
+    <path d="M755 14L755 44L785 44M390 52Q575 54 784 52" fill="white" stroke="#385266" stroke-width="1.5"/>
+    <text x="586" y="40" font-weight="bold" font-size="18" text-anchor="middle">同一篇笔记的 ES 文档</text>
+    <g fill="#ffedc6">
+      <path d="M404 64Q483 63 566 64L565 91L404 92Z"/>
+      <path d="M404 101Q488 102 566 101V129L405 128Z"/>
+    </g>
+    <text x="412" y="84" font-weight="bold">分片位图与签到统计</text>
+    <text x="412" y="121" font-weight="bold">分片位图与签到统计</text>
+    <text x="412" y="158">摘要：按天记录签到情况</text>
+    <text x="412" y="193">标签：redis、位图</text>
+    <text x="412" y="231">笔记 ID</text>
+    <text x="412" y="264">首次发布时间</text>
+    <text x="412" y="297">发布版本</text>
+    <path d="M404 346Q515 345 635 346L634 375Q525 374 404 375Z" fill="#d9f1e5"/>
+    <text x="412" y="367">用位图记录每位用户的签到…</text>
+    <text x="412" y="338" font-weight="bold">正文</text>
+    <g stroke="#c5d5df" stroke-width="1.25" fill="none">
+      <path d="M405 138H768M405 208H768M405 311H768"/>
+    </g>
+    <g text-anchor="end" fill="#146d59">
+      <text x="765" y="84">全文搜索、标题高亮</text>
+      <text x="765" y="121">标题前缀联想</text>
+      <text x="765" y="158">全文搜索</text>
+      <text x="765" y="193">筛选、统计标签</text>
+      <text x="765" y="231">定位笔记、区分同分结果</text>
+      <text x="765" y="264">按发布时间排序</text>
+      <text x="765" y="297">核对片段与卡片的版本</text>
+      <text x="765" y="338">全文搜索、正文高亮</text>
+    </g>
+    <g stroke="#385266" stroke-width="1.9" fill="none" marker-end="url(#arrow)">
+      <path d="M265 83H319Q327 83 336 80Q345 77 353 77H382"/>
+      <path d="M319 83Q334 83 337 100Q339 115 354 115H382"/>
+      <path d="M299 191Q341 190 381 191"/>
+    </g>
+    <circle cx="319" cy="83" r="3.3" fill="#385266"/>
+    <path d="M293 359Q336 360 382 359" fill="none" stroke="#16745f" stroke-width="2" marker-end="url(#green)"/>
+    <g text-anchor="middle" font-size="15" fill="#385266">
+      <text x="337" y="62">同一标题</text>
+      <text x="337" y="179">其余字段</text>
+      <text x="337" y="346" fill="#146d59">写入原文</text>
+    </g>
+  </g>
+</svg>

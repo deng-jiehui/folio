@@ -1,0 +1,13 @@
+flowchart TB
+    G[搜索消费组] --> A[消费者甲<br/>一个业务 goroutine]
+    G --> B[消费者乙<br/>一个业务 goroutine]
+    A --> P[串行处理分区 0、1、2]
+    B --> Q[串行处理分区 3、4、5]
+    P --> X[分区 0 的消息重试中<br/>分区 1、2 也要等]
+    Q --> Y[乙继续处理消息<br/>整批完成后提交位点]
+    classDef task fill:#ede8fc
+    classDef wait fill:#fff0ce
+    classDef done fill:#ddf1e9
+    class A,B task
+    class X wait
+    class Y done

@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="343" viewBox="0 0 800 343" role="img" aria-labelledby="title">
+<title id="title">用户 A 刚刚关注作者。左侧为用户 A 的关注列表，右侧为作者的粉丝列表。</title>
+<g font-family="Droid Sans Fallback,sans-serif" font-size="15" fill="#22384e" stroke-linejoin="round" stroke-linecap="round">
+  <g transform="translate(0 0)">
+    <rect x="1" y="1" width="385" height="341" rx="10" fill="#fff" stroke="#bfced9"/>
+    <g transform="translate(24 14)">
+      <path d="M0 0H22V7H8V12H19V19H8V27H0Z" stroke="none" stroke-width="0" fill="#16745f"/>
+      <text x="27" y="24" font-size="29" font-weight="bold" font-family="Georgia,serif">Folio</text>
+    </g>
+    <path d="M1 55l385 0" stroke="#dce4eb" stroke-width="1" fill="none"/>
+    <circle cx="350" cy="28" r="16" fill="#ffe1a9"/>
+    <text x="350" y="33" text-anchor="middle">A</text>
+    <text x="320" y="34" fill="#607488" text-anchor="end">用户 A</text>
+    <text x="25" y="93" font-size="19" font-weight="bold">用户 A 的个人主页</text>
+    <text x="25" y="137" font-size="16" fill="#146d59" font-weight="bold">关注   24</text>
+    <text x="151" y="137" font-size="16" fill="#607488">粉丝   37</text>
+    <path d="M1 154l385 0" stroke="#dce4eb" stroke-width="1" fill="none"/>
+    <path d="M25 153l72 0" stroke="#146d59" stroke-width="3" fill="none"/>
+    <circle cx="46" cy="198" r="22" fill="#d8eafa"/>
+    <text x="46" y="204" font-size="18" text-anchor="middle">作</text>
+    <text x="85" y="193" font-size="17" font-weight="bold">作者</text>
+    <text x="85" y="219" font-size="14" fill="#607488">写点 MySQL 和 Redis 的学习笔记。</text>
+    <g transform="translate(353 198) scale(1)">
+      <path d="M-2 -5L3 0L-2 5" stroke="#607488" stroke-width="1.55" fill="none"/>
+    </g>
+    <path d="M23 244l341 0" stroke="#dce4eb" stroke-width="1" fill="none"/>
+    <circle cx="46" cy="290" r="22" fill="#ffdfcc"/>
+    <text x="46" y="296" font-size="18" text-anchor="middle">B</text>
+    <text x="85" y="285" font-size="17" font-weight="bold">用户 B</text>
+    <text x="85" y="311" font-size="14" fill="#607488">用 Go 做些小工具。</text>
+    <g transform="translate(353 290) scale(1)">
+      <path d="M-2 -5L3 0L-2 5" stroke="#607488" stroke-width="1.55" fill="none"/>
+    </g>
+  </g>
+  <g transform="translate(413 0)">
+    <rect x="1" y="1" width="385" height="341" rx="10" fill="#fff" stroke="#bfced9"/>
+    <g transform="translate(24 14)">
+      <path d="M0 0H22V7H8V12H19V19H8V27H0Z" stroke="none" stroke-width="0" fill="#16745f"/>
+      <text x="27" y="24" font-size="29" font-weight="bold" font-family="Georgia,serif">Folio</text>
+    </g>
+    <path d="M1 55l385 0" stroke="#dce4eb" stroke-width="1" fill="none"/>
+    <circle cx="350" cy="28" r="16" fill="#d8eafa"/>
+    <text x="350" y="33" text-anchor="middle">作</text>
+    <text x="320" y="34" fill="#607488" text-anchor="end">作者</text>
+    <text x="25" y="93" font-size="19" font-weight="bold">作者的个人主页</text>
+    <text x="25" y="137" font-size="16" fill="#607488">关注   16</text>
+    <text x="151" y="137" font-size="16" fill="#146d59" font-weight="bold">粉丝   128</text>
+    <path d="M1 154l385 0" stroke="#dce4eb" stroke-width="1" fill="none"/>
+    <path d="M151 153l82 0" stroke="#146d59" stroke-width="3" fill="none"/>
+    <circle cx="46" cy="198" r="22" fill="#ffe1a9"/>
+    <text x="46" y="204" font-size="18" text-anchor="middle">A</text>
+    <text x="85" y="193" font-size="17" font-weight="bold">用户 A</text>
+    <text x="85" y="219" font-size="14" fill="#607488">最近在读数据库系统原理。</text>
+    <g transform="translate(353 198) scale(1)">
+      <path d="M-2 -5L3 0L-2 5" stroke="#607488" stroke-width="1.55" fill="none"/>
+    </g>
+    <path d="M23 244l341 0" stroke="#dce4eb" stroke-width="1" fill="none"/>
+    <circle cx="46" cy="290" r="22" fill="#e4defb"/>
+    <text x="46" y="296" font-size="18" text-anchor="middle">C</text>
+    <text x="85" y="285" font-size="17" font-weight="bold">用户 C</text>
+    <text x="85" y="311" font-size="14" fill="#607488">整理工作里遇到的并发问题。</text>
+    <g transform="translate(353 290) scale(1)">
+      <path d="M-2 -5L3 0L-2 5" stroke="#607488" stroke-width="1.55" fill="none"/>
+    </g>
+  </g>
+</g>
+</svg>

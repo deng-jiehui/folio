@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="352" viewBox="0 0 800 352" role="img" aria-labelledby="title">
+  <title id="title">同一篇笔记，Redis 共享一份公开详情。个人互动查 MySQL，游客无需查关系。</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10L3 5Z" fill="#385266"/></marker>
+  </defs>
+  <rect width="800" height="352" fill="white"/>
+  <g font-family="Droid Sans Fallback,sans-serif" font-size="16" fill="#22384e" text-anchor="middle">
+  <text x="191" y="27" font-size="17" fill="#263c48" text-anchor="middle" font-weight="bold">不同读者打开同一篇笔记</text>
+  <text x="579" y="27" font-size="17" fill="#263c48" text-anchor="middle" font-weight="bold">Redis · 按笔记 ID 共享</text>
+  <g transform="translate(0 32)">
+  <path d="M14 50q145 -2 290 0l-1 65q-145 2 -289 -1Z" fill="#fff" stroke="#385266" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="translate(48 81)">
+  <circle cx="0" cy="-9" r="10" fill="#ffedc6" stroke="#385266" stroke-width="1.6"/>
+  <path d="M-18 18Q-17 3 0 3Q17 3 18 18Z" fill="#ffedc6" stroke="#385266" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="78" y="88" font-size="17" fill="#263c48" text-anchor="start">用户 A</text>
+  <g transform="translate(166 82)">
+  <path d="M0 8C-17 -2 -6 -13 0 -6C7 -13 17 -2 0 8Z" fill="#ec836f" stroke="#cf5849" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="184" y="88" font-size="16" fill="#263c48" text-anchor="start">86</text>
+  <g transform="translate(244 82)">
+  <path d="M-6 -8H6V8L0 4L-6 8Z" fill="#fff" stroke="#385266" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="260" y="88" font-size="16" fill="#263c48" text-anchor="start">32</text>
+  <path d="M14 136q145 -2 290 0l-1 65q-145 2 -289 -1Z" fill="#fff" stroke="#385266" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="translate(48 167)">
+  <circle cx="0" cy="-9" r="10" fill="#daedfc" stroke="#385266" stroke-width="1.6"/>
+  <path d="M-18 18Q-17 3 0 3Q17 3 18 18Z" fill="#daedfc" stroke="#385266" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="78" y="174" font-size="17" fill="#263c48" text-anchor="start">用户 B</text>
+  <g transform="translate(166 168)">
+  <path d="M0 8C-17 -2 -6 -13 0 -6C7 -13 17 -2 0 8Z" fill="#fff" stroke="#51697d" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="184" y="174" font-size="16" fill="#263c48" text-anchor="start">86</text>
+  <g transform="translate(244 168)">
+  <path d="M-6 -8H6V8L0 4L-6 8Z" fill="#f5c476" stroke="#385266" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="260" y="174" font-size="16" fill="#263c48" text-anchor="start">32</text>
+  <path d="M376 119H347V82H310" fill="none" stroke="#385266" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M347 119V168H310" fill="none" stroke="#385266" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  </g>
+  <path d="M383 49q201 -2 402 0l-1 219q-201 2 -401 -1Z" fill="#d9f1e5" stroke="#385266" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="403" y="78" font-size="17" fill="#146d59" text-anchor="start" font-weight="bold">一个 String，值为 JSON</text>
+  <path d="M400 92q183 -2 367 0l-1 55q-184 2 -366 -1Z" fill="#fff" stroke="#385266" stroke-width="1.65" stroke-linejoin="round"/>
+  <text x="416" y="115" text-anchor="start">用一张图理解 MySQL 联合索引</text>
+  <text x="416" y="136" font-size="15" fill="#51697d" text-anchor="start">摘要、标签、封面、正文文件名等</text>
+  <g transform="translate(0 65)">
+  <path d="M400 93q183 -2 367 0l-1 41q-184 2 -366 -1Z" fill="#fff" stroke="#385266" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="416" y="120" font-size="16" fill="#51697d" text-anchor="start">作者</text>
+  <circle cx="496" cy="113" r="13" fill="#d8eafa" stroke="none" stroke-width="1.6"/>
+  <text x="496" y="118" font-size="14" fill="#263c48" text-anchor="middle">作</text>
+  <text x="517" y="120" font-size="15" fill="#263c48" text-anchor="start">作者、头像、简介、用户 ID</text>
+  <path d="M400 147q90 -2 180 0l-1 40q-90 2 -179 -1Z" fill="#fff" stroke="#385266" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M589 147q89 -2 178 0l-1 40q-89 2 -177 -1Z" fill="#fff" stroke="#385266" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="490" y="173" font-size="16" fill="#263c48" text-anchor="middle">点赞数　86</text>
+  <text x="678" y="173" font-size="16" fill="#263c48" text-anchor="middle">收藏数　32</text>
+  </g>
+  <g transform="translate(48 312)">
+  <path d="M-25 -16V14C-25 27 25 27 25 14V-16" fill="#d9f1e5" stroke="#385266" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M-25 -16C-25 -28 25 -28 25 -16C25 -4 -25 -4 -25 -16Z" fill="#fff" stroke="#385266" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M-25 0C-25 11 25 11 25 0" fill="none" stroke="#385266" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="91" y="319" font-size="17" fill="#263c48" text-anchor="start" font-weight="bold">MySQL 关系表</text>
+  <text x="259" y="319" font-size="16" fill="#263c48" text-anchor="start">用户 A 点赞，用户 B 收藏。按钮状态各自查询，不写入共享缓存。</text>
+  </g>
+</svg>

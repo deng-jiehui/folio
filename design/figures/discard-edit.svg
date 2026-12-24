@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="314" viewBox="0 0 800 314" role="img" aria-labelledby="title">
+<title id="title">草稿箱与放弃修改稿确认框。放弃修改稿会丢弃上次发布后保存的全部修改，已发布笔记不受影响。</title>
+<g font-family="Droid Sans Fallback,sans-serif" font-size="15" fill="#22384e" stroke-linejoin="round" stroke-linecap="round">
+  <rect x="1" y="1" width="798" height="312" rx="10" fill="#fff" stroke="#bfced9"/>
+  <path d="M429 1V313M1 55H429M23 182H406" stroke="#dce4eb"/>
+  <g transform="translate(24 14)">
+    <path d="M0 0H22V7H8V12H19V19H8V27H0Z" fill="#16745f"/>
+    <text x="27" y="24" font-size="29" font-weight="bold" font-family="Georgia,serif">Folio</text>
+  </g>
+  <path d="M146 23H162V35H146ZM149 19H159M146 28H150L152 31H156L158 28H162" fill="none" stroke="#146d59" stroke-width="1.55"/>
+  <text x="174" y="34" font-size="18" font-weight="bold">草稿箱</text>
+  <circle cx="392" cy="28" r="16" fill="#d8eafa"/>
+  <text x="392" y="33" text-anchor="middle">作</text>
+  <text x="362" y="34" fill="#607488" text-anchor="end">作者</text>
+  <g transform="translate(24 84)">
+    <path d="M2 1L3 -3L13 -13L16 -10L6 0ZM11 -11L14 -8" fill="none" stroke="#146d59" stroke-width="1.55"/>
+    <text x="24" fill="#146d59" font-weight="bold">修改稿</text>
+    <text x="380" text-anchor="end" font-size="14" fill="#607488">刚刚保存</text>
+    <text y="33" font-size="18" font-weight="bold">从慢查询看 MySQL 联合索引</text>
+    <rect y="49" width="92" height="32" rx="6" fill="#e2f4ed"/>
+    <text x="16" y="70" fill="#106c56">继续编辑</text>
+    <text x="114" y="70" fill="#146d59">发布修改</text>
+    <rect x="277" y="49" width="103" height="32" rx="6" fill="#fff0ed"/>
+    <text x="291" y="70" fill="#b7483f">放弃修改稿</text>
+  </g>
+  <g transform="translate(24 212)">
+    <path d="M2 -13H10L14 -9V3H2ZM10 -13V-9H14M5 -5H11M5 -1H9" fill="none" stroke="#146d59" stroke-width="1.55"/>
+    <text x="24" fill="#146d59" font-weight="bold">新稿</text>
+    <text x="380" text-anchor="end" font-size="14" fill="#607488">昨天保存</text>
+    <text y="33" font-size="18" font-weight="bold">Go 的调度器如何工作</text>
+    <rect y="49" width="92" height="32" rx="6" fill="#e2f4ed"/>
+    <text x="16" y="70" fill="#106c56">继续编辑</text>
+    <text x="114" y="70" fill="#146d59">发布</text>
+    <text x="306" y="70" fill="#b7483f">删除新稿</text>
+  </g>
+  <rect x="430" y="2" width="368" height="310" rx="8" fill="#f2f5f8"/>
+  <rect x="447" y="24" width="334" height="266" rx="9" fill="#fff" stroke="#cfdae3"/>
+  <circle cx="483" cy="64" r="18" fill="#fff0ed"/>
+  <path d="M473 58H493M476 58L477 73H489L490 58M479 58V54H487V58M481 62V69M485 62V69" stroke="#b7483f" stroke-width="1.7" fill="none"/>
+  <text x="515" y="71" font-size="19" font-weight="bold">放弃修改稿？</text>
+  <path d="M749 47L759 57M749 57L759 47" stroke="#607488" stroke-width="1.7"/>
+  <text x="469" y="112" font-size="17" font-weight="bold">从慢查询看 MySQL 联合索引</text>
+  <text x="469" y="148" fill="#607488">上次发布后保存的全部修改都将丢失，</text>
+  <text x="469" y="173" fill="#607488">放弃后无法恢复。已发布的内容不受影响。</text>
+  <rect x="551" y="226" width="80" height="36" rx="6" fill="#fff" stroke="#cfdae3"/>
+  <text x="591" y="249" text-anchor="middle">取消</text>
+  <rect x="643" y="226" width="113" height="36" rx="6" fill="#b7483f"/>
+  <text x="699.5" y="249" fill="#fff" text-anchor="middle">确认放弃</text>
+</g>
+</svg>

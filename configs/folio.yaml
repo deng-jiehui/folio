@@ -1,0 +1,45 @@
+# 本地开发配置，与 deploy/docker-compose.yaml 中的账号、端口一致。
+
+api:
+  addr: ":8080"
+  # 收到退出信号后，等待处理中的请求完成的最长时间
+  shutdown_timeout: 10s
+
+# JWT 签名密钥，由 make keys 生成（已被 git 忽略）。只有 api 使用。
+auth:
+  private_key_path: "deploy/keys/private.pem"
+  public_key_path: "deploy/keys/public.pem"
+
+worker:
+  # 同一个后台任务进程内并行领取和发送 outbox 的任务数
+  outbox_concurrency: 2
+  # 已发送的 outbox 记录从 Kafka 确认起至少保留多久
+  outbox_retention: 24h
+  # 同一个后台任务进程内，搜索组和缓存组各自的消费者实例数
+  search_consumers: 2
+  cache_consumers: 2
+  # 收到退出信号后，等待后台任务退出的最长时间
+  shutdown_timeout: 15s
+
+mysql:
+  dsn: "folio:folio@tcp(127.0.0.1:3306)/folio?parseTime=true&loc=UTC&charset=utf8mb4"
+  max_open_conns: 20
+  max_idle_conns: 10
+
+redis:
+  addr: "127.0.0.1:6379"
+
+kafka:
+  brokers: ["127.0.0.1:9092"]
+
+elasticsearch:
+  addresses: ["http://127.0.0.1:9200"]
+
+minio:
+  endpoint: "127.0.0.1:9000"
+  access_key: "folio"
+  secret_key: "folio-secret"
+  bucket: "folio"
+  use_ssl: false
+  # 图片引用指向 API；签名读写使用 upload_url，未设置时使用 endpoint。
+  public_base_url: "http://127.0.0.1:8080"

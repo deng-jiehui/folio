@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="279" viewBox="0 0 800 279" role="img" aria-labelledby="title">
+  <title id="title">标题中的词与倒排表。按分片或位图都能找到分片位图实践。</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10L3 5Z" fill="#385266"/></marker>
+  </defs>
+  <rect width="800" height="279" fill="white"/>
+  <g font-family="Droid Sans Fallback,sans-serif" font-size="16" fill="#22384e" text-anchor="middle">
+  <text x="165" y="30" font-size="18" fill="#263c48" text-anchor="middle" font-weight="bold">笔记标题</text>
+  <text x="421" y="30" font-size="18" fill="#263c48" text-anchor="middle" font-weight="bold">词</text>
+  <text x="670" y="30" font-size="18" fill="#263c48" text-anchor="middle" font-weight="bold">包含这个词的笔记</text>
+  <path d="M16 53q129 -2 259 0l-1 65q-130 2 -258 -1Z" fill="#daedfc" stroke="#385266" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="translate(52 85)">
+  <path d="M-17 -22L5 -22L17 -11L16 22L-17 21ZM5 -22V-11H17" fill="#fff" stroke="#385266" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="0" y="9" font-size="16" fill="#263c48" text-anchor="middle" font-weight="bold">甲</text>
+  </g>
+  <text x="91" y="91" font-size="18" fill="#263c48" text-anchor="start" font-weight="bold">分片位图实践</text>
+  <path d="M16 164q129 -2 259 0l-1 65q-130 2 -258 -1Z" fill="#ebe3ff" stroke="#385266" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="translate(52 196)">
+  <path d="M-17 -22L5 -22L17 -11L16 22L-17 21ZM5 -22V-11H17" fill="#fff" stroke="#385266" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="0" y="9" font-size="16" fill="#263c48" text-anchor="middle" font-weight="bold">乙</text>
+  </g>
+  <text x="91" y="202" font-size="18" fill="#263c48" text-anchor="start" font-weight="bold">位图的内存开销</text>
+  <path d="M365 52q56 -2 112 0l-1 46q-56 2 -111 -1Z" fill="#ffedc6" stroke="#385266" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="421.0" y="80.78" font-size="17" fill="#263c48" text-anchor="middle" font-weight="bold">分片</text>
+  <path d="M484 75H558" fill="none" stroke="#385266" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <g transform="translate(615 75)">
+  <path d="M-17 -22L5 -22L17 -11L16 22L-17 21ZM5 -22V-11H17" fill="#daedfc" stroke="#385266" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="0" y="9" font-size="16" fill="#263c48" text-anchor="middle" font-weight="bold">甲</text>
+  </g>
+  <path d="M365 117q56 -2 112 0l-1 46q-56 2 -111 -1Z" fill="#f3f7fa" stroke="#385266" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="421.0" y="145.78" font-size="17" fill="#263c48" text-anchor="middle" font-weight="bold">实践</text>
+  <path d="M484 140H558" fill="none" stroke="#385266" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <g transform="translate(615 140)">
+  <path d="M-17 -22L5 -22L17 -11L16 22L-17 21ZM5 -22V-11H17" fill="#daedfc" stroke="#385266" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="0" y="9" font-size="16" fill="#263c48" text-anchor="middle" font-weight="bold">甲</text>
+  </g>
+  <path d="M365 182q56 -2 112 0l-1 46q-56 2 -111 -1Z" fill="#ffedc6" stroke="#385266" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="421.0" y="210.78" font-size="17" fill="#263c48" text-anchor="middle" font-weight="bold">位图</text>
+  <path d="M484 205H558" fill="none" stroke="#385266" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <g transform="translate(615 205)">
+  <path d="M-17 -22L5 -22L17 -11L16 22L-17 21ZM5 -22V-11H17" fill="#daedfc" stroke="#385266" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="0" y="9" font-size="16" fill="#263c48" text-anchor="middle" font-weight="bold">甲</text>
+  </g>
+  <g transform="translate(700 205)">
+  <path d="M-17 -22L5 -22L17 -11L16 22L-17 21ZM5 -22V-11H17" fill="#ebe3ff" stroke="#385266" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="0" y="9" font-size="16" fill="#263c48" text-anchor="middle" font-weight="bold">乙</text>
+  </g>
+  <path d="M282 85L358 75" fill="none" stroke="#385266" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M282 92L358 140" fill="none" stroke="#385266" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M282 101L358 205" fill="none" stroke="#385266" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M282 202L358 211" fill="none" stroke="#385266" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <text x="399" y="265" font-size="16" fill="#51697d" text-anchor="middle">只画出部分词条。搜索「分片位图」时，按「分片」和「位图」分别查找。</text>
+  </g>
+</svg>

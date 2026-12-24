@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="316" viewBox="0 0 760 316" role="img" aria-labelledby="title">
+  <title id="title">对象名定位 MinIO 文件，上传地址用于直传，图片地址长期保存，下载地址按请求临时签发。</title>
+  <defs>
+    <marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0L10 5L0 10L3 5Z" fill="#38566b"/>
+    </marker>
+    <g id="image" stroke="#384956" stroke-width="1.6" stroke-linejoin="round">
+      <path d="M-25-19L25-20L24 19L-25 18Z" fill="white"/>
+      <circle cx="12" cy="-9" r="5" fill="#ffd083"/>
+      <path d="M-25 12L-9-8L3 7L12-2L24 12V19L-25 18Z" fill="#a8d7bf"/>
+    </g>
+    <g id="screen" stroke="#384956" stroke-width="1.8" stroke-linejoin="round">
+      <path d="M-58-31Q-3-33 58-31L57 32L-58 31Z" fill="#f4faff"/>
+      <path d="M-58-31Q-3-33 58-31L58-17L-58-16Z" fill="#cde7fb"/>
+      <circle cx="-48" cy="-24" r="2" fill="white"/><circle cx="-39" cy="-24" r="2" fill="white"/>
+      <use href="#image" transform="translate(0 7) scale(.92)"/>
+    </g>
+    <g id="file" stroke="#384956" stroke-width="1.8" stroke-linejoin="round">
+      <path d="M-149-35L-119-36L-110-27L148-28L149 34Q0 36-148 34Z"/>
+      <use href="#image" x="-111" y="3"/>
+    </g>
+  </defs>
+  <rect width="760" height="316" fill="white"/>
+  <g font-family="Droid Sans Fallback,sans-serif" font-size="17" fill="#263c48" text-anchor="middle">
+    <path d="M425 8Q579 5 749 9L748 261L424 262Z" fill="#f7fbfa" stroke="#78a794" stroke-dasharray="6 5" stroke-width="1.8"/>
+    <text x="587" y="32" font-weight="bold">① MinIO 对象名（不是 URL）</text>
+    <use href="#file" x="587" y="89" fill="#ffedc4"/>
+    <text x="622" y="87">临时文件</text>
+    <text x="622" y="110" font-size="16"><tspan fill="#93461c" font-weight="bold">uploads/</tspan>posts/100/abc.png</text>
+    <use href="#file" x="587" y="214" fill="#d3f2e3"/>
+    <text x="622" y="212">正式文件</text>
+    <text x="622" y="235" font-size="16">posts/100/abc.png</text>
+    <use href="#screen" x="74" y="80"/>
+    <text x="74" y="33">作者上传</text>
+    <use href="#screen" x="74" y="206"/>
+    <text x="74" y="160">浏览器读图</text>
+    <path d="M290 173Q349 171 409 174L408 240L290 239Z" fill="#cde7fb" stroke="#384956" stroke-width="1.8"/>
+    <text x="349" y="200" font-weight="bold">Folio</text>
+    <text x="349" y="224">检查读权限</text>
+    <g stroke="#38566b" stroke-width="2" fill="none" marker-end="url(#tip)">
+      <path d="M140 84Q298 82 431 86"/>
+      <path d="M486 130Q484 150 486 171"/>
+      <path d="M139 190Q214 188 282 190"/>
+      <path d="M282 220Q206 222 139 220"/>
+      <path d="M74 244L75 280Q75 291 90 291L571 290Q586 290 586 277L586 255"/>
+    </g>
+    <text x="284" y="66" font-weight="bold">② 上传地址（10 分钟）</text>
+    <text x="284" y="105">直接写入临时文件</text>
+    <text x="618" y="153">Folio 校验后另存</text>
+    <text x="210" y="139" font-weight="bold">③ 图片地址（稳定引用）</text>
+    <text x="211" y="256" font-size="16">④ 下载地址（2 分钟）</text>
+  </g>
+</svg>

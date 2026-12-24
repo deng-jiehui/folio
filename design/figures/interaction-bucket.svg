@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="259" viewBox="0 0 800 259" role="img" aria-labelledby="title desc">
+  <title id="title">同一位读者的点赞和收藏共用一个令牌桶</title>
+  <desc id="desc">点赞取走桶里最后一个令牌。紧接着的收藏因为令牌不足而被拒绝。稍后重试时，按经过的时间补足令牌，收藏请求得以通过。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0L10 5L0 10L3 5Z" fill="#385266"/>
+    </marker>
+    <g id="bucket" stroke="#385266" stroke-width="1.75">
+      <path d="M-56 0L-42 84C-37 101 38 100 42 84L56 0" fill="#e7f3fc"/>
+      <path d="M-56 0C-57 -19 56 -19 56 0C56 19 -56 19 -56 0Z" fill="#fff"/>
+      <path d="M-48 23Q-4 68 48 23" fill="none" stroke="#7897ac"/>
+      <circle cx="-48" cy="23" r="3" fill="#fff"/>
+      <circle cx="48" cy="23" r="3" fill="#fff"/>
+    </g>
+    <g id="coin" stroke="#385266" stroke-width="1.6">
+      <circle r="16" fill="#ffdb91"/>
+      <circle r="11" stroke="#bb7d2b" fill="none" stroke-width="1.2"/>
+      <path d="M0 -6V6" fill="none" stroke-width="2.4"/>
+    </g>
+    <g id="favorite">
+      <path d="M-9 -12H9V12L0 6L-9 12Z" fill="#f5c476" stroke="#385266" stroke-width="1.75"/>
+    </g>
+    <g id="take">
+      <path d="M31 53Q65 30 98 53" fill="none" stroke="#385266" stroke-width="1.9" marker-end="url(#arrow)"/>
+      <use href="#coin" x="0" y="66"/>
+    </g>
+  </defs>
+  <rect width="800" height="259" fill="#fff"/>
+  <g font-family="Droid Sans Fallback,sans-serif" text-anchor="middle" font-size="16" fill="#22384e" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M266 17V242M533 17V242" stroke="#a3b7c4" stroke-width="1.3" stroke-dasharray="5 5"/>
+    <g font-weight="bold" font-size="18">
+      <text x="133" y="31">点赞</text>
+      <text x="400" y="31">紧接着收藏</text>
+      <text x="666" y="31">稍后重试收藏</text>
+    </g>
+    <g transform="translate(85 95)">
+      <use href="#bucket"/>
+      <use href="#take"/>
+      <path d="M128 75C102 58 118 42 128 53C138 42 154 58 128 75Z" fill="#ec836f" stroke="#cf5849" stroke-width="1.8"/>
+      <text x="4" y="-35">只剩一个</text>
+    </g>
+    <g transform="translate(352 95)">
+      <use href="#bucket"/>
+      <text x="0" y="73" fill="#51697d">空</text>
+      <path d="M31 53Q65 30 98 53" stroke-dasharray="4 5" stroke="#98aeba" stroke-width="1.7" fill="none"/>
+      <circle cx="66" cy="43" r="13" fill="#ffe3db" stroke="#cf5849" stroke-width="1.7"/>
+      <path d="M60 37l12 12M72 37L60 49" stroke="#b64a32" stroke-width="2"/>
+      <use href="#favorite" x="128" y="61" opacity=".46"/>
+      <text x="4" y="-35">还没补够</text>
+    </g>
+    <g transform="translate(619 95)">
+      <use href="#bucket"/>
+      <use href="#take"/>
+      <use href="#favorite" x="128" y="61"/>
+      <circle cx="-31" cy="-37" r="12" stroke="#385266" stroke-width="1.6" fill="#fff"/>
+      <path d="M-31 -45V-37L-25 -33" stroke="#385266" stroke-width="1.7" fill="none"/>
+      <text x="39" y="-32">按时间补充</text>
+      <path d="M0 -21V16" stroke="#385266" stroke-width="1.8" marker-end="url(#arrow)"/>
+    </g>
+    <g font-size="17" font-weight="bold">
+      <text x="133" y="231" fill="#146d59">扣一个令牌，放行</text>
+      <text x="400" y="231" fill="#914527">令牌不足，拒绝</text>
+      <text x="666" y="231" fill="#146d59">补足后扣一个，放行</text>
+    </g>
+  </g>
+</svg>

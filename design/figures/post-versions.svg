@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="386" viewBox="0 0 780 386" role="img" aria-labelledby="title">
+  <title id="title">同一篇笔记的编辑版本从草稿表的 2 接到发布表的 3，保存修改稿后为 4，发布修改后为 5。发布内容版本只在首次发布和发布修改时变化。</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0L10 5L0 10L3 5Z" fill="#28628c"/>
+    </marker>
+    <path id="paper" d="M-11 -15L3 -15L12 -6L11 15L-12 14ZM3 -15V-6H12M-6 1H6M-6 7H3" stroke="#395467" stroke-width="1.6" stroke-linejoin="round"/>
+    <g id="draft" stroke="#384f5e" stroke-width="1.7" stroke-linejoin="round">
+      <path d="M139 -24Q257 -26 388 -24L387 24Q259 26 140 24Z" fill="#ffedc6"/>
+      <path d="M243 -24L244 24"/>
+      <use href="#paper" x="165" fill="#fff"/>
+    </g>
+    <g id="empty">
+      <use href="#draft" opacity=".35" stroke-dasharray="5 4"/>
+      <text x="316" y="6" fill="#637888">新稿已移除</text>
+    </g>
+    <g id="published" stroke="#384f5e" stroke-width="1.7" stroke-linejoin="round">
+      <path d="M455 -24Q608 -26 757 -24L756 24Q598 26 456 24Z" fill="#daedfc"/>
+      <path d="M608 -24L607 24"/>
+    </g>
+    <path id="edit" d="M-17 0C-17 -23 16 -23 17 -1C19 22 -17 23 -17 0Z" fill="#fff" stroke="#28628c" stroke-width="2"/>
+    <path id="release" d="M-17 -15L17 -16L18 15L-17 16Z" fill="#d6f2e5" stroke="#33725e" stroke-width="1.8" stroke-linejoin="round"/>
+  </defs>
+  <rect width="780" height="386" fill="#fff"/>
+  <g font-family="Droid Sans Fallback,sans-serif" font-size="17" text-anchor="middle" fill="#263c48">
+    <g font-weight="bold"><text x="264" y="23">草稿表 post_drafts</text><text x="606" y="23">发布表 posts</text></g>
+    <g font-size="16">
+      <text x="191" y="51">稿件</text><text x="316" y="51" fill="#22567b">draft_version</text>
+      <text x="531" y="51" fill="#22567b">edit_version</text><text x="682" y="51" fill="#23624a">revision</text>
+    </g>
+    <text x="66" y="94">保存新稿</text>
+    <use href="#draft" y="88"/><text x="207" y="94">新稿</text>
+    <path d="M456 64Q600 62 756 64L757 112L455 113Z" fill="#f9fbfc" stroke="#9aacb8" stroke-width="1.6" stroke-dasharray="6 5"/>
+    <text x="606" y="94" fill="#627888">尚无发布记录</text>
+    <text x="66" y="173">首次发布</text>
+    <use href="#empty" y="167"/><text x="207" y="173" fill="#899aa4" opacity=".8">新稿</text>
+    <use href="#published" y="167"/>
+    <text x="66" y="252">保存修改稿</text>
+    <use href="#draft" y="246"/><text x="209" y="252">修改稿</text>
+    <text x="316" y="252" fill="#6d542e">NULL</text>
+    <use href="#published" y="246"/>
+    <text x="66" y="331">发布修改</text>
+    <g transform="translate(0 325)">
+      <use href="#draft" opacity=".35" stroke-dasharray="5 4"/>
+      <text x="209" y="6" fill="#899aa4" opacity=".8">修改稿</text>
+      <text x="316" y="6" fill="#637888">修改稿已移除</text>
+      <use href="#published"/>
+    </g>
+    <g fill="none" stroke="#28628c" stroke-width="2.3" marker-end="url(#arrow)">
+      <path d="M338 89C426 88 417 166 508 167"/>
+      <path d="M531 188Q530 209 531 223"/>
+      <path d="M531 267Q532 284 531 302"/>
+    </g>
+    <text x="376" y="135" fill="#22567b" font-size="15">加 1</text>
+    <g font-size="19" fill="#22567b" font-weight="bold">
+      <use href="#edit" x="316" y="88"/><text x="316" y="95">2</text>
+      <use href="#edit" x="531" y="167"/><text x="531" y="174">3</text>
+      <use href="#edit" x="531" y="246"/><text x="531" y="253">4</text>
+      <use href="#edit" x="531" y="325"/><text x="531" y="332">5</text>
+    </g>
+    <g font-size="19" fill="#23624a" font-weight="bold">
+      <use href="#release" x="682" y="167"/><text x="682" y="174">1</text>
+      <use href="#release" x="682" y="246"/><text x="682" y="253">1</text>
+      <use href="#release" x="682" y="325"/><text x="682" y="332">2</text>
+    </g>
+    <text x="531" y="377" fill="#22567b">编辑版本</text>
+    <text x="682" y="377" fill="#23624a">发布内容版本</text>
+  </g>
+</svg>

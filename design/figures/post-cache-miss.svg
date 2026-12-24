@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="440" viewBox="0 0 800 440" role="img" aria-labelledby="title">
+  <title id="title">笔记永久删除后，重复访问旧链接的匿名请求命中空值，登录请求仍查主库。</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0L10 5L0 10L3 5Z" fill="#385266"/>
+    </marker>
+    <g id="person" stroke="#385266" stroke-width="1.7">
+      <circle cy="-11" r="11"/>
+      <path d="M-20 20Q-19 3 0 3Q19 3 20 20Z"/>
+    </g>
+    <g id="tray" stroke="#385266" stroke-width="1.8">
+      <path d="M-46 0L-36-26Q0-28 36-26L46 0V32H-46Z" fill="#e4e9ec"/>
+      <path d="M-36-5Q0-8 36-5" stroke="#9daeb9" fill="none"/>
+    </g>
+    <g id="front">
+      <path d="M-46 0L-18 1L-13 7H13L18 0L46-1L45 33Q0 35-45 33Z" stroke="#385266" stroke-width="1.8"/>
+    </g>
+    <g id="empty">
+      <path d="M-52-21L51-22L52 22L-52 21Z" fill="#ffe4ae" stroke="#385266" stroke-width="1.7"/>
+      <text x="-3" y="6" font-size="18" font-weight="bold">A：空值</text>
+      <g transform="translate(50 -20)" stroke="#385266" stroke-width="1.7">
+        <circle r="15" fill="white"/>
+        <path d="M0-9V0L6 4" fill="none"/>
+      </g>
+    </g>
+    <g id="page" stroke="#385266" stroke-width="1.7">
+      <path d="M-83-42Q1-44 83-42L82 41Q1 43-83 41Z" fill="white"/>
+      <path d="M-82-22H82" fill="none" stroke="#b5c8d5"/>
+      <path d="M-72-32h1m7 0h1m7 0h1" stroke-width="3"/>
+    </g>
+  </defs>
+  <rect width="800" height="440" fill="white"/>
+  <g font-family="Droid Sans Fallback,sans-serif" font-size="16" fill="#263c48" text-anchor="middle" stroke-linecap="round" stroke-linejoin="round">
+    <text x="19" y="24" text-anchor="start" font-size="18" font-weight="bold">笔记 A 已永久删除，读者通过旧链接访问，缓存未命中</text>
+    <g transform="translate(0 78)">
+      <use href="#person" x="82" fill="#daedfc"/>
+      <use href="#tray" x="278"/><use href="#front" x="278" fill="#daedfc"/>
+      <text x="278" y="25">发布表</text>
+      <use href="#tray" x="386"/><use href="#front" x="386" fill="#fff1ce"/>
+      <text x="386" y="25">草稿表</text>
+      <use href="#empty" x="650"/>
+      <g fill="none" stroke="#385266" stroke-width="2.1" marker-end="url(#arrow)">
+        <path d="M114 0Q162-2 219 0"/><path d="M446 0Q510 2 586 0"/>
+      </g>
+      <text x="82" y="60">匿名请求</text><text x="332" y="60">主库两张表都没有 A</text>
+      <text x="650" y="60" font-weight="bold">Redis 记下空值，保留 3 秒</text>
+    </g>
+    <path d="M17 158Q387 160 783 158" stroke="#b5c8d5" stroke-width="1.5" fill="none" stroke-dasharray="6 6"/>
+    <text x="19" y="188" text-anchor="start" font-weight="bold" font-size="18">空值过期前，再次访问同一个链接</text>
+    <g transform="translate(245 302)">
+      <g stroke="#385266" stroke-width="1.8">
+        <path d="M-76-65V82C-76 113 76 113 76 82V-65" fill="#daf2e7"/>
+        <ellipse cy="-65" rx="76" ry="20" fill="white"/>
+      </g>
+      <text y="-59" font-weight="bold" font-size="18">Redis</text>
+      <use href="#empty" y="14"/>
+      <text y="71" fill="#955115">尚未过期</text>
+    </g>
+    <g transform="translate(0 245)">
+      <g fill="#daedfc">
+        <use href="#person" x="45" y="-5"/><use href="#person" x="93" y="-5"/><use href="#person" x="69" y="6"/>
+      </g>
+      <text x="68" y="56">匿名重复访问</text>
+      <g transform="translate(456 0)" stroke="#385266" stroke-width="1.8">
+        <path d="M-40 24V-6H-27V24ZM27 24V-6H40V24Z" fill="#e4e9ec"/>
+        <path d="M-50-12L50-13V2L-50 3Z" fill="#fff1ce"/>
+        <path d="M-44-1L-36-9M-27-1L-19-9M19-1L27-9M36-1L44-9" stroke="#d47a39" stroke-width="4"/>
+        <circle cy="-6" r="17" fill="#e57454"/><path d="M-9-6H9" stroke="white" stroke-width="5"/>
+      </g>
+      <text x="456" y="56" font-weight="bold" fill="#a74221">不再查主库</text>
+      <use href="#page" x="682"/>
+      <text x="682" y="1" fill="#a74221" font-weight="bold">404</text>
+      <text x="682" y="25">笔记不存在</text>
+    </g>
+    <g transform="translate(0 372)">
+      <use href="#person" x="69" fill="#ffdf9f"/>
+      <text x="69" y="56">已登录读者访问</text>
+      <g transform="translate(456 0) scale(.62)">
+        <use href="#tray" x="-54"/><use href="#front" x="-54" fill="#daedfc"/>
+        <use href="#tray" x="54"/><use href="#front" x="54" fill="#fff1ce"/>
+      </g>
+      <text x="456" y="56" fill="#22567b" font-weight="bold">回查主库，仍未找到</text>
+      <use href="#page" x="682"/>
+      <text x="682" y="1" fill="#a74221" font-weight="bold">404</text>
+      <text x="682" y="25">笔记不存在</text>
+    </g>
+    <g fill="none" stroke="#385266" stroke-width="2.1" marker-end="url(#arrow)">
+      <path d="M122 245L158 245"/><path d="M333 245Q364 244 394 245"/><path d="M518 245Q554 246 587 245"/>
+      <path d="M103 372Q130 371 158 372"/><path d="M333 372Q360 373 385 372"/><path d="M528 372Q555 371 587 372"/>
+    </g>
+  </g>
+</svg>

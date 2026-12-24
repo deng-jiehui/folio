@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="466" viewBox="0 0 800 466" role="img" aria-labelledby="title desc">
+  <title id="title">输入「分片位图」后，四个候选标题中只有两个进入联想列表</title>
+  <desc id="desc">按列追踪四篇笔记。A 的标题和 Redis 一致，直接保留。B 标题不同，C 和 D 未命中，三篇合并查一次 MySQL。主库确认 B 的候选标题有效，C 已改名，D 已撤下，列表按原顺序显示 A、B。</desc>
+  <defs>
+    <marker id="blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10L3 5Z" fill="#365f85"/></marker>
+    <marker id="green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10L3 5Z" fill="#16745f"/></marker>
+    <g id="db" stroke="#385266" stroke-width="1.6">
+      <path d="M-17-12V13C-17 21 17 21 17 13V-12Z"/>
+      <ellipse cy="-12" rx="17" ry="6" fill="#fff"/>
+      <path d="M-17-4C-17 4 17 4 17-4M-17 5C-17 13 17 13 17 5" fill="none"/>
+    </g>
+    <g id="paper" stroke="#385266" stroke-width="1.55">
+      <path d="M-63-29Q-10-30 48-29L63-14L62 29Q6 30-63 29Z"/>
+      <path d="M48-29V-14H63" fill="white"/>
+    </g>
+    <g id="candidate">
+      <use href="#paper" fill="white"/>
+      <path d="M-56-14Q-43-15-31-14L-32 14H-56Z" fill="#daedfc"/>
+      <path d="M-20-21Q12-22 44-21V-1H-20Z" fill="#ffe7aa"/>
+      <text x="12" y="-6" font-size="15">分片位图</text>
+      <path d="M0 35V82" stroke="#365f85" stroke-width="1.9" fill="none" marker-end="url(#blue)"/>
+    </g>
+    <g id="match">
+      <use href="#paper" fill="#d9f1e5"/>
+      <path d="M-51-3L-44 4L-32-10" fill="none" stroke="#16745f" stroke-width="2.5"/>
+      <text x="11" y="-6" font-size="15">分片位图</text>
+    </g>
+    <g id="miss">
+      <path d="M-53-21Q-6-22 53-21L52 21Q0 22-53 21Z" fill="#fff5e6" stroke="#b07846" stroke-width="1.6" stroke-dasharray="5 4"/>
+      <text y="6" font-size="16" fill="#94491e">未命中</text>
+    </g>
+    <g id="skip" stroke="#a65a30" stroke-width="1.8">
+      <path d="M0 0V50" stroke-dasharray="5 5"/>
+      <circle cy="65" r="13" fill="#ffedcf"/>
+      <path d="M-5 60L5 70M5 60L-5 70"/>
+    </g>
+  </defs>
+  <rect width="800" height="466" fill="white"/>
+  <g font-family="Droid Sans Fallback,sans-serif" text-anchor="middle" font-size="16" fill="#263c48" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M142 10Q468 8 786 10L785 92Q461 94 142 92Z" stroke="#597896" stroke-width="1.55" fill="#f5f9ff"/>
+    <path d="M142 128Q472 126 786 128L785 210Q455 212 142 210Z" stroke="#8cb4a7" stroke-width="1.55" fill="#f3faf6"/>
+    <path d="M302 254Q530 252 786 254L785 336Q534 338 302 336Z" stroke="#a2b5c5" stroke-width="1.5" fill="#f5f9fc"/>
+    <path d="M12 364Q404 362 788 364" fill="none" stroke="#a9bdcc" stroke-width="1.4" stroke-dasharray="5 6"/>
+    <use href="#db" x="30" y="51" fill="#dfedfc"/>
+    <use href="#db" x="30" y="169" fill="#d9f1e5"/>
+    <use href="#db" x="30" y="295" fill="#dfedfc"/>
+    <g text-anchor="start">
+      <text x="58" y="47" font-weight="bold">ES</text><text x="58" y="69">候选标题</text>
+      <text x="58" y="165" font-weight="bold">Redis</text><text x="58" y="187">详情缓存</text>
+      <text x="58" y="291" font-weight="bold">MySQL</text><text x="58" y="313">发布表</text>
+      <text x="19" y="409" font-weight="bold">输入框</text><text x="19" y="431">联想列表</text>
+    </g>
+    <g transform="translate(0 51)" font-size="15">
+      <use href="#candidate" x="224"/><use href="#candidate" x="384"/>
+      <use href="#candidate" x="544"/><use href="#candidate" x="704"/>
+      <g font-weight="bold" font-size="17" fill="#275780">
+        <text x="180" y="6">A</text><text x="340" y="6">B</text>
+        <text x="500" y="6">C</text><text x="660" y="6">D</text>
+      </g>
+      <text x="236" y="17">与签到统计</text><text x="396" y="17">的内存开销</text>
+      <text x="556" y="17">入门</text><text x="716" y="17">实践</text>
+    </g>
+    <text x="464" y="116" fill="#51697d" font-size="15">按 ID 批量读取</text>
+    <g transform="translate(0 169)" font-size="15">
+      <use href="#match" x="224"/><text x="235" y="17">与签到统计</text>
+      <use href="#paper" x="384" fill="#fff5e6"/>
+      <text x="384" y="-6" font-size="15">分片位图</text>
+      <path d="M341 0H427L426 22H342Z" fill="#ffe1b0"/>
+      <text x="384" y="17" fill="#8f471f">的空间占用</text>
+      <use href="#miss" x="544"/><use href="#miss" x="704"/>
+    </g>
+    <g stroke="#365f85" stroke-width="1.9" fill="none" marker-end="url(#blue)">
+      <path d="M384 204V259"/><path d="M544 196V259"/><path d="M704 196V259"/>
+    </g>
+    <text x="464" y="238" font-size="15" fill="#51697d">批量查一次主库</text>
+    <g transform="translate(0 295)" font-size="15">
+      <use href="#match" x="384"/><text x="395" y="17">的内存开销</text>
+      <use href="#paper" x="544" fill="#fff5e6"/>
+      <text x="544" y="-6" font-size="15">分片位图</text>
+      <path d="M523 0H565L564 22H524Z" fill="#ffe1b0"/>
+      <text x="544" y="17" fill="#8f471f">进阶</text>
+      <use href="#paper" x="704" fill="#ffdfd4" opacity=".55" stroke-dasharray="5 4"/>
+      <text x="704" y="6" fill="#92512e">已撤下</text>
+    </g>
+    <g stroke="#16745f" stroke-width="2" fill="none" marker-end="url(#green)">
+      <path d="M224 204Q223 280 224 347Q224 354 215 354H160Q148 354 148 366V400H163"/>
+      <path d="M384 330V424Q384 436 371 436H344"/>
+    </g>
+    <text x="211" y="300" text-anchor="end" fill="#146d59">直接保留</text>
+    <text x="397" y="403" text-anchor="start" fill="#146d59">标题一致</text>
+    <use href="#skip" x="544" y="341"/><use href="#skip" x="704" y="341"/>
+    <text x="544" y="447" fill="#934829">标题已改，跳过</text>
+    <text x="704" y="447" fill="#934829">不再公开，跳过</text>
+    <g transform="translate(170 383)">
+      <rect y="3" width="166" height="72" rx="7" fill="#e6edf2"/>
+      <rect width="166" height="72" rx="7" stroke="#bccedc" stroke-width="1.35" fill="white"/>
+      <path d="M9 36H157" stroke="#d1dee7" stroke-width="1.2"/>
+      <text x="83" y="24"><tspan font-weight="bold" fill="#106c56">分片位图</tspan>与签到统计</text>
+      <text x="83" y="59"><tspan font-weight="bold" fill="#106c56">分片位图</tspan>的内存开销</text>
+    </g>
+  </g>
+</svg>

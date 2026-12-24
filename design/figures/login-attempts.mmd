@@ -1,0 +1,16 @@
+flowchart TD
+    A[按邮箱查用户] -->|未注册| B[404 账号不存在]
+    A -->|已注册| C[Redis 计数加一]
+    C -->|第 1 次| D[有效期设为 5 分钟]
+    C -->|第 2～4 次| E[保留到期时间]
+    C -->|第 5 次| F[改为 1 分钟后到期]
+    C -->|第 6 次起| G[429 尝试次数过多<br/>不延长冷却时间]
+    D --> H[核对密码]
+    E --> H
+    F --> H
+    H -->|正确| I[删除计数器<br/>继续签发令牌]
+    H -->|错误| J[401 密码错误<br/>保留计数器]
+    style B fill:#fff0ce
+    style G fill:#fff0ce
+    style J fill:#fff0ce
+    style I fill:#dcf2e9

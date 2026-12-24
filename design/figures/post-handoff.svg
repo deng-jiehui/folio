@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="216" viewBox="0 0 740 216" role="img" aria-labelledby="t">
+ <title id="t">同一篇笔记首次发布前锁新稿，发布后锁发布版</title>
+ <defs>
+  <g id="lock" stroke="#384d5d" stroke-width="2.2"><path d="M-9-2V-9A9 9 0 0 1 9-9V-2" fill="none"/><rect x="-14" y="-4" width="28" height="20" rx="4" fill="#ffc26d"/><path d="M0 3V11" stroke-width="4"/></g>
+  <g id="row" stroke="#384d5d" stroke-width="1.8"><path d="M-113-25L112-26L113 25L-113 26Z"/></g>
+ </defs>
+ <rect width="740" height="216" fill="#fff"/>
+ <g font-family="Droid Sans Fallback,sans-serif" fill="#263c48" font-size="17" text-anchor="middle">
+  <text x="238" y="25">首次发布前</text><text x="604" y="25">首次发布后</text>
+  <text x="61" y="82">草稿表</text><text x="61" y="176">发布表</text>
+  <use href="#row" x="238" y="76" fill="#ffdf99"/><use href="#row" x="604" y="170" fill="#c5e4fd"/>
+  <g opacity=".5" stroke-dasharray="5 5"><use href="#row" x="604" y="76" fill="#ffefcc"/><use href="#row" x="238" y="170" fill="#f5f8ff"/></g>
+  <text x="218" y="82">锁住新稿</text><use href="#lock" x="319" y="76"/>
+  <text x="584" y="176">锁住发布版</text><use href="#lock" x="686" y="170"/>
+  <g fill="#657783"><text x="604" y="82">新稿已移除</text><text x="238" y="176">尚未发布</text></g>
+  <path d="M360 76C410 77 411 168 480 170M467 160L481 170L466 177" fill="none" stroke="#38566b" stroke-width="2.5"/><text x="428" y="73">首发提交</text>
+ </g>
+</svg>

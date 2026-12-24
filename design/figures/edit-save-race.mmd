@@ -1,0 +1,15 @@
+sequenceDiagram
+    participant C as 电脑保存标题
+    participant M as MySQL
+    participant P as 手机保存正文
+    Note over C,P: 两个窗口打开同一篇已发布笔记，拿到相同的编辑版本
+    C->>M: 请求锁住发布行
+    M-->>C: 拿到行锁，读出编辑版本
+    P->>M: 请求锁住同一行
+    Note over P: 等待电脑提交
+    Note over C: 版本匹配
+    C->>M: 插入带新标题的修改稿
+    C->>M: 递增编辑版本，提交事务
+    M-->>P: 拿到行锁，读到新版本
+    Note over P: 提交的版本已过期
+    P->>M: 回滚，保留已有修改稿

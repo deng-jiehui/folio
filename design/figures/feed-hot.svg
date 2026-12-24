@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="373" viewBox="0 0 800 373" role="img" aria-labelledby="title">
+<title id="title">近期热门页示意。前两篇笔记中，排在第一的笔记点赞较少，收藏更多。</title>
+<g font-family="Droid Sans Fallback,sans-serif" font-size="15" fill="#22384e" stroke-linejoin="round" stroke-linecap="round">
+  <rect x="1" y="1" width="798" height="371" rx="10" fill="#fff" stroke="#bfced9"/>
+  <g transform="translate(24 18)">
+    <path d="M0 0H22V7H8V12H19V19H8V27H0Z" stroke="none" stroke-width="0" fill="#16745f"/>
+    <text x="27" y="24" font-size="29" font-weight="bold" font-family="Georgia,serif">Folio</text>
+  </g>
+  <rect x="194" y="13" width="343" height="37" rx="7" fill="#f2f5f8"/>
+  <circle cx="214" cy="30" r="6" fill="none" stroke="#607488" stroke-width="1.8"/>
+  <path d="M218 34l6 6" stroke="#607488" stroke-width="1.8" fill="none"/>
+  <text x="235" y="37" font-size="16" fill="#607488">搜索笔记</text>
+  <rect x="628" y="14" width="100" height="36" rx="6" fill="#146d59"/>
+  <text x="678" y="37.25" fill="#fff" text-anchor="middle">＋ 写笔记</text>
+  <circle cx="762" cy="31" r="17" fill="#ffe1a9"/>
+  <text x="762" y="36" text-anchor="middle">A</text>
+  <path d="M1 62l798 0" stroke="#dce4eb" stroke-width="1" fill="none"/>
+  <text x="29" y="98" font-size="16" fill="#607488">最新发布</text>
+  <text x="131" y="98" font-size="17" fill="#146d59" font-weight="bold">近期热门</text>
+  <path d="M1 116l798 0" stroke="#dce4eb" stroke-width="1" fill="none"/>
+  <path d="M131 115l68 0" stroke="#146d59" stroke-width="3" fill="none"/>
+  <text x="765" y="98" font-size="14" fill="#607488" text-anchor="end">近 7 天发布，每 15 分钟更新</text>
+  <rect x="27" y="140" width="36" height="36" rx="8" fill="#ffe7d0"/>
+  <text x="45" y="165" font-size="21" fill="#a14e27" font-weight="bold" text-anchor="middle">1</text>
+  <text x="86" y="154" font-size="19" font-weight="bold">用一张图理解 MySQL 联合索引</text>
+  <circle cx="97" cy="180" r="11" fill="#d8eafa"/>
+  <text x="97" y="184" font-size="12" text-anchor="middle">作</text>
+  <text x="116" y="185" font-size="14" fill="#607488">作者</text>
+  <text x="169" y="185" font-size="14" fill="#607488">12 分钟前</text>
+  <text x="320" y="185" font-size="14" fill="#106c56"># MySQL　 # 索引</text>
+  <g transform="translate(636 163) scale(1)">
+    <path d="M0 6C-13 -2 -5 -12 0 -6C5 -12 13 -2 0 6Z" stroke="#d66352" stroke-width="1.55" fill="#ec836f"/>
+  </g>
+  <text x="652" y="168" font-size="14" fill="#607488">86</text>
+  <g transform="translate(705 163) scale(1)">
+    <path d="M-5 -7H5V7L0 3L-5 7Z" stroke="#ad7425" stroke-width="1.55" fill="#f5c476"/>
+  </g>
+  <text x="720" y="168" font-size="14" fill="#607488">33</text>
+  <path d="M26 201l747 0" stroke="#dce4eb" stroke-width="1" fill="none"/>
+  <rect x="27" y="224" width="36" height="36" rx="8" fill="#e9edf4"/>
+  <text x="45" y="249" font-size="21" fill="#52697d" font-weight="bold" text-anchor="middle">2</text>
+  <text x="86" y="238" font-size="19" font-weight="bold">一次线上慢查询排查记录</text>
+  <circle cx="97" cy="264" r="11" fill="#e4defb"/>
+  <text x="97" y="268" font-size="12" text-anchor="middle">C</text>
+  <text x="116" y="269" font-size="14" fill="#607488">用户 C</text>
+  <text x="169" y="269" font-size="14" fill="#607488">昨天</text>
+  <text x="320" y="269" font-size="14" fill="#106c56"># SQL　 # 性能优化</text>
+  <g transform="translate(636 247) scale(1)">
+    <path d="M0 6C-13 -2 -5 -12 0 -6C5 -12 13 -2 0 6Z" stroke="#607488" stroke-width="1.55" fill="none"/>
+  </g>
+  <text x="652" y="252" font-size="14" fill="#607488">105</text>
+  <g transform="translate(705 247) scale(1)">
+    <path d="M-5 -7H5V7L0 3L-5 7Z" stroke="#607488" stroke-width="1.55" fill="none"/>
+  </g>
+  <text x="720" y="252" font-size="14" fill="#607488">18</text>
+  <path d="M26 285l747 0" stroke="#dce4eb" stroke-width="1" fill="none"/>
+  <rect x="27" y="308" width="36" height="36" rx="8" fill="#f4e6db"/>
+  <text x="45" y="333" font-size="21" fill="#945734" font-weight="bold" text-anchor="middle">3</text>
+  <text x="86" y="322" font-size="19" font-weight="bold">用 Go 实现一个并发任务队列</text>
+  <circle cx="97" cy="348" r="11" fill="#ffdfcc"/>
+  <text x="97" y="352" font-size="12" text-anchor="middle">B</text>
+  <text x="116" y="353" font-size="14" fill="#607488">用户 B</text>
+  <text x="169" y="353" font-size="14" fill="#607488">1 小时前</text>
+  <text x="320" y="353" font-size="14" fill="#106c56"># Go　 # 并发</text>
+  <g transform="translate(636 331) scale(1)">
+    <path d="M0 6C-13 -2 -5 -12 0 -6C5 -12 13 -2 0 6Z" stroke="#607488" stroke-width="1.55" fill="none"/>
+  </g>
+  <text x="652" y="336" font-size="14" fill="#607488">54</text>
+  <g transform="translate(705 331) scale(1)">
+    <path d="M-5 -7H5V7L0 3L-5 7Z" stroke="#ad7425" stroke-width="1.55" fill="#f5c476"/>
+  </g>
+  <text x="720" y="336" font-size="14" fill="#607488">19</text>
+</g>
+</svg>

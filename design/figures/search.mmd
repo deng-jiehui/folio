@@ -1,0 +1,10 @@
+flowchart TD
+    A[按 ID 回查 MySQL] --> B{仍然公开？}
+    B -->|是| C[从 MinIO 读取正文]
+    C --> D[覆盖索引内容和发布版本]
+    B -->|否| E[按 ID 删除旧文档]
+    D --> F[刷新后可搜到新结果]
+    E --> F
+    style B fill:#fff0ce
+    style E fill:#ffe4dc
+    style F fill:#dcf2e9

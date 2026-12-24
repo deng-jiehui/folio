@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="316" viewBox="0 0 760 316" role="img" aria-labelledby="title">
+  <title id="title">两个窗口打开同一份新稿。左窗口先保存，右窗口带旧版本提交，草稿仍保留左窗口的标题。</title>
+  <defs>
+    <g id="window" stroke="#384956" stroke-width="1.8" stroke-linejoin="round">
+      <path d="M-98-43Q-5-46 98-43L97 43Q6 45-98 43Z" fill="#f4faff"/>
+      <path d="M-98-43Q-5-46 98-43L98-18Q0-16-98-18Z" fill="#cce6fc"/>
+      <circle cx="-83" cy="-30" r="3" fill="white"/><circle cx="-71" cy="-30" r="3" fill="white"/>
+    </g>
+    <g id="paper" stroke="#384956" stroke-width="1.8" stroke-linejoin="round">
+      <path d="M-86-47L65-48L86-27L85 47Q0 49-86 47Z"/>
+      <path d="M65-48V-27H86" fill="white"/>
+      <path d="M-58 21L57 20M-58 31L25 30" opacity=".4"/>
+    </g>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0L10 5L0 10L3 5Z" fill="#38566b"/>
+    </marker>
+  </defs>
+  <rect width="760" height="316" fill="white"/>
+  <g font-family="Droid Sans Fallback,sans-serif" font-size="17" text-anchor="middle" fill="#263c48">
+    <g transform="translate(380 59)">
+      <use href="#paper" fill="#ffe1a0"/>
+      <text y="-17">新稿</text><text y="7">缓存笔记</text>
+    </g>
+    <g stroke="#38566b" stroke-width="2" fill="none" marker-end="url(#arrow)">
+      <path d="M285 59Q115 55 114 116"/><path d="M474 59Q643 55 646 116"/>
+      <path d="M115 220Q114 263 284 259"/><path d="M646 220Q647 261 505 259"/>
+    </g>
+    <text x="196" y="45">打开新稿</text><text x="564" y="45">打开同一份新稿</text>
+    <g transform="translate(115 168)">
+      <use href="#window"/><text y="-24">左窗口</text>
+      <text y="6">改为「缓存原理」</text><text y="31" fill="#285674">先保存</text>
+    </g>
+    <g transform="translate(646 168)">
+      <use href="#window"/><text y="-24">右窗口</text>
+      <text y="6">改为「缓存实践」</text><text y="31" fill="#91472c">稍后保存</text>
+    </g>
+    <path d="M278 175Q379 173 482 175" fill="none" stroke="#a0b2b8" stroke-dasharray="5 5" stroke-width="1.6"/>
+    <text x="380" y="161">两边打开时版本相同</text>
+    <g transform="translate(380 259)">
+      <use href="#paper" fill="#d3f2e3"/>
+      <text y="-17">保存后的新稿</text><text y="7" font-weight="bold">缓存原理</text>
+    </g>
+    <path d="M480 249L497 268M498 249L480 268" stroke="#ad4c36" stroke-width="3.5" stroke-linecap="round"/>
+    <text x="170" y="291" fill="#205b46">版本匹配，保存并更新版本</text>
+    <text x="606" y="291" fill="#94392f">版本已过期，拒绝覆盖</text>
+  </g>
+</svg>

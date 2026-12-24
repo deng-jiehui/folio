@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="446" viewBox="0 0 800 446" role="img" aria-labelledby="title">
+<title id="title">Folio 新稿编辑页示意。左侧编辑正文和插图，右侧设置封面、摘要、标签和首次发布的可见性。</title>
+<g font-family="Droid Sans Fallback,sans-serif" font-size="15" fill="#22384e" stroke-linejoin="round" stroke-linecap="round">
+  <rect x="1" y="1" width="798" height="444" rx="10" fill="#fff" stroke="#bfced9"/>
+  <g transform="translate(24 14)">
+    <path d="M0 0H22V7H8V12H19V19H8V27H0Z" stroke="none" stroke-width="0" fill="#16745f"/>
+    <text x="27" y="24" font-size="29" font-weight="bold" font-family="Georgia,serif">Folio</text>
+  </g>
+  <path d="M1 55l798 0" stroke="#dce4eb" stroke-width="1" fill="none"/>
+  <path d="M125 17l0 22" stroke="#dce4eb" stroke-width="1" fill="none"/>
+  <text x="145" y="34" fill="#607488">草稿箱</text>
+  <g transform="translate(208 28) scale(1)">
+    <path d="M-2 -5L3 0L-2 5" stroke="#607488" stroke-width="1.55" fill="none"/>
+  </g>
+  <text x="230" y="34">新建笔记</text>
+  <circle cx="475" cy="28" r="4" fill="#d59937"/>
+  <text x="488" y="33" font-size="14" fill="#607488">尚未保存</text>
+  <rect x="570" y="10" width="110" height="36" rx="6" fill="#fff" stroke="#cfdae3"/>
+  <text x="625" y="33.25" text-anchor="middle">保存草稿</text>
+  <rect x="691" y="10" width="85" height="36" rx="6" fill="#146d59"/>
+  <text x="733.5" y="33.25" fill="#fff" text-anchor="middle">发布</text>
+  <path d="M502 55l0 390" stroke="#dce4eb" stroke-width="1" fill="none"/>
+  <text x="26" y="101" font-size="24" font-weight="bold">用一张图理解 MySQL 联合索引</text>
+  <path d="M25 120l452 0" stroke="#dce4eb" stroke-width="1" fill="none"/>
+  <text x="28" y="150" font-size="19" fill="#607488" font-weight="bold">H₂</text>
+  <text x="82" y="150" font-size="19" font-weight="bold">B</text>
+  <text x="122" y="150" font-size="19" fill="#607488" font-family="serif" font-style="italic">I</text>
+  <path d="M154 132l0 22" stroke="#dce4eb" stroke-width="1" fill="none"/>
+  <path d="M178 138h3m4 0h15m-22 6h3m4 0h15m-22 6h3m4 0h15" stroke="#607488" stroke-width="1.8" fill="none"/>
+  <text x="225" y="149" font-size="17" fill="#607488" font-weight="bold">&lt;/&gt;</text>
+  <g transform="translate(288 144) scale(1)">
+    <path d="M-9 -7H9V7H-9ZM-9 6L-3 0L1 4L4 1L9 6M3 -3a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" stroke="#607488" stroke-width="1.55" fill="none"/>
+  </g>
+  <text x="308" y="150" fill="#607488">插入图片</text>
+  <text x="443" y="150" fill="#146d59">预览</text>
+  <path d="M25 168l452 0" stroke="#dce4eb" stroke-width="1" fill="none"/>
+  <text x="27" y="205" font-size="20" font-weight="bold">索引里的记录如何排列</text>
+  <text x="27" y="238" font-size="16">假设给订单表建一个联合索引，先按用户编号排序，</text>
+  <text x="27" y="265" font-size="16">同一用户的订单再按创建时间排序。</text>
+  <path d="M276 248l0 21" stroke="#146d59" stroke-width="2" fill="none"/>
+  <rect x="27" y="286" width="448" height="135" rx="6" fill="#f1f7fc"/>
+  <path d="M248 330V342M102 363V342H396V363M248 342V363" stroke="#41607b" stroke-width="1.7" fill="none"/>
+  <rect x="159" y="298" width="178" height="32" rx="5" fill="#ffe5aa" stroke="#cfaa66"/>
+  <text x="248" y="320" font-size="16" text-anchor="middle">用户编号，创建时间</text>
+  <rect x="42" y="357" width="120" height="52" rx="5" fill="#fff" stroke="#9bbed8"/>
+  <text x="102" y="377" font-size="14" font-weight="bold" text-anchor="middle">用户 8</text>
+  <text x="102" y="397" font-size="14" fill="#607488" text-anchor="middle">09:20  ·  13:50</text>
+  <rect x="188" y="357" width="120" height="52" rx="5" fill="#fff" stroke="#9bbed8"/>
+  <text x="248" y="377" font-size="14" font-weight="bold" text-anchor="middle">用户 12</text>
+  <text x="248" y="397" font-size="14" fill="#607488" text-anchor="middle">10:15  ·  16:10</text>
+  <rect x="334" y="357" width="120" height="52" rx="5" fill="#fff" stroke="#9bbed8"/>
+  <text x="394" y="377" font-size="14" font-weight="bold" text-anchor="middle">用户 23</text>
+  <text x="394" y="397" font-size="14" fill="#607488" text-anchor="middle">08:30  ·  11:45</text>
+  <text x="526" y="91" font-size="17" font-weight="bold">封面</text>
+  <g transform="translate(526 105) scale(0.81)">
+    <rect x="0" y="0" width="171" height="106" rx="6" fill="#e1effb"/>
+    <path d="M85 37V53M27 68V53H144V68M85 53V68" stroke="#365776" stroke-width="2" fill="none"/>
+    <rect x="60" y="11" width="51" height="27" rx="3" fill="#ffda91" stroke="#365776"/>
+    <path d="M76 11V38M94 11V38" stroke="#365776" stroke-width="1.5" fill="none"/>
+    <rect x="8" y="68" width="39" height="25" rx="1" fill="#fff" stroke="#365776"/>
+    <path d="M15 77h25m-25 7h17" stroke="#365776" stroke-width="1.5" fill="none"/>
+    <rect x="66" y="68" width="39" height="25" rx="1" fill="#fff" stroke="#365776"/>
+    <path d="M73 77h25m-25 7h17" stroke="#365776" stroke-width="1.5" fill="none"/>
+    <rect x="124" y="68" width="39" height="25" rx="1" fill="#fff" stroke="#365776"/>
+    <path d="M131 77h25m-25 7h17" stroke="#365776" stroke-width="1.5" fill="none"/>
+  </g>
+  <text x="687" y="143" fill="#146d59">更换图片</text>
+  <text x="687" y="173" fill="#607488">移除</text>
+  <text x="526" y="222" font-size="16" font-weight="bold">摘要</text>
+  <rect x="526" y="235" width="248" height="62" rx="6" fill="#f7f9fb" stroke="#cfdae3"/>
+  <text x="538" y="260">从一条查询开始，看索引列的</text>
+  <text x="538" y="282">顺序如何影响扫描范围。</text>
+  <text x="526" y="329" font-size="16" font-weight="bold">标签</text>
+  <rect x="526" y="341" width="77" height="27" rx="5" fill="#e2f4ed"/>
+  <text x="564.5" y="360" font-size="14" fill="#106c56" text-anchor="middle"># MySQL</text>
+  <rect x="611" y="341" width="61" height="27" rx="5" fill="#e2f4ed"/>
+  <text x="641.5" y="360" font-size="14" fill="#106c56" text-anchor="middle"># 索引</text>
+  <text x="684" y="360" font-size="14" fill="#146d59">＋ 添加</text>
+  <path d="M526 385l248 0" stroke="#dce4eb" stroke-width="1" fill="none"/>
+  <text x="526" y="419" font-weight="bold">发布后可见范围</text>
+  <g transform="translate(702 413) scale(1)">
+    <path d="M-8 0A8 8 0 1 0 8 0A8 8 0 1 0 -8 0ZM-8 0H8M0 -8Q-7 0 0 8Q7 0 0 -8" stroke="#106c56" stroke-width="1.55" fill="none"/>
+  </g>
+  <text x="720" y="419" fill="#106c56">公开</text>
+  <g transform="translate(766 414) scale(1)">
+    <path d="M-4 -2L0 2L4 -2" stroke="#106c56" stroke-width="1.55" fill="none"/>
+  </g>
+</g>
+</svg>

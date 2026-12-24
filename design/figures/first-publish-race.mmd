@@ -1,0 +1,16 @@
+sequenceDiagram
+    participant P as 电脑的发布请求
+    participant M as MySQL
+    participant S as 手机的保存请求
+    P->>M: 查发布表，未找到
+    P->>M: 锁住新稿
+    S->>M: ① 查发布表
+    M-->>S: 尚无发布版
+    S->>M: ② 尝试锁住新稿
+    Note over S: 等待新稿的行锁
+    P->>M: 插入发布版，删除新稿
+    P->>M: 写入消息，提交事务
+    M-->>S: 等待结束，新稿已不存在
+    S->>M: ③ 回查发布表
+    M-->>S: 找到并锁住发布版
+    Note over S: 编辑版本已过期，拒绝保存

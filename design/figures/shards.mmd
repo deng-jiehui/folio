@@ -1,0 +1,13 @@
+flowchart TB
+    A[按完整笔记 ID 哈希路由] --> B[分片甲]
+    A --> C[分片乙]
+    B --> D[笔记 A 与发布事务]
+    C --> E[笔记 B 与发布事务]
+    B --> F[用户收藏 A]
+    C --> G[用户收藏 B]
+    F --> H[按收藏时间与 ID 合并]
+    G --> H
+    classDef left fill:#dcf2e9
+    classDef right fill:#ede8fc
+    class B,D,F left
+    class C,E,G right

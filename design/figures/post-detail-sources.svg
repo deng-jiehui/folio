@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="326" viewBox="0 0 800 326" role="img" aria-labelledby="title desc">
+  <title id="title">从首页的一张笔记卡片到三次请求</title>
+  <desc id="desc">用户 A 打开作者的笔记。客户端用笔记 ID 请求详情和用户 A 的互动状态，用作者 ID 查询用户 A 是否关注作者。</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0L10 5L0 10L3 5Z" fill="#385266"/>
+    </marker>
+  </defs>
+  <rect width="800" height="326" fill="white"/>
+  <g font-family="Droid Sans Fallback,sans-serif" font-size="16" fill="#263c48" stroke-linejoin="round" stroke-linecap="round">
+    <!-- 首页卡片沿用详情页的封面、标题和读者头像。 -->
+    <rect x="12" y="11" width="257" height="303" rx="12" fill="white" stroke="#bfced9" stroke-width="1.4"/>
+    <path d="M29 25H47V31H36V35H45V41H36V48H29Z" fill="#16745f"/>
+    <text x="50" y="46" font-family="Georgia,serif" font-size="24" font-weight="bold">Folio</text>
+    <text x="115" y="44" font-size="15" fill="#146d59" font-weight="bold">社区首页</text>
+    <circle cx="237" cy="37" r="14" fill="#ffe1a9"/>
+    <text x="237" y="42" font-size="14" text-anchor="middle">A</text>
+    <path d="M13 62H268M30 251H250" stroke="#dce4eb"/>
+    <g transform="translate(30 77)" stroke="#385266" stroke-width="1.6">
+      <rect width="221" height="93" rx="7" fill="#e1effb" stroke="none"/>
+      <path d="M110 32V48M43 61V48H177V61M110 48V61" fill="none"/>
+      <rect x="80" y="9" width="60" height="23" rx="3" fill="#ffda91"/>
+      <path d="M100 10V32M120 10V32"/>
+      <g fill="white">
+        <rect x="20" y="61" width="46" height="22" rx="3"/>
+        <rect x="87" y="61" width="46" height="22" rx="3"/>
+        <rect x="154" y="61" width="46" height="22" rx="3"/>
+      </g>
+      <path d="M30 69H56M30 76H46M97 69H123M97 76H113M164 69H190M164 76H180"/>
+    </g>
+    <g font-weight="bold" font-size="18">
+      <text x="30" y="201">用一张图理解</text>
+      <text x="30" y="227">MySQL 联合索引</text>
+    </g>
+    <circle cx="47" cy="282" r="17" fill="#d8eafa"/>
+    <text x="47" y="287" font-size="15" text-anchor="middle">作</text>
+    <text x="77" y="288" font-weight="bold">作者</text>
+    <text x="247" y="287" font-size="14" text-anchor="end" fill="#51697d">12 月 8 日发布</text>
+
+    <!-- 两条分支都使用同一篇笔记的 ID，关注关系按作者查询。 -->
+    <g fill="none" stroke="#385266" stroke-width="1.9">
+      <path d="M269 126Q318 125 374 126"/>
+      <path d="M374 126V74Q374 63 385 63H413" marker-end="url(#arrow)"/>
+      <path d="M374 126V166Q374 177 385 177H413" marker-end="url(#arrow)"/>
+      <path d="M269 282Q342 280 413 282" marker-end="url(#arrow)"/>
+    </g>
+    <circle cx="374" cy="126" r="3.3" fill="#385266"/>
+    <g font-size="17" text-anchor="middle" font-weight="bold" fill="#22567b">
+      <text x="321" y="113">笔记 ID</text>
+      <text x="342" y="268">作者 ID</text>
+    </g>
+
+    <!-- 详情响应给出两项总数，登录读者的两个按钮分别按个人关系点亮。 -->
+    <g fill="none" stroke="#385266" stroke-width="1.6">
+      <path d="M422 12Q604 10 786 13L785 117Q600 119 423 116Z" fill="#daedfc"/>
+      <path d="M423 135Q603 133 785 135L786 220Q598 219 422 221Z" fill="#d9f1e5"/>
+      <path d="M422 239Q605 237 786 240L785 314Q601 316 423 313Z" fill="#d9f1e5"/>
+    </g>
+    <g font-size="18" font-weight="bold">
+      <text x="444" y="42" fill="#22567b">笔记详情</text>
+      <text x="444" y="166" fill="#146d59">我的互动</text>
+      <text x="444" y="269" fill="#146d59">我与作者的关系</text>
+    </g>
+    <text x="444" y="73">标题、作者资料、正文下载地址</text>
+    <text x="444" y="100">86 个赞　·　32 次收藏</text>
+    <path d="M454 206C434 193 448 182 454 191C461 182 474 193 454 206Z" fill="#ec836f" stroke="#cf5849" stroke-width="1.6"/>
+    <text x="475" y="202">已点赞</text>
+    <path d="M595 188H609V206L602 201L595 206Z" fill="white" stroke="#385266" stroke-width="1.7"/>
+    <text x="624" y="202">未收藏</text>
+    <text x="444" y="297">尚未关注作者</text>
+    <rect x="655" y="260" width="107" height="34" rx="6" fill="#fff"/>
+    <text x="708" y="283" font-size="15" font-weight="bold" text-anchor="middle" fill="#146d59">＋ 关注</text>
+  </g>
+</svg>

@@ -1,0 +1,16 @@
+sequenceDiagram
+    participant M as MySQL
+    participant W as 转发任务
+    participant K as Kafka
+    participant S as 消费者
+    Note over M,W: 笔记与消息已一起提交
+    W->>M: 领取一批消息
+    M-->>W: 提交租约，释放行锁
+    W->>K: 发送消息
+    K-->>W: 确认接收
+    Note over M,W: 此时退出，租约到期后会重发
+    W->>M: 凭领取凭证确认
+    K-->>S: 拉取到一批消息
+    S->>S: 逐条处理
+    Note over K,S: 此时退出，重启后可能重读
+    S->>K: 提交消费位点

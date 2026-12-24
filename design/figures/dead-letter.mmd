@@ -1,0 +1,14 @@
+flowchart TD
+    A[消费者处理一条消息] -->|处理成功| B[继续处理本批消息]
+    A -->|确认是单条数据错误| C[将原消息和失败信息<br/>写入死信队列]
+    C -->|未收到确认| D[等待后重发死信]
+    D --> C
+    C -->|写入已确认| B
+    B -->|整批处理完毕| E[提交原消费位点]
+    C -.->|后续人工处理| F[查看死信并修复数据]
+    F --> G[为原消费组重放这一条]
+    classDef wait fill:#fff0ce
+    classDef done fill:#ddf1e9
+    class D wait
+    class B,E,G done
+    style C fill:#ede8fc

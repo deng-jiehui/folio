@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="322" viewBox="0 0 760 322" role="img" aria-labelledby="title">
+  <title id="title">手机和电脑登录后，Redis 只记录刷新令牌 ID。退出手机移除 R2，全端下线清空白名单并写入下线时间。</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10L3 5Z" fill="#405769"/></marker>
+    <g id="token" stroke="#384956" stroke-width="1.8" stroke-linejoin="round">
+      <path d="M-32-16Q0-18 31-16Q38-16 38-9L37 10Q37 17 30 16L-32 17Q-39 17-38 10L-38-9Q-38-16-32-16Z"/>
+      <path d="M-20 3a6 6 0 1 1 4-6L-7-3V1H-11V5H-15V1Z" fill="white" stroke-width="1.5"/>
+    </g>
+    <g id="record" stroke="#384956" stroke-width="1.8" fill="#f2faf6" stroke-linejoin="round">
+      <path d="M-104-28Q0-30 104-27L103 28L-103 27Z"/><path d="M0-28V27" stroke="#89aa9b"/>
+    </g>
+    <g id="clock" stroke="#384956" stroke-width="1.9" fill="#ffdf99"><circle r="15"/><path d="M0-10V0L8 4" fill="none"/></g>
+  </defs>
+  <rect width="760" height="322" fill="white"/>
+  <g font-family="Droid Sans Fallback, sans-serif" font-size="17" text-anchor="middle" fill="#253843">
+    <g stroke="#384956" stroke-width="1.9" fill="#e1f1ff" stroke-linejoin="round">
+      <path d="M65 8L94 7Q99 7 99 13L98 54Q98 59 93 59H66Q61 59 61 54V14Q61 8 65 8Z"/><path d="M72 53H87M75 13H84"/>
+      <path d="M418 12L486 11L487 49H417ZM417 49L408 57L496 58L487 49Z"/><path d="M424 18H480V43H424Z" fill="white"/>
+    </g>
+    <text x="213" y="40">手机持有 A2 和 R2</text><text x="609" y="40">电脑持有 A3 和 R3</text>
+    <path d="M19 74Q380 76 741 74" stroke="#82969f" stroke-dasharray="6 5" fill="none"/>
+    <text x="128" y="104">用户 42</text><text x="379" y="104">Redis 刷新令牌白名单</text><text x="633" y="104">全端下线时间</text>
+    <text x="128" y="151">两台设备均已登录</text><use href="#record" x="379" y="145"/>
+    <g transform="translate(327 145)"><use href="#token" fill="#b9ecd5"/><text x="14" y="6" font-weight="bold">R2</text></g>
+    <g transform="translate(431 145)"><use href="#token" fill="#b9ecd5"/><text x="14" y="6" font-weight="bold">R3</text></g>
+    <use href="#clock" x="564" y="145" opacity=".44" stroke-dasharray="4 3"/><text x="655" y="151">无记录</text>
+    <text x="128" y="222">只退出手机</text><use href="#record" x="379" y="216"/>
+    <g transform="translate(327 216)" opacity=".45" stroke-dasharray="5 4"><use href="#token" fill="#b9ecd5"/><text x="14" y="6" font-weight="bold">R2</text></g>
+    <g transform="translate(431 216)"><use href="#token" fill="#b9ecd5"/><text x="14" y="6" font-weight="bold">R3</text></g>
+    <use href="#clock" x="564" y="216" opacity=".44" stroke-dasharray="4 3"/><text x="655" y="222">无记录</text>
+    <text x="128" y="293">在电脑上全端下线</text><use href="#record" x="379" y="287"/>
+    <g transform="translate(327 287)" opacity=".45" stroke-dasharray="5 4"><use href="#token" fill="#b9ecd5"/><text x="14" y="6" font-weight="bold">R2</text></g>
+    <g transform="translate(431 287)" opacity=".45" stroke-dasharray="5 4"><use href="#token" fill="#b9ecd5"/><text x="14" y="6" font-weight="bold">R3</text></g>
+    <use href="#clock" x="564" y="287"/><text x="655" y="293">记下当前时间</text>
+  </g>
+</svg>

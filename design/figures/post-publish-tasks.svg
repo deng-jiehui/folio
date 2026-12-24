@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="304" viewBox="0 0 780 304" role="img" aria-labelledby="title">
+  <title id="title">发布修改稿的同一个 MySQL 事务内，替换发布版、删除修改稿、向 outbox 写入两条消息。笔记变更消息提交后即可转发到 Kafka，旧文件清理消息最早十分钟后可领取。</title>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0L10 5L0 10L3 5Z" fill="#3c5364"/>
+    </marker>
+    <g id="paper" stroke="#384f5e" stroke-width="1.6" stroke-linejoin="round">
+      <path d="M-13 -17L4 -17L13 -8L12 17L-13 16Z"/>
+      <path d="M4 -17V-8H13" fill="#fff"/>
+      <path d="M-7 0H6M-7 7H4" fill="none"/>
+    </g>
+    <g id="mail" stroke="#384f5e" stroke-width="1.7" stroke-linejoin="round">
+      <path d="M-16 -11L16 -12L17 11L-16 12Z" fill="#fff"/>
+      <path d="M-16 -11L0 2L16 -12" fill="none"/>
+    </g>
+  </defs>
+  <rect width="780" height="304" fill="#fff"/>
+  <g font-family="Droid Sans Fallback,sans-serif" font-size="17" text-anchor="middle" fill="#263c48">
+    <g font-weight="bold">
+      <text x="196" y="23">MySQL 同一事务</text>
+      <text x="594" y="23">提交后分两路转发</text>
+    </g>
+    <g fill="#f3faf6" stroke="#385266" stroke-width="1.8" stroke-linejoin="round">
+      <path d="M12 38Q179 35 382 38L381 290Q193 292 12 289Z"/>
+      <path d="M29 53Q106 52 191 53L190 99L29 98Z" fill="#d6ebfd"/>
+      <path d="M207 53Q285 52 364 54L365 98L207 99Z" stroke-dasharray="6 4" fill="#ffedc6" opacity=".56"/>
+      <path d="M29 116Q204 114 365 116L364 182L30 183Z" fill="#ffedc6"/>
+      <path d="M30 201Q175 199 364 201L365 271L29 270Z" fill="#e9e3ff"/>
+    </g>
+    <use href="#paper" x="52" y="76" fill="#fff"/>
+    <use href="#paper" x="229" y="76" fill="#fff" stroke-dasharray="4 3" opacity=".45"/>
+    <text x="127" y="82">替换发布版</text><text x="302" y="82">删除修改稿</text>
+    <g stroke="#405263" stroke-width="1.8" stroke-linecap="round">
+      <circle cx="57" cy="149" r="16" fill="#fff"/>
+      <path d="M57 138V149L65 154" fill="none"/>
+    </g>
+    <text x="217" y="143">登记旧正文清理消息</text>
+    <text x="217" y="168" font-size="16" fill="#78531b">outbox · post.content.cleanup</text>
+    <use href="#mail" x="57" y="236"/>
+    <text x="217" y="229">写入笔记变更消息</text>
+    <text x="217" y="256" font-size="16" fill="#57447e">outbox · post.updated</text>
+    <g fill="none" stroke="#3c5364" stroke-width="2" marker-end="url(#a)">
+      <path d="M367 149Q434 148 501 149"/>
+      <path d="M367 235Q434 234 501 235"/>
+      <path d="M598 236C616 236 613 210 633 210"/>
+      <path d="M598 236C616 236 613 263 633 263"/>
+    </g>
+    <text x="442" y="135" font-size="15">最早 10 分钟后</text>
+    <path d="M509 126Q551 125 591 126L592 172L509 171Z" stroke="#385266" stroke-width="1.7" fill="#ebe3ff"/>
+    <text x="550" y="155">Kafka</text>
+    <path d="M598 149L633 149" stroke="#3c5364" stroke-width="2" marker-end="url(#a)"/>
+    <g stroke="#385266" stroke-width="1.7" stroke-linejoin="round">
+      <path d="M640 107Q701 106 766 107L765 171L641 172Z" fill="#d9f1e5"/>
+      <use href="#paper" x="704" y="55" fill="#ffedc6" opacity=".55" stroke-dasharray="4 3"/>
+      <path d="M682 72L724 72L721 98L685 99ZM678 72H728M694 80L695 93M703 80V93M713 80L712 93" fill="#e9f1f6"/>
+    </g>
+    <text x="703" y="133">确认无人引用</text><text x="703" y="158">删除旧正文</text>
+    <path d="M403 181Q578 179 765 181" stroke="#bbc9d1" fill="none" stroke-dasharray="5 5"/>
+    <text x="436" y="222" font-size="16">即可转发</text>
+    <g stroke="#385266" stroke-width="1.7" stroke-linejoin="round">
+      <path d="M509 212Q551 211 591 212L592 258L509 257Z" fill="#ebe3ff"/>
+      <path d="M640 190Q704 189 766 191L765 230L641 229Z" fill="#d9f1e5"/>
+      <path d="M641 244Q704 242 765 244L766 283L640 282Z" fill="#d9f1e5"/>
+    </g>
+    <text x="550" y="241">Kafka</text>
+    <text x="703" y="216">同步搜索索引</text><text x="703" y="269">删除详情缓存</text>
+  </g>
+</svg>

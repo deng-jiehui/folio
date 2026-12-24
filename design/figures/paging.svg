@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="342" viewBox="0 0 800 342" role="img" aria-labelledby="title desc">
+  <title id="title">新笔记排在前面，翻页仍从 B 后面继续</title>
+  <desc id="desc">第一页读完 A 和 B，游标记录 B 的首次发布时间 10:01 和笔记 ID 42。新笔记排到第一位后，B 移到第三位。C 也在 10:01 发布，ID 为 37，排在 B 之后。下一页从 C 读起，再读 D。图中时间和 ID 均已简写。</desc>
+  <defs>
+    <marker id="blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10L3 5Z" fill="#365f85"/></marker>
+    <marker id="green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10L3 5Z" fill="#16745f"/></marker>
+    <g id="paper" stroke="#385266" stroke-width="1.5">
+      <path d="M-15-18Q-5-19 6-18L15-9Q16 3 15 18Q0 19-15 18Q-16 0-15-18Z"/>
+      <path d="M6-18V-9H15" fill="white"/>
+    </g>
+    <g id="columns" fill="#51697d" font-size="15">
+      <text x="38" y="57">笔记</text><text x="141" y="57">首次发布时间</text><text x="247" y="57">笔记 ID</text>
+      <path d="M8 69Q149 68 285 69" stroke="#a9bdcc" stroke-width="1.25"/>
+    </g>
+    <g id="a">
+      <use href="#paper" x="38" fill="#fff"/><text x="38" y="8">A</text>
+      <text x="141" y="6">10:02</text><text x="247" y="6">53</text>
+    </g>
+    <g id="b" fill="#274f76" font-weight="bold">
+      <path d="M7-22Q140-23 285-22L284 22Q147 23 8 22Z" fill="#e1effb"/>
+      <use href="#paper" x="38" fill="#fff"/><text x="38" y="8">B</text>
+      <path d="M96-16Q176-17 272-16L271 16Q188 17 97 16Z" fill="none" stroke="#4979a0" stroke-width="1.5"/>
+      <text x="141" y="6">10:01</text><text x="247" y="6">42</text>
+    </g>
+    <g id="c">
+      <use href="#paper" x="38" fill="#fff"/><text x="38" y="8">C</text>
+      <text x="141" y="6">10:01</text><text x="247" y="6">37</text>
+    </g>
+    <g id="d">
+      <use href="#paper" x="38" fill="#fff"/><text x="38" y="8">D</text>
+      <text x="141" y="6">10:00</text><text x="247" y="6">29</text>
+    </g>
+  </defs>
+  <rect width="800" height="342" fill="white"/>
+  <g font-family="Droid Sans Fallback,sans-serif" font-size="17" text-anchor="middle" fill="#263c48" stroke-linecap="round" stroke-linejoin="round">
+    <g font-size="18" font-weight="bold">
+      <text x="160" y="25">第一页读到 B</text>
+      <text x="640" y="25">翻页前，新笔记排到最前面</text>
+    </g>
+    <g transform="translate(14 0)">
+      <use href="#columns"/>
+      <use href="#a" y="96"/>
+      <use href="#b" y="148"/>
+      <path d="M7 174Q144 173 286 174" stroke="#7291ac" stroke-width="1.5" stroke-dasharray="5 5"/>
+      <g fill="#647b8b"><use href="#c" y="200"/><use href="#d" y="252"/></g>
+    </g>
+    <g transform="translate(494 0)">
+      <use href="#columns"/>
+      <path d="M7 74Q142 73 285 74L284 118Q138 119 8 118Z" fill="#ffedcf"/>
+      <use href="#paper" x="38" y="96" fill="white"/>
+      <g fill="#91471d"><text x="38" y="103" font-size="15">新</text><text x="141" y="102">10:03</text><text x="247" y="102">61</text></g>
+      <use href="#a" y="148"/>
+      <use href="#b" y="200"/>
+      <path d="M7 226Q144 225 286 226" stroke="#7291ac" stroke-width="1.5" stroke-dasharray="5 5"/>
+      <path d="M7 230Q158 229 285 230L284 325Q141 326 8 325Z" fill="#d9f1e5"/>
+      <g fill="#146d59"><use href="#c" y="252"/><use href="#d" y="304"/></g>
+      <path d="M9 278H283" stroke="#afd8c7"/>
+    </g>
+    <g fill="#365f85">
+      <text x="398" y="100" font-weight="bold">页末游标</text>
+      <text x="398" y="127">10:01，ID 42</text>
+      <path d="M287 148H386Q398 148 398 160V188Q398 200 410 200H493" fill="none" stroke="#365f85" stroke-width="2" marker-end="url(#blue)"/>
+      <circle cx="287" cy="148" r="3"/>
+    </g>
+    <g fill="#146d59">
+      <text x="395" y="258" font-weight="bold">从 C 继续</text>
+      <path d="M442 252H493" stroke="#16745f" stroke-width="1.9" marker-end="url(#green)"/>
+    </g>
+    <text x="160" y="317" fill="#63798a" font-size="14">时间和 ID 均为简写</text>
+  </g>
+</svg>

@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="256" viewBox="0 0 800 256" role="img" aria-labelledby="title">
+  <title id="title">同一个邮箱首次发码后，验证码、发送冷却和次数分别计时</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10L3 5Z" fill="#385266"/></marker>
+  </defs>
+  <rect width="800" height="256" fill="white"/>
+  <g font-family="Droid Sans Fallback,sans-serif" font-size="16" fill="#22384e" text-anchor="middle">
+  <text x="258" y="24" font-size="17" fill="#263c48" text-anchor="middle" font-weight="bold">首次发码</text>
+  <text x="258" y="49" font-size="15" fill="#51697d" text-anchor="middle">收到验证码</text>
+  <path d="M320 31h84" fill="none" stroke="#385266" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <text x="468" y="24" font-size="17" fill="#263c48" text-anchor="middle" font-weight="bold">10 秒后</text>
+  <text x="468" y="49" font-size="15" fill="#51697d" text-anchor="middle">用掉验证码</text>
+  <path d="M530 31h84" fill="none" stroke="#385266" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <text x="678" y="24" font-size="17" fill="#263c48" text-anchor="middle" font-weight="bold">60 秒后</text>
+  <text x="678" y="49" font-size="15" fill="#51697d" text-anchor="middle">可以再次发码</text>
+  <g transform="translate(32 90)">
+  <path d="M-19 -13L19 -14L18 13L-19 14ZM-19 -13L0 3L19 -14" fill="#fff" stroke="#385266" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="62" y="96" font-size="16" fill="#263c48" text-anchor="start" font-weight="bold">验证码</text>
+  <circle cx="32" cy="149" r="17" fill="#fff" stroke="#385266" stroke-width="1.6"/>
+  <path d="M32 138v11l8 5" fill="none" stroke="#385266" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="62" y="155" font-size="16" fill="#263c48" text-anchor="start" font-weight="bold">发送冷却</text>
+  <path d="M17 196q4 -2 8 0l-1 24q-4 2 -7 -1Z" fill="#ffedc6" stroke="#385266" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M28 196q4 -2 8 0l-1 24q-4 2 -7 -1Z" fill="#ffedc6" stroke="#385266" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M39 196q4 -2 8 0l-1 24q-4 2 -7 -1Z" fill="#ffedc6" stroke="#385266" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="62" y="214" font-size="16" fill="#263c48" text-anchor="start" font-weight="bold">24 小时额度</text>
+  <path d="M169 69q89 -2 178 0l-1 43q-89 2 -177 -1Z" fill="#daedfc" stroke="#385266" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="258.0" y="95.94" font-size="16" fill="#263c48" text-anchor="middle">5 分钟内可用</text>
+  <path d="M169 128q89 -2 178 0l-1 43q-89 2 -177 -1Z" fill="#ffedc6" stroke="#385266" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="258.0" y="154.94" font-size="16" fill="#263c48" text-anchor="middle">等 60 秒</text>
+  <path d="M169 187q89 -2 178 0l-1 43q-89 2 -177 -1Z" fill="#d9f1e5" stroke="#385266" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="258.0" y="213.94" font-size="16" fill="#263c48" text-anchor="middle">已发 1 次</text>
+  <g transform="translate(379 69)" opacity=".47" stroke-dasharray="5 4">
+  <path d="M0 0q89 -2 178 0l-1 43q-89 2 -177 -1Z" fill="#daedfc" stroke="#385266" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="468" y="96" font-size="16" fill="#51697d" text-anchor="middle">已删除</text>
+  <path d="M379 128q89 -2 178 0l-1 43q-89 2 -177 -1Z" fill="#ffedc6" stroke="#385266" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="468.0" y="154.94" font-size="16" fill="#263c48" text-anchor="middle">还要等 50 秒</text>
+  <path d="M379 187q89 -2 178 0l-1 43q-89 2 -177 -1Z" fill="#d9f1e5" stroke="#385266" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="468.0" y="213.94" font-size="16" fill="#263c48" text-anchor="middle">已发 1 次</text>
+  <g transform="translate(589 69)" opacity=".47" stroke-dasharray="5 4">
+  <path d="M0 0q89 -2 178 0l-1 43q-89 2 -177 -1Z" fill="#daedfc" stroke="#385266" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="678" y="96" font-size="16" fill="#51697d" text-anchor="middle">已删除</text>
+  <g transform="translate(589 128)" opacity=".47" stroke-dasharray="5 4">
+  <path d="M0 0q89 -2 178 0l-1 43q-89 2 -177 -1Z" fill="#ffedc6" stroke="#385266" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="678" y="155" font-size="16" fill="#51697d" text-anchor="middle">已到期</text>
+  <path d="M589 187q89 -2 178 0l-1 43q-89 2 -177 -1Z" fill="#d9f1e5" stroke="#385266" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="678.0" y="213.94" font-size="16" fill="#263c48" text-anchor="middle">已发 1 次</text>
+  </g>
+</svg>

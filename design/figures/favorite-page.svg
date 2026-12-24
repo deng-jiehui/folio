@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="406" viewBox="0 0 800 406" role="img" aria-labelledby="title">
+ <title id="title">Folio 我的收藏。联合索引笔记排在任务队列笔记前面，最近收藏在前。</title>
+ <defs>
+  <path id="bookmark" d="M-5 -7H5V7L0 3L-5 7Z"/>
+  <g id="lines" stroke="#365776" stroke-width="1.5" fill="none"><path d="M0 0H25M0 7H17"/></g>
+ </defs>
+ <rect x="1" y="1" width="798" height="404" rx="10" fill="#fff" stroke="#bfced9"/>
+ <g font-family="Droid Sans Fallback,sans-serif" fill="#22384e" font-size="15">
+  <path d="M1 62H799M172 62V405M172 115H799M195 260H776" stroke="#dce4eb"/>
+  <path d="M24 18H46V25H32V30H43V37H32V45H24Z" fill="#16745f"/><text x="51" y="42" font-family="Georgia,serif" font-size="29" font-weight="bold">Folio</text>
+  <rect x="194" y="14" width="343" height="35" rx="7" fill="#f2f5f8"/><g stroke="#65788c" stroke-width="1.8" fill="none"><circle cx="215" cy="30" r="6"/><path d="M219 34L225 40"/></g><text x="237" y="37" fill="#607488">搜索笔记</text>
+  <rect x="628" y="14" width="100" height="35" rx="6" fill="#146d59"/><text x="640" y="37" fill="white">＋ 写笔记</text><circle cx="762" cy="31" r="17" fill="#ffe1a9"/><text x="754" y="37">A</text>
+  <rect x="13" y="278" width="146" height="36" rx="6" fill="#e2f4ed"/><path d="M28 96L36 89L44 96V104H28Z" fill="none" stroke="#50697d" stroke-width="1.6"/>
+  <text x="57" y="102">社区首页</text><text x="57" y="143">我的关注</text><path d="M27 138H43M27 132H39M27 144H35" stroke="#50697d" stroke-width="1.7"/>
+  <path d="M23 165H148" stroke="#dce4eb"/><text x="26" y="192" font-size="13" fill="#627589">个人空间</text>
+  <g stroke="#50697d" stroke-width="1.6" fill="none" stroke-linejoin="round"><path d="M29 211H42V227H29ZM32 216H39M32 221H37M28 251H43V264H28ZM31 248H40M33 255H38"/><use href="#bookmark" x="36" y="296" stroke="#146d59" fill="#146d59"/><circle cx="36" cy="334" r="8"/><path d="M36 329V334L40 337M28 368H44M31 368L32 380H41L42 368M34 365H39"/></g>
+  <text x="57" y="225">已发布</text><text x="57" y="263">草稿箱</text><text x="57" y="301" fill="#106c56" font-weight="bold">我的收藏</text><text x="57" y="339">最近浏览</text><text x="57" y="377">回收站</text>
+  <text x="195" y="97" font-size="20" font-weight="bold">我的收藏</text>
+  <text x="773" y="96" text-anchor="end" fill="#607488">最近收藏在前</text>
+  <g transform="translate(0 -16)">
+  <text x="195" y="180" font-size="20" font-weight="bold">用一张图理解 MySQL 联合索引</text><text x="195" y="208" fill="#52697b">从一条查询开始，看索引列的顺序如何影响扫描范围。</text>
+  <text x="195" y="325" font-size="20" font-weight="bold">用 Go 实现一个并发任务队列</text><text x="195" y="353" fill="#52697b">限制同时运行的任务数，并在退出前等所有任务完成。</text>
+   <g fill="#126d5a"><text x="195" y="245"># MySQL　 # 索引</text><text x="195" y="390"># Go　 # 并发</text></g>
+   <g stroke="#ad7425" stroke-width="1.6" stroke-linejoin="round" fill="#f5c476">
+    <use href="#bookmark" x="509" y="239"/><use href="#bookmark" x="509" y="384"/>
+   </g>
+   <g fill="#52697b" font-size="14"><text x="525" y="245">已收藏</text><text x="525" y="390">已收藏</text></g>
+  </g>
+  <g transform="translate(602 135)"><rect width="171" height="106" rx="6" fill="#e1effb"/><path d="M85 37V53M27 68V53H144V68M85 53V68" stroke="#365776" stroke-width="2" fill="none"/><g stroke="#365776" stroke-width="1.6"><rect x="60" y="11" width="51" height="27" rx="3" fill="#ffda91"/><path d="M76 11V38M94 11V38"/><path d="M8 68H47V93H8ZM66 68H105V93H66ZM124 68H163V93H124Z" fill="white"/></g><use href="#lines" x="15" y="77"/><use href="#lines" x="73" y="77"/><use href="#lines" x="131" y="77"/></g>
+  <g transform="translate(602 279)"><rect width="171" height="106" rx="6" fill="#e0f3e9"/><g stroke="#345769" stroke-width="1.7"><path d="M15 42H81V66H15Z" fill="#fff"/><path d="M37 42V66M59 42V66M81 54H108V20H128M108 54H128M108 54V87H128" fill="none"/><rect x="128" y="9" width="28" height="22" rx="4" fill="#ffda91"/><rect x="128" y="43" width="28" height="22" rx="4" fill="#c2ddff"/><rect x="128" y="76" width="28" height="22" rx="4" fill="#ffb9a3"/></g></g>
+ </g>
+</svg>

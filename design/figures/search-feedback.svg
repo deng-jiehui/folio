@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="334" viewBox="0 0 800 334" role="img" aria-labelledby="title">
+<title id="title">搜索页面示意。左侧查完仍然没有匹配结果，右侧查询失败，保留关键词并提供重试入口。</title>
+<g font-family="Droid Sans Fallback,sans-serif" font-size="15" fill="#22384e" stroke-linejoin="round" stroke-linecap="round">
+  <g transform="translate(0 0)">
+    <rect x="1" y="1" width="385" height="332" rx="10" fill="#fff" stroke="#bfced9"/>
+    <g transform="translate(24 14)">
+      <path d="M0 0H22V7H8V12H19V19H8V27H0Z" stroke="none" stroke-width="0" fill="#16745f"/>
+      <text x="27" y="24" font-size="29" font-weight="bold" font-family="Georgia,serif">Folio</text>
+    </g>
+    <path d="M1 55l385 0" stroke="#dce4eb" stroke-width="1" fill="none"/>
+    <circle cx="350" cy="28" r="16" fill="#ffe1a9"/>
+    <text x="350" y="33" text-anchor="middle">A</text>
+    <text x="320" y="34" fill="#607488" text-anchor="end">用户 A</text>
+    <rect x="22" y="75" width="343" height="37" rx="7" fill="#f2f5f8"/>
+    <circle cx="42" cy="92" r="6" fill="none" stroke="#607488" stroke-width="1.8"/>
+    <path d="M46 96l6 6" stroke="#607488" stroke-width="1.8" fill="none"/>
+    <text x="63" y="99" font-size="16">Go 定时器复用</text>
+    <path d="M340 89l10 10m-10 0l10 -10" stroke="#607488" stroke-width="1.6" fill="none"/>
+    <circle cx="193" cy="170" r="38" fill="#f0f7f7"/>
+    <rect x="168" y="146" width="35" height="44" rx="4" fill="#fff" stroke="#659588"/>
+    <path d="M175 156H195M175 164H188M175 172H182" stroke="#609487" stroke-width="2" fill="none"/>
+    <circle cx="201" cy="177" r="13" fill="#e2f4ed" stroke="#146d59" stroke-width="2.4"/>
+    <path d="M211 187l11 11" stroke="#146d59" stroke-width="3" fill="none"/>
+    <path d="M197 177l8 0" stroke="#146d59" stroke-width="2" fill="none"/>
+    <text x="193" y="238" font-size="19" font-weight="bold" text-anchor="middle">没有找到相关笔记</text>
+    <text x="193" y="268" fill="#607488" text-anchor="middle">试试更短的关键词，或换一个说法。</text>
+    <rect x="131" y="284" width="124" height="34" rx="6" fill="#fff" stroke="#b2d6cb"/>
+    <text x="193" y="306.25" fill="#146d59" text-anchor="middle">修改关键词</text>
+  </g>
+  <g transform="translate(413 0)">
+    <rect x="1" y="1" width="385" height="332" rx="10" fill="#fff" stroke="#bfced9"/>
+    <g transform="translate(24 14)">
+      <path d="M0 0H22V7H8V12H19V19H8V27H0Z" stroke="none" stroke-width="0" fill="#16745f"/>
+      <text x="27" y="24" font-size="29" font-weight="bold" font-family="Georgia,serif">Folio</text>
+    </g>
+    <path d="M1 55l385 0" stroke="#dce4eb" stroke-width="1" fill="none"/>
+    <circle cx="350" cy="28" r="16" fill="#ffe1a9"/>
+    <text x="350" y="33" text-anchor="middle">A</text>
+    <text x="320" y="34" fill="#607488" text-anchor="end">用户 A</text>
+    <rect x="22" y="75" width="343" height="37" rx="7" fill="#f2f5f8"/>
+    <circle cx="42" cy="92" r="6" fill="none" stroke="#607488" stroke-width="1.8"/>
+    <path d="M46 96l6 6" stroke="#607488" stroke-width="1.8" fill="none"/>
+    <text x="63" y="99" font-size="16">Go 定时器复用</text>
+    <path d="M340 89l10 10m-10 0l10 -10" stroke="#607488" stroke-width="1.6" fill="none"/>
+    <circle cx="193" cy="170" r="38" fill="#fff4e2"/>
+    <path d="M163 183Q159 167 175 163C178 140 208 140 213 163C232 164 232 191 214 191H179Q167 191 163 183Z" stroke="#b77d42" stroke-width="2" fill="#fff"/>
+    <path d="M194 162l0 11" stroke="#b77d42" stroke-width="3" fill="none"/>
+    <circle cx="194" cy="180" r="1.7" fill="#b77d42"/>
+    <text x="193" y="238" font-size="19" font-weight="bold" text-anchor="middle">搜索暂时不可用</text>
+    <text x="193" y="268" fill="#607488" text-anchor="middle">暂时无法加载结果，请稍后重试。</text>
+    <rect x="131" y="284" width="124" height="34" rx="6" fill="#146d59"/>
+    <text x="193" y="306.25" fill="#fff" text-anchor="middle">重新搜索</text>
+  </g>
+</g>
+</svg>

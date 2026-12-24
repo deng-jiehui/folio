@@ -1,0 +1,14 @@
+flowchart TD
+    A[检查发布消息的发送时间] -->|为空| B[查领取租约和转发日志]
+    A -->|已确认发送| C[查搜索组位点和积压]
+    C -->|持续落后| D[查回源和写索引的重试]
+    C -->|已跟上| H[核对搜索组的死信]
+    H -->|已隔离| I[修复后定向重放]
+    H -->|未发现| E[用读取别名搜索这篇笔记]
+    E -->|未命中或版本旧| F[查索引写入与刷新]
+    E -->|版本一致| G[查分词、标签和可见性]
+    style B fill:#fff0ce
+    style D fill:#fff0ce
+    style F fill:#fff0ce
+    style G fill:#dcf2e9
+    style I fill:#ede8fc

@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="352" viewBox="0 0 800 352" role="img" aria-labelledby="title">
+<title id="title">后台从 MySQL 发件箱转发消息，按主题分给相应的消费组，定时任务独立执行。</title>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10L3 5Z" fill="#344e63"/></marker></defs>
+<rect width="800" height="352" fill="white"/>
+<g font-family="Droid Sans Fallback,sans-serif" text-anchor="middle" stroke-linecap="round" stroke-linejoin="round">
+<g transform="translate(61 135) scale(1)"><path d="M-29 -17v35C-29 30 29 30 29 17v-34Z" fill="#dbf3e6" stroke="#344e63" stroke-width="1.8" />
+<path d="M-29 -17C-29 -29 29 -29 29 -17S-29 -5 -29 -17Z" fill="#f3fdf8" stroke="#344e63" stroke-width="1.8" />
+<path d="M-29 -5c0 12 58 12 58 0M-29 7c0 12 58 12 58 0" fill="none" stroke="#344e63" stroke-width="1.8" />
+</g>
+<g transform="translate(80 149) scale(0.65)"><path d="M-22 -14Q-5 -15 22 -14L21 15Q0 14 -22 15Z" fill="#dcedfc" stroke="#344e63" stroke-width="1.8" />
+<path d="M-21 -13L0 3L21 -13M-21 14L-7 -2M21 14L7 -2" fill="none" stroke="#344e63" stroke-width="1.45" />
+</g>
+<text x="63" y="196" font-size="17" fill="#344e63" font-weight="bold">发件箱</text>
+<path d="M109 135H181" fill="none" stroke="#344e63" stroke-width="1.9" marker-end="url(#arrow)"/>
+<text x="145" y="115" font-size="15" fill="#51697d">领取</text>
+<g transform="translate(222 135) scale(1)"><g transform="translate(-30 -21) scale(1)"><path d="M0 1Q30 -1 60 0l-0.5 18q-30 1.8 -59 0Z" fill="#ede6ff" stroke="#344e63" stroke-width="1.55" />
+</g>
+<circle cx="-20" cy="-12" r="2.6" fill="white" stroke="#344e63" stroke-width="1.6"/><path d="M4 -12h17" fill="none" stroke="#344e63" stroke-width="1.8" />
+<g transform="translate(-30 1) scale(1)"><path d="M0 1Q30 -1 60 0l-0.5 18q-30 1.8 -59 0Z" fill="#ede6ff" stroke="#344e63" stroke-width="1.55" />
+</g>
+<circle cx="-20" cy="10" r="2.6" fill="white" stroke="#344e63" stroke-width="1.6"/><path d="M4 10h17" fill="none" stroke="#344e63" stroke-width="1.8" />
+</g>
+<text x="222" y="196" font-size="17" fill="#344e63" font-weight="bold">转发任务</text>
+<path d="M264 129Q282 96 327 96" fill="none" stroke="#344e63" stroke-width="1.9" marker-end="url(#arrow)"/>
+<path d="M264 143Q284 218 327 218" fill="none" stroke="#344e63" stroke-width="1.9" marker-end="url(#arrow)"/>
+<text x="298" y="142" font-size="15" fill="#51697d">发送</text>
+<g transform="translate(339 52) scale(1)"><path d="M0 1Q59.5 -1 119 0l-0.5 100q-59.5 1.8 -118 0Z" fill="#f3f7fa" stroke="#344e63" stroke-width="1.55" />
+</g>
+<g transform="translate(371 78) scale(0.72)"><path d="M-22 -14Q-5 -15 22 -14L21 15Q0 14 -22 15Z" fill="#dcedfc" stroke="#344e63" stroke-width="1.8" />
+<path d="M-21 -13L0 3L21 -13M-21 14L-7 -2M21 14L7 -2" fill="none" stroke="#344e63" stroke-width="1.45" />
+</g>
+<g transform="translate(425 78) scale(0.72)"><path d="M-22 -14Q-5 -15 22 -14L21 15Q0 14 -22 15Z" fill="#dcedfc" stroke="#344e63" stroke-width="1.8" />
+<path d="M-21 -13L0 3L21 -13M-21 14L-7 -2M21 14L7 -2" fill="none" stroke="#344e63" stroke-width="1.45" />
+</g>
+<text x="399" y="132" font-size="16" fill="#344e63" font-weight="bold">笔记变更</text>
+<g transform="translate(339 181) scale(1)"><path d="M0 1Q59.5 -1 119 0l-0.5 82q-59.5 1.8 -118 0Z" fill="#f3f7fa" stroke="#344e63" stroke-width="1.55" />
+</g>
+<g transform="translate(399 205) scale(0.72)"><path d="M-22 -14Q-5 -15 22 -14L21 15Q0 14 -22 15Z" fill="#ffebc6" stroke="#344e63" stroke-width="1.8" />
+<path d="M-21 -13L0 3L21 -13M-21 14L-7 -2M21 14L7 -2" fill="none" stroke="#344e63" stroke-width="1.45" />
+</g>
+<text x="399" y="247" font-size="16" fill="#344e63" font-weight="bold">数据清理</text>
+<text x="399" y="31" font-size="18" fill="#344e63" font-weight="bold">Kafka</text>
+<path d="M467 74L525 59" fill="none" stroke="#344e63" stroke-width="1.9" marker-end="url(#arrow)"/>
+<g transform="translate(563 59) scale(0.85)"><g transform="translate(-30 -21) scale(1)"><path d="M0 1Q30 -1 60 0l-0.5 18q-30 1.8 -59 0Z" fill="#ede6ff" stroke="#344e63" stroke-width="1.55" />
+</g>
+<circle cx="-20" cy="-12" r="2.6" fill="white" stroke="#344e63" stroke-width="1.6"/><path d="M4 -12h17" fill="none" stroke="#344e63" stroke-width="1.8" />
+<g transform="translate(-30 1) scale(1)"><path d="M0 1Q30 -1 60 0l-0.5 18q-30 1.8 -59 0Z" fill="#ede6ff" stroke="#344e63" stroke-width="1.55" />
+</g>
+<circle cx="-20" cy="10" r="2.6" fill="white" stroke="#344e63" stroke-width="1.6"/><path d="M4 10h17" fill="none" stroke="#344e63" stroke-width="1.8" />
+</g>
+<text x="563" y="101" font-size="16" fill="#344e63" font-weight="bold">搜索组</text>
+<path d="M601 59h32" fill="none" stroke="#344e63" stroke-width="1.9" marker-end="url(#arrow)"/>
+<text x="710" y="64" font-size="16" fill="#146d59" font-weight="bold">更新 ES 索引</text>
+<path d="M467 126L525 141" fill="none" stroke="#344e63" stroke-width="1.9" marker-end="url(#arrow)"/>
+<g transform="translate(563 141) scale(0.85)"><g transform="translate(-30 -21) scale(1)"><path d="M0 1Q30 -1 60 0l-0.5 18q-30 1.8 -59 0Z" fill="#ede6ff" stroke="#344e63" stroke-width="1.55" />
+</g>
+<circle cx="-20" cy="-12" r="2.6" fill="white" stroke="#344e63" stroke-width="1.6"/><path d="M4 -12h17" fill="none" stroke="#344e63" stroke-width="1.8" />
+<g transform="translate(-30 1) scale(1)"><path d="M0 1Q30 -1 60 0l-0.5 18q-30 1.8 -59 0Z" fill="#ede6ff" stroke="#344e63" stroke-width="1.55" />
+</g>
+<circle cx="-20" cy="10" r="2.6" fill="white" stroke="#344e63" stroke-width="1.6"/><path d="M4 10h17" fill="none" stroke="#344e63" stroke-width="1.8" />
+</g>
+<text x="563" y="183" font-size="16" fill="#344e63" font-weight="bold">缓存组</text>
+<path d="M601 141h32" fill="none" stroke="#344e63" stroke-width="1.9" marker-end="url(#arrow)"/>
+<text x="710" y="146" font-size="16" fill="#146d59" font-weight="bold">删除旧缓存</text>
+<path d="M467 220L525 220" fill="none" stroke="#344e63" stroke-width="1.9" marker-end="url(#arrow)"/>
+<g transform="translate(563 220) scale(0.85)"><g transform="translate(-30 -21) scale(1)"><path d="M0 1Q30 -1 60 0l-0.5 18q-30 1.8 -59 0Z" fill="#ede6ff" stroke="#344e63" stroke-width="1.55" />
+</g>
+<circle cx="-20" cy="-12" r="2.6" fill="white" stroke="#344e63" stroke-width="1.6"/><path d="M4 -12h17" fill="none" stroke="#344e63" stroke-width="1.8" />
+<g transform="translate(-30 1) scale(1)"><path d="M0 1Q30 -1 60 0l-0.5 18q-30 1.8 -59 0Z" fill="#ede6ff" stroke="#344e63" stroke-width="1.55" />
+</g>
+<circle cx="-20" cy="10" r="2.6" fill="white" stroke="#344e63" stroke-width="1.6"/><path d="M4 10h17" fill="none" stroke="#344e63" stroke-width="1.8" />
+</g>
+<text x="563" y="262" font-size="16" fill="#344e63" font-weight="bold">清理组</text>
+<path d="M601 220h32" fill="none" stroke="#344e63" stroke-width="1.9" marker-end="url(#arrow)"/>
+<text x="710" y="225" font-size="16" fill="#146d59" font-weight="bold">回收文件和数据</text>
+<path d="M16 286H784" fill="none" stroke="#9ab1c1" stroke-width="1.25" stroke-dasharray="5 6"/>
+<circle cx="44" cy="321" r="11" fill="#ffebc6" stroke="#984b25" stroke-width="1.6"/><g transform="translate(44 321) scale(1)"><path d="M0 -6V0l5 3" fill="none" stroke="#984b25" stroke-width="2" />
+</g>
+<text x="114" y="327" font-size="17" fill="#344e63" font-weight="bold">定时任务</text>
+<text x="493" y="327" font-size="16" fill="#51697d">统计活跃标签、生成热门榜、检查回收站、清理已发送消息</text>
+</g>
+</svg>

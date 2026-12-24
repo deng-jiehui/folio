@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="413" viewBox="0 0 800 413" role="img" aria-labelledby="title">
+ <title id="title">分库推演。每个库在本地事务中保存笔记和消息，转发任务发往同一个 Kafka 主题，收到确认后回写各自的库。</title>
+ <defs>
+  <marker id="arrow" orient="auto" markerWidth="9" markerHeight="9" refX="7" refY="4"><path d="M1 1L7 4L1 7" fill="none" stroke="#385266" stroke-width="1.4"/></marker>
+  <g id="store">
+   <g stroke="#385266" stroke-width="1.8" stroke-linejoin="round">
+    <path d="M21 26L348 25L347 156Q185 159 22 156Z" fill="#edf9f2"/>
+    <path d="M37 68L151 66L169 84L168 141L38 142Z" fill="#d9edff"/>
+    <path d="M151 67L151 85L169 84M52 127Q98 125 149 127" fill="none"/>
+    <path d="M208 83L321 81L322 137L207 136Z" fill="#fff"/>
+    <path d="M194 92L225 92L234 103L291 103L299 91L333 92L332 143L195 142Z" fill="#c3efd7"/>
+    <path d="M135 234Q241 232 340 234L339 279L135 280Z" fill="#ebe3ff"/>
+   </g>
+   <text x="184" y="53">同一事务提交</text><text x="100" y="90" font-size="15">posts</text><text x="264" y="76" font-size="15">outbox</text>
+   <g fill="none" stroke="#385266" stroke-width="2" marker-end="url(#arrow)">
+    <path d="M208 162Q206 194 208 227"/><path d="M316 228Q318 193 316 162"/>
+   </g>
+   <text x="179" y="200">领取</text><text x="264" y="200">回写</text>
+  </g>
+ </defs>
+ <rect width="800" height="413" fill="white"/>
+ <g font-family="Droid Sans Fallback,sans-serif" text-anchor="middle" fill="#243d4e" font-size="17">
+  <use href="#store" x="12" y="14"/><use href="#store" x="418" y="14"/>
+  <g font-size="18" font-weight="bold"><text x="196" y="27">MySQL 0 号库</text><text x="602" y="27">MySQL 1 号库</text></g>
+  <text x="112" y="130">笔记 205</text><text x="276" y="144">消息 M3</text>
+  <text x="518" y="130">笔记 100</text><text x="682" y="144">消息 M1</text>
+  <text x="249" y="277">0 号库的转发任务</text><text x="655" y="277">1 号库的转发任务</text>
+  <g stroke="#385266" stroke-width="2" fill="none" marker-end="url(#arrow)">
+   <path d="M248 300Q249 330 292 346"/><path d="M653 300Q647 335 526 346"/>
+  </g>
+  <text x="331" y="324">发送 M3</text><text x="551" y="324">发送 M1</text>
+  <path d="M159 353Q387 350 640 353L639 397L160 398Z" fill="#d9edff" stroke="#385266" stroke-width="1.8"/>
+  <text x="400" y="382" font-size="19">Kafka 主题　folio.events</text>
+ </g>
+</svg>

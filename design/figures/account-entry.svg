@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="380" viewBox="0 0 800 380" role="img" aria-labelledby="title">
+ <title id="title">Folio 注册和登录界面示意。注册需要验证码和昵称，登录时只需账号和密码。</title>
+ <defs>
+  <g id="window">
+   <rect x="1" y="1" width="385" height="378" rx="9" fill="white" stroke="#bfced9"/>
+   <path d="M1 54H386" stroke="#dce4eb"/>
+   <path d="M24 15H46V22H32V27H43V34H32V42H24Z" fill="#16745f"/>
+   <text x="51" y="39" font-family="Georgia,serif" font-size="29" font-weight="bold">Folio</text>
+  </g>
+  <rect id="field" width="321" height="39" rx="6" fill="#f7f9fb" stroke="#cfdae3"/>
+  <g id="account">
+   <use href="#field"/>
+   <g stroke="#607488" stroke-width="1.5" fill="none"><rect x="14" y="13" width="18" height="13" rx="2"/><path d="M15 14L23 20L31 14"/></g>
+   <text x="45" y="25">lin@example.com</text>
+  </g>
+  <g id="password">
+   <use href="#field"/>
+   <path d="M18 17V14A5 5 0 0 1 28 14V17M15 17H31V29H15Z" fill="none" stroke="#607488" stroke-width="1.6"/>
+   <text x="45" y="26" font-size="18">••••••••••</text>
+  </g>
+  <rect id="action" width="321" height="41" rx="6" fill="#146d59"/>
+ </defs>
+ <g font-family="Droid Sans Fallback,sans-serif" font-size="16" fill="#22384e">
+  <use href="#window"/><use href="#window" x="413"/>
+  <g font-size="15" fill="#146d59"><text x="325" y="34">登录</text><text x="738" y="34">注册</text></g>
+  <g font-size="21" font-weight="bold"><text x="33" y="91">创建账号</text><text x="446" y="91">登录 Folio</text></g>
+  <use href="#account" x="33" y="110"/>
+  <rect x="33" y="161" width="193" height="39" rx="6" fill="#f7f9fb" stroke="#cfdae3"/>
+  <text x="47" y="187" fill="#607488">六位验证码</text>
+  <rect x="237" y="161" width="117" height="39" rx="6" fill="#e2f4ed"/><text x="296" y="187" text-anchor="middle" fill="#106c56">获取验证码</text>
+  <use href="#field" x="33" y="212"/><circle cx="56" cy="227" r="4" stroke="#607488" stroke-width="1.5" fill="none"/><path d="M48 241Q49 229 56 234Q63 229 64 241" fill="none" stroke="#607488" stroke-width="1.5"/><text x="78" y="238">作者</text>
+  <use href="#password" x="33" y="263"/><use href="#action" x="33" y="321"/><text x="193" y="348" text-anchor="middle" fill="white">注册</text>
+  <text x="446" y="128" font-size="15">邮箱</text><use href="#account" x="446" y="140"/>
+  <text x="446" y="211" font-size="15">密码</text><use href="#password" x="446" y="223"/>
+  <use href="#action" x="446" y="288"/><text x="606" y="315" text-anchor="middle" fill="white">登录</text>
+ </g>
+</svg>

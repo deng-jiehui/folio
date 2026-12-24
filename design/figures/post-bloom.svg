@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="370" viewBox="0 0 800 370" role="img" aria-labelledby="title">
+  <title id="title">同一排位图上，A 和 B 分别写入两个 1。查询 C 读到 0，查询 D 则读到两个分别来自 A 和 B 的 1。</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0L10 5L0 10L3 5Z" fill="#385266"/>
+    </marker>
+    <g id="paper" stroke="#385266" stroke-width="1.7">
+      <path d="M-22-25L8-26L22-12L21 25L-22 26Z"/>
+      <path d="M8-26V-12H22" fill="white"/>
+      <path d="M-13 16L11 15" opacity=".55"/>
+    </g>
+    <g id="hash">
+      <g fill="none" stroke="#385266" stroke-width="2.1" marker-end="url(#arrow)">
+        <path d="M-30 0Q-72-1-72 16V54"/>
+        <path d="M30 0Q72-1 72 16V54"/>
+      </g>
+    </g>
+  </defs>
+  <rect width="800" height="370" fill="white"/>
+  <g font-family="Droid Sans Fallback,sans-serif" font-size="16" fill="#263c48" text-anchor="middle" stroke-linecap="round" stroke-linejoin="round">
+    <text x="400" y="25" font-size="18" font-weight="bold">布隆过滤器推演：初始全为 0，只登记 A 和 B</text>
+    <g transform="translate(0 79)">
+      <text x="62" y="6" font-weight="bold" font-size="18">写入 1</text>
+      <use href="#paper" x="292" fill="#b8e0fd"/>
+      <use href="#paper" x="580" fill="#ffda8b"/>
+      <text x="292" y="9" font-size="24" font-weight="bold">A</text>
+      <text x="580" y="9" font-size="24" font-weight="bold">B</text>
+      <use href="#hash" x="292"/><use href="#hash" x="580"/>
+      <text x="220" y="-10">hash1</text><text x="364" y="-10">hash2</text>
+      <text x="508" y="-10">hash1</text><text x="652" y="-10">hash2</text>
+    </g>
+    <g transform="translate(0 143)">
+      <path d="M184 0H256V58H184ZM328 0H400V58H328Z" fill="#b8e0fd"/>
+      <path d="M472 0H544V58H472ZM616 0H688V58H616Z" fill="#ffda8b"/>
+      <path d="M112 0Q400-2 688 0L687 58Q396 60 112 58ZM184 0L185 58M256 0V58M328 0L327 58M400 0V58M472 0L473 58M544 0V58M616 0L615 58" fill="none" stroke="#385266" stroke-width="1.8"/>
+      <g font-weight="bold" font-size="24">
+        <text x="148" y="38">0</text><text x="220" y="38">1</text>
+        <text x="292" y="38">0</text><text x="364" y="38">1</text>
+        <text x="436" y="38">0</text><text x="508" y="38">1</text>
+        <text x="580" y="38">0</text><text x="652" y="38">1</text>
+      </g>
+      <path d="M128 29C128 1 167 3 168 28S129 56 128 29Z" fill="none" stroke="#c46037" stroke-width="2.2"/>
+      <text x="62" y="36" font-size="18" font-weight="bold">位图</text>
+    </g>
+    <g transform="translate(0 266)">
+      <text x="62" y="6" font-weight="bold" font-size="18">查询</text>
+      <use href="#paper" x="184" fill="#fff"/><use href="#paper" x="436" fill="#fff"/>
+      <text x="184" y="9" font-size="24" font-weight="bold">C</text>
+      <text x="436" y="9" font-size="24" font-weight="bold">D</text>
+      <g fill="none" stroke="#385266" stroke-width="2.1" marker-end="url(#arrow)">
+        <path d="M155 0Q148 0 148-14V-55"/><path d="M213 0Q220 0 220-14V-55"/>
+      </g>
+      <use href="#hash" transform="translate(436 0) scale(1 -1)"/>
+      <text x="115" y="-28">hash1</text><text x="253" y="-28">hash2</text>
+      <text x="331" y="-28">hash1</text><text x="541" y="-28">hash2</text>
+    </g>
+    <g transform="translate(659 264)" text-anchor="start">
+      <path d="M-43-20L-24-21L-25-2H-43Z" fill="#b8e0fd" stroke="#385266" stroke-width="1.6"/>
+      <path d="M-43 9L-25 8V27H-43Z" fill="#ffda8b" stroke="#385266" stroke-width="1.6"/>
+      <text x="-13" y="-5">A 写入的位</text><text x="-13" y="24">B 写入的位</text>
+    </g>
+    <g font-size="17">
+      <text x="184" y="322">C 选中的第一格是 0</text>
+      <text x="184" y="350" fill="#a74221" font-weight="bold">一定没登记过，跳过查库</text>
+      <text x="436" y="322">D 选中了 A 和 B 各自写的 1</text>
+      <text x="436" y="350" fill="#995012" font-weight="bold">可能存在，仍需查库</text>
+    </g>
+  </g>
+</svg>

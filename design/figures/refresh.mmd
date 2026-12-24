@@ -1,0 +1,14 @@
+sequenceDiagram
+    participant A as 客户端业务请求
+    participant C as 客户端续期函数
+    participant S as Folio 服务端
+    Note over A,C: 两个请求都发现 A1 已过期
+    A->>C: 最近浏览申请续期
+    Note over C: 记录续期任务
+    C->>S: 提交 R1
+    A->>C: 收藏列表申请续期
+    Note over A,C: 共用已有的续期任务
+    S-->>C: 返回 A2 和 R2
+    Note over C: 保存新令牌
+    C-->>A: 通知两个请求使用 A2
+    Note over A,C: 两个请求各重试一次

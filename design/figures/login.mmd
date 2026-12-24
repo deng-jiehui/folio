@@ -1,0 +1,14 @@
+sequenceDiagram
+    participant M as MySQL
+    participant S as 服务端
+    participant R as Redis
+    S->>M: 按邮箱查用户
+    M-->>S: 用户资料和密码哈希
+    S->>R: 计一次登录尝试
+    R-->>S: 允许核对密码
+    Note over S: 密码比对成功
+    S->>R: 清除尝试计数
+    Note over S: 签发访问令牌和刷新令牌
+    S->>R: 登记刷新令牌 ID
+    R-->>S: 白名单更新成功
+    Note over S: 向客户端返回两张令牌

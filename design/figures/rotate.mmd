@@ -1,0 +1,11 @@
+flowchart TD
+    subgraph L[Redis Lua · 令牌轮换]
+    direction TB
+    A[ZREM 尝试移除旧 ID] -->|移除 1 个成员| B[按分数清理过期成员<br/>ZADD 加入新 ID]
+    A -->|移除 0 个成员| C[DEL 删除整个白名单<br/>SET 记录全端下线时间]
+    B --> D[白名单续期 7 天<br/>允许返回新令牌]
+    C --> E[下线记录保留 15 分钟<br/>拒绝刷新]
+    end
+    style L fill:#fff,stroke:#647485,stroke-dasharray:6 5
+    style D fill:#dcf2e9
+    style E fill:#fff0ce

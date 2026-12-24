@@ -1,0 +1,8 @@
+flowchart TD
+    A[已发布正文 A] -->|保存新正文 B| B[读者看 A，作者编辑 B]
+    B -->|把 B 换成 C| C[读者看 A，作者编辑 C<br/>登记回收 B]
+    C -->|发布修改| D[读者改看 C<br/>登记回收 A]
+    C -->|放弃修改稿| E[读者仍看 A<br/>登记回收 C]
+    style A fill:#dcf2e9
+    style D fill:#dcf2e9
+    style E fill:#fff0ce

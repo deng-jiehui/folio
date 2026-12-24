@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="263" viewBox="0 0 800 263" role="img" aria-labelledby="title">
+<title id="title">搜索组增加消费者后，两个分区由一个消费者处理变为分别处理。</title>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10L3 5Z" fill="#344e63"/></marker></defs>
+<rect width="800" height="263" fill="white"/>
+<g font-family="Droid Sans Fallback,sans-serif" text-anchor="middle" stroke-linecap="round" stroke-linejoin="round">
+<text x="200" y="28" font-size="18" fill="#344e63" font-weight="bold">一个消费者，负责两个分区</text>
+<text x="43" y="92" font-size="15" fill="#51697d">分区 0</text>
+<g transform="translate(84 63) scale(1)"><path d="M0 1Q69.5 -1 139 0l-0.5 46q-69.5 1.8 -138 0Z" fill="#f3f7fa" stroke="#344e63" stroke-width="1.55" />
+</g>
+<g transform="translate(108 86) scale(0.82)"><path d="M-22 -14Q-5 -15 22 -14L21 15Q0 14 -22 15Z" fill="#dcedfc" stroke="#344e63" stroke-width="1.8" />
+<path d="M-21 -13L0 3L21 -13M-21 14L-7 -2M21 14L7 -2" fill="none" stroke="#344e63" stroke-width="1.45" />
+</g>
+<g transform="translate(153 86) scale(0.82)"><path d="M-22 -14Q-5 -15 22 -14L21 15Q0 14 -22 15Z" fill="#dcedfc" stroke="#344e63" stroke-width="1.8" />
+<path d="M-21 -13L0 3L21 -13M-21 14L-7 -2M21 14L7 -2" fill="none" stroke="#344e63" stroke-width="1.45" />
+</g>
+<g transform="translate(198 86) scale(0.82)"><path d="M-22 -14Q-5 -15 22 -14L21 15Q0 14 -22 15Z" fill="#dcedfc" stroke="#344e63" stroke-width="1.8" />
+<path d="M-21 -13L0 3L21 -13M-21 14L-7 -2M21 14L7 -2" fill="none" stroke="#344e63" stroke-width="1.45" />
+</g>
+<path d="M232 86Q267 86 296 120" fill="none" stroke="#344e63" stroke-width="1.9" marker-end="url(#arrow)"/>
+<text x="43" y="181" font-size="15" fill="#51697d">分区 1</text>
+<g transform="translate(84 152) scale(1)"><path d="M0 1Q69.5 -1 139 0l-0.5 46q-69.5 1.8 -138 0Z" fill="#f3f7fa" stroke="#344e63" stroke-width="1.55" />
+</g>
+<g transform="translate(108 175) scale(0.82)"><path d="M-22 -14Q-5 -15 22 -14L21 15Q0 14 -22 15Z" fill="#ede6ff" stroke="#344e63" stroke-width="1.8" />
+<path d="M-21 -13L0 3L21 -13M-21 14L-7 -2M21 14L7 -2" fill="none" stroke="#344e63" stroke-width="1.45" />
+</g>
+<g transform="translate(153 175) scale(0.82)"><path d="M-22 -14Q-5 -15 22 -14L21 15Q0 14 -22 15Z" fill="#ede6ff" stroke="#344e63" stroke-width="1.8" />
+<path d="M-21 -13L0 3L21 -13M-21 14L-7 -2M21 14L7 -2" fill="none" stroke="#344e63" stroke-width="1.45" />
+</g>
+<g transform="translate(198 175) scale(0.82)"><path d="M-22 -14Q-5 -15 22 -14L21 15Q0 14 -22 15Z" fill="#ede6ff" stroke="#344e63" stroke-width="1.8" />
+<path d="M-21 -13L0 3L21 -13M-21 14L-7 -2M21 14L7 -2" fill="none" stroke="#344e63" stroke-width="1.45" />
+</g>
+<path d="M232 175Q267 175 296 141" fill="none" stroke="#344e63" stroke-width="1.9" marker-end="url(#arrow)"/>
+<text x="600" y="28" font-size="18" fill="#344e63" font-weight="bold">两个消费者，各管一个分区</text>
+<text x="443" y="92" font-size="15" fill="#51697d">分区 0</text>
+<g transform="translate(484 63) scale(1)"><path d="M0 1Q69.5 -1 139 0l-0.5 46q-69.5 1.8 -138 0Z" fill="#f3f7fa" stroke="#344e63" stroke-width="1.55" />
+</g>
+<g transform="translate(508 86) scale(0.82)"><path d="M-22 -14Q-5 -15 22 -14L21 15Q0 14 -22 15Z" fill="#dcedfc" stroke="#344e63" stroke-width="1.8" />
+<path d="M-21 -13L0 3L21 -13M-21 14L-7 -2M21 14L7 -2" fill="none" stroke="#344e63" stroke-width="1.45" />
+</g>
+<g transform="translate(553 86) scale(0.82)"><path d="M-22 -14Q-5 -15 22 -14L21 15Q0 14 -22 15Z" fill="#dcedfc" stroke="#344e63" stroke-width="1.8" />
+<path d="M-21 -13L0 3L21 -13M-21 14L-7 -2M21 14L7 -2" fill="none" stroke="#344e63" stroke-width="1.45" />
+</g>
+<g transform="translate(598 86) scale(0.82)"><path d="M-22 -14Q-5 -15 22 -14L21 15Q0 14 -22 15Z" fill="#dcedfc" stroke="#344e63" stroke-width="1.8" />
+<path d="M-21 -13L0 3L21 -13M-21 14L-7 -2M21 14L7 -2" fill="none" stroke="#344e63" stroke-width="1.45" />
+</g>
+<path d="M632 86h62" fill="none" stroke="#344e63" stroke-width="1.9" marker-end="url(#arrow)"/>
+<g transform="translate(735 86) scale(1)"><g transform="translate(-30 -21) scale(1)"><path d="M0 1Q30 -1 60 0l-0.5 18q-30 1.8 -59 0Z" fill="#ede6ff" stroke="#344e63" stroke-width="1.55" />
+</g>
+<circle cx="-20" cy="-12" r="2.6" fill="white" stroke="#344e63" stroke-width="1.6"/><path d="M4 -12h17" fill="none" stroke="#344e63" stroke-width="1.8" />
+<g transform="translate(-30 1) scale(1)"><path d="M0 1Q30 -1 60 0l-0.5 18q-30 1.8 -59 0Z" fill="#ede6ff" stroke="#344e63" stroke-width="1.55" />
+</g>
+<circle cx="-20" cy="10" r="2.6" fill="white" stroke="#344e63" stroke-width="1.6"/><path d="M4 10h17" fill="none" stroke="#344e63" stroke-width="1.8" />
+</g>
+<circle cx="762" cy="104" r="11" fill="#dbf3e6" stroke="#146d59" stroke-width="1.6"/><g transform="translate(762 104) scale(1)"><path d="M-5 0l4 4 7 -9" fill="none" stroke="#146d59" stroke-width="2.2" />
+</g>
+<text x="443" y="181" font-size="15" fill="#51697d">分区 1</text>
+<g transform="translate(484 152) scale(1)"><path d="M0 1Q69.5 -1 139 0l-0.5 46q-69.5 1.8 -138 0Z" fill="#f3f7fa" stroke="#344e63" stroke-width="1.55" />
+</g>
+<g transform="translate(508 175) scale(0.82)"><path d="M-22 -14Q-5 -15 22 -14L21 15Q0 14 -22 15Z" fill="#ede6ff" stroke="#344e63" stroke-width="1.8" />
+<path d="M-21 -13L0 3L21 -13M-21 14L-7 -2M21 14L7 -2" fill="none" stroke="#344e63" stroke-width="1.45" />
+</g>
+<g transform="translate(553 175) scale(0.82)"><path d="M-22 -14Q-5 -15 22 -14L21 15Q0 14 -22 15Z" fill="#ede6ff" stroke="#344e63" stroke-width="1.8" />
+<path d="M-21 -13L0 3L21 -13M-21 14L-7 -2M21 14L7 -2" fill="none" stroke="#344e63" stroke-width="1.45" />
+</g>
+<g transform="translate(598 175) scale(0.82)"><path d="M-22 -14Q-5 -15 22 -14L21 15Q0 14 -22 15Z" fill="#ede6ff" stroke="#344e63" stroke-width="1.8" />
+<path d="M-21 -13L0 3L21 -13M-21 14L-7 -2M21 14L7 -2" fill="none" stroke="#344e63" stroke-width="1.45" />
+</g>
+<path d="M632 175h62" fill="none" stroke="#344e63" stroke-width="1.9" marker-end="url(#arrow)"/>
+<g transform="translate(735 175) scale(1)"><g transform="translate(-30 -21) scale(1)"><path d="M0 1Q30 -1 60 0l-0.5 18q-30 1.8 -59 0Z" fill="#ede6ff" stroke="#344e63" stroke-width="1.55" />
+</g>
+<circle cx="-20" cy="-12" r="2.6" fill="white" stroke="#344e63" stroke-width="1.6"/><path d="M4 -12h17" fill="none" stroke="#344e63" stroke-width="1.8" />
+<g transform="translate(-30 1) scale(1)"><path d="M0 1Q30 -1 60 0l-0.5 18q-30 1.8 -59 0Z" fill="#ede6ff" stroke="#344e63" stroke-width="1.55" />
+</g>
+<circle cx="-20" cy="10" r="2.6" fill="white" stroke="#344e63" stroke-width="1.6"/><path d="M4 10h17" fill="none" stroke="#344e63" stroke-width="1.8" />
+</g>
+<circle cx="762" cy="193" r="11" fill="#dbf3e6" stroke="#146d59" stroke-width="1.6"/><g transform="translate(762 193) scale(1)"><path d="M-5 0l4 4 7 -9" fill="none" stroke="#146d59" stroke-width="2.2" />
+</g>
+<g transform="translate(335 130) scale(1)"><g transform="translate(-30 -21) scale(1)"><path d="M0 1Q30 -1 60 0l-0.5 18q-30 1.8 -59 0Z" fill="#ede6ff" stroke="#344e63" stroke-width="1.55" />
+</g>
+<circle cx="-20" cy="-12" r="2.6" fill="white" stroke="#344e63" stroke-width="1.6"/><path d="M4 -12h17" fill="none" stroke="#344e63" stroke-width="1.8" />
+<g transform="translate(-30 1) scale(1)"><path d="M0 1Q30 -1 60 0l-0.5 18q-30 1.8 -59 0Z" fill="#ede6ff" stroke="#344e63" stroke-width="1.55" />
+</g>
+<circle cx="-20" cy="10" r="2.6" fill="white" stroke="#344e63" stroke-width="1.6"/><path d="M4 10h17" fill="none" stroke="#344e63" stroke-width="1.8" />
+</g>
+<circle cx="362" cy="150" r="11" fill="#ffebc6" stroke="#984b25" stroke-width="1.6"/><g transform="translate(362 150) scale(1)"><path d="M0 -6V0l5 3" fill="none" stroke="#984b25" stroke-width="2" />
+</g>
+<path d="M400 12V249" fill="none" stroke="#9ab1c1" stroke-width="1.25" stroke-dasharray="5 6"/>
+<text x="200" y="242" font-size="16" fill="#984b25" font-weight="bold">两边的消息要排队处理</text>
+<text x="600" y="242" font-size="16" fill="#146d59" font-weight="bold">两个分区可以同时处理</text>
+</g>
+</svg>

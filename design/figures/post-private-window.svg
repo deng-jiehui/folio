@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="320" viewBox="0 0 800 320" role="img" aria-labelledby="title desc">
+  <title id="title">作者转为私密后，用户 A 两次打开同一条笔记链接</title>
+  <desc id="desc">作者看到仅自己可见。用户 A 命中之前的公开详情，收藏时提示笔记不存在。缓存失效后，原链接也无法打开。</desc>
+  <defs>
+    <g id="screen">
+      <rect width="246" height="246" rx="10" fill="#fff" stroke="#bfced9" stroke-width="1.25"/>
+      <path d="M15 13H32V19H22V23H30V29H22V36H15Z" fill="#16745f"/>
+      <text x="36" y="34" font-family="Georgia,serif" font-size="24" font-weight="bold">Folio</text>
+      <path d="M1 49H245" stroke="#dce4eb"/>
+    </g>
+    <g id="note" font-size="17" font-weight="bold">
+      <text x="15" y="81">用一张图理解</text>
+      <text x="15" y="106">MySQL 联合索引</text>
+    </g>
+    <g id="reader">
+      <use href="#screen"/>
+      <text x="105" y="31" font-size="15" fill="#146d59">笔记详情</text>
+      <circle cx="218" cy="25" r="14" fill="#ffe1a9"/>
+      <text x="218" y="30" font-size="14" text-anchor="middle">A</text>
+    </g>
+  </defs>
+  <rect width="800" height="320" fill="#fff"/>
+  <g font-family="Droid Sans Fallback,sans-serif" font-size="16" fill="#263c48" stroke-linecap="round" stroke-linejoin="round">
+    <g font-weight="bold" text-anchor="middle">
+      <text x="133" y="29">作者设为私密</text>
+      <text x="400" y="29">用户 A 打开原链接</text>
+      <text x="667" y="29">缓存失效后再次打开</text>
+    </g>
+    <g stroke="#51697d" stroke-width="1.7" fill="none">
+      <path d="M218 23q47 -2 94 0m-9 -6 9 6-9 6"/>
+      <path d="M485 23q40 -2 80 0m-9 -6 9 6-9 6"/>
+    </g>
+    <g transform="translate(10 52)">
+      <use href="#screen"/>
+      <text x="105" y="31" font-size="15" fill="#146d59">已发布</text>
+      <circle cx="218" cy="25" r="14" fill="#d8eafa"/>
+      <text x="218" y="30" font-size="14" text-anchor="middle">作</text>
+      <use href="#note"/>
+      <path d="M15 126H231" stroke="#dce4eb"/>
+      <g transform="translate(17 146)" stroke="#16745f" stroke-width="1.6" fill="none">
+        <rect y="5" width="15" height="12" rx="2.5" fill="#e2f4ed"/>
+        <path d="M3 5V2C3 -5 12 -5 12 2V5M7.5 10V13"/>
+      </g>
+      <text x="43" y="161" fill="#146d59">仅自己可见</text>
+      <rect x="15" y="189" width="216" height="39" rx="7" fill="#e2f4ed"/>
+      <text x="123" y="215" text-anchor="middle" fill="#146d59">编辑笔记</text>
+    </g>
+    <g transform="translate(277 52)">
+      <use href="#reader"/>
+      <use href="#note"/>
+      <text x="15" y="138" font-size="15" fill="#51697d">作者　·　12 月 8 日发布</text>
+      <path d="M15 155H231" stroke="#dce4eb"/>
+      <path d="M17 169H31V187L24 182L17 187Z" fill="#fff" stroke="#385266" stroke-width="1.7"/>
+      <text x="42" y="184">收藏</text>
+      <rect x="15" y="197" width="216" height="35" rx="6" fill="#fff0d4"/>
+      <text x="123" y="220" font-size="15" text-anchor="middle" fill="#914527">收藏失败，笔记不存在</text>
+    </g>
+    <g transform="translate(544 52)">
+      <use href="#reader"/>
+      <g fill="#edf3fa" stroke="#7e98ac" stroke-width="1.7" stroke-dasharray="5 4" opacity=".7">
+        <path d="M103 74L131 73L143 85L142 122L103 123Z"/>
+        <path d="M131 74V86H142M112 95H133M112 104H128"/>
+      </g>
+      <text x="123" y="158" font-size="18" font-weight="bold" text-anchor="middle">笔记不存在</text>
+      <rect x="47" y="189" width="152" height="39" rx="7" fill="#e2f4ed"/>
+      <text x="123" y="215" text-anchor="middle" fill="#146d59">返回首页</text>
+    </g>
+  </g>
+</svg>

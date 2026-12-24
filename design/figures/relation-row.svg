@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="238" viewBox="0 0 800 238" role="img" aria-labelledby="title">
+  <title id="title">用两人的用户 ID 在关注表里写一行，就能同时查到关注列表和粉丝列表。</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10L3 5Z" fill="#385266"/></marker>
+  </defs>
+  <rect width="800" height="238" fill="white"/>
+  <g font-family="Droid Sans Fallback,sans-serif" font-size="16" fill="#22384e" text-anchor="middle">
+  <path d="M15 49q102 -2 205 0l-1 134q-103 2 -204 -1Z" fill="#daedfc" stroke="#385266" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="117" y="83" font-size="17" fill="#22567b" text-anchor="middle" font-weight="bold">用户 A 的关注列表</text>
+  <path d="M34 105q83 -2 167 0l-1 54q-84 2 -166 -1Z" fill="#fff" stroke="#385266" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="77" cy="132" r="16" fill="#d8eafa" stroke="none" stroke-width="1.6"/>
+  <text x="77" y="137" font-size="14" fill="#263c48" text-anchor="middle">作</text>
+  <text x="110" y="138" font-size="17" fill="#263c48" text-anchor="start">作者</text>
+  <text x="117" y="219" font-size="16" fill="#51697d" text-anchor="middle">关注者是用户 A</text>
+  <path d="M579 49q102 -2 205 0l-1 134q-103 2 -204 -1Z" fill="#daedfc" stroke="#385266" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="681" y="83" font-size="17" fill="#22567b" text-anchor="middle" font-weight="bold">作者的粉丝列表</text>
+  <path d="M598 105q83 -2 167 0l-1 54q-84 2 -166 -1Z" fill="#fff" stroke="#385266" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="641" cy="132" r="16" fill="#ffe1a9" stroke="none" stroke-width="1.6"/>
+  <text x="641" y="137" font-size="14" fill="#263c48" text-anchor="middle">A</text>
+  <text x="674" y="138" font-size="17" fill="#263c48" text-anchor="start">用户 A</text>
+  <text x="681" y="219" font-size="16" fill="#51697d" text-anchor="middle">被关注者是作者</text>
+  <text x="400" y="29" font-size="18" fill="#263c48" text-anchor="middle" font-weight="bold">follows 表</text>
+  <path d="M267 48q133 -2 266 0l-1 135q-133 2 -265 -1Z" fill="#d9f1e5" stroke="#385266" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="333" y="83" font-size="16" fill="#263c48" text-anchor="middle">关注者</text>
+  <path d="M280 105q55 -2 111 0l-1 54q-56 2 -110 -1Z" fill="#fff" stroke="#385266" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="335.5" y="137.78" font-size="17" fill="#263c48" text-anchor="middle" font-weight="bold">用户 A ID</text>
+  <text x="466" y="83" font-size="16" fill="#263c48" text-anchor="middle">被关注者</text>
+  <path d="M409 105q55 -2 111 0l-1 54q-56 2 -110 -1Z" fill="#fff" stroke="#385266" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="464.5" y="137.78" font-size="17" fill="#263c48" text-anchor="middle" font-weight="bold">作者 ID</text>
+  <path d="M263 129H226" fill="none" stroke="#385266" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <path d="M537 129H575" fill="none" stroke="#385266" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+  <text x="400" y="219" font-size="16" fill="#146d59" text-anchor="middle" font-weight="bold">只写一条关系</text>
+  </g>
+</svg>

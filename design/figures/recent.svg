@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="307" viewBox="0 0 740 307" role="img" aria-labelledby="title">
+  <title id="title">最近浏览按打开时间倒序，重复打开移到表头，超限移除表尾</title>
+  <defs>
+    <g id="page" stroke="#354957" stroke-width="1.7" stroke-linejoin="round"><path d="M-28-26L14-27L28-13L27 26L-29 25Z"/><path d="M14-27V-13H28" fill="white"/><path d="M-16 16L15 15" opacity=".5"/></g>
+    <g id="a"><use href="#page" fill="#c7e4fb"/><text y="7">A</text></g>
+    <g id="b"><use href="#page" fill="#ffdfa0"/><text y="7">B</text></g>
+    <g id="c"><use href="#page" fill="#bcebd9"/><text y="7">C</text></g>
+    <g id="d"><use href="#page" fill="#e6dafa"/><text y="7">D</text></g>
+    <g id="e"><use href="#page" fill="#ffcfc3"/><text y="7">E</text></g>
+    <marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10L3 5Z" fill="#3c5862"/></marker>
+  </defs>
+  <rect width="740" height="307" fill="white"/>
+  <g fill="#253a47" font-family="Droid Sans Fallback, sans-serif" text-anchor="middle" font-size="16">
+    <text x="177" y="22">表头（最新）</text><text x="440" y="22">表尾（最早）</text><text x="621" y="22">示意 4 条，实际保留 20 条</text>
+    <g font-size="22" font-weight="bold">
+      <g transform="translate(177 66)"><use href="#a"/><use href="#b" x="88"/><use href="#c" x="176"/><use href="#d" x="264"/></g>
+      <g transform="translate(177 161)"><use href="#c"/><use href="#a" x="88"/><use href="#b" x="176"/><use href="#d" x="264"/></g>
+      <g transform="translate(177 256)"><use href="#e"/><use href="#c" x="88"/><use href="#a" x="176"/><use href="#b" x="264"/><use href="#d" x="365" opacity=".44" stroke-dasharray="5 4"/></g>
+    </g>
+    <g stroke="#3c5862" stroke-width="2" fill="none" marker-end="url(#tip)">
+      <path d="M353 97C349 125 182 99 177 129"/><path d="M177 192L251 225"/><path d="M265 192L339 225"/><path d="M353 192L427 225"/><path d="M441 192Q471 206 531 225"/>
+    </g>
+    <path d="M490 35L491 290" stroke="#78919c" stroke-width="1.6" stroke-dasharray="5 5"/>
+    <g text-anchor="start" font-size="17"><text x="20" y="72">原有记录</text><text x="20" y="167">再次打开 C</text><text x="20" y="262">首次打开 E</text><text x="516" y="167">C 移到表头，只留一条</text><text x="586" y="262">D 被挤出列表</text></g>
+  </g>
+</svg>

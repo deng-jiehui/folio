@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="283" viewBox="0 0 740 283" role="img" aria-labelledby="title">
+  <title id="title">翻页时沿用旧榜，避免重复 B 和漏掉 C</title>
+  <defs>
+    <g id="card" stroke="#364957" stroke-width="1.7" stroke-linejoin="round">
+      <path d="M-29 29L-28-29L15-30L29-16L28 30Z"/><path d="M15-30V-16H29" fill="white"/>
+      <path d="M-16 18L15 17" opacity=".55"/>
+    </g>
+    <g id="a"><use href="#card" fill="#c7e4fb"/><text y="8">A</text></g>
+    <g id="b"><use href="#card" fill="#ffdfa0"/><text y="8">B</text></g>
+    <g id="c"><use href="#card" fill="#bcebd9"/><text y="8">C</text></g>
+    <g id="d"><use href="#card" fill="#e6dafa"/><text y="8">D</text></g>
+  </defs>
+  <rect width="740" height="283" fill="white"/>
+  <g text-anchor="middle" fill="#263b48" font-family="Droid Sans Fallback, sans-serif" font-size="17">
+    <text x="210" y="22">第 1 页</text><text x="396" y="22">第 2 页</text>
+    <path d="M303 10Q301 126 304 272" stroke="#687b86" stroke-width="2" stroke-dasharray="6 5"/>
+    <g fill="#effaf4" stroke="#418568" stroke-width="2">
+      <rect x="129" y="31" width="162" height="75" rx="8"/><rect x="315" y="114" width="162" height="75" rx="8"/>
+      <rect x="315" y="197" width="162" height="75" rx="8" fill="#fff2ef" stroke="#bc6553"/>
+    </g>
+    <g font-size="23" font-weight="bold">
+      <g transform="translate(0 68)"><use href="#a" x="170"/><use href="#b" x="250"/><use href="#c" x="356" opacity=".4"/><use href="#d" x="436" opacity=".4"/></g>
+      <g transform="translate(0 151)"><use href="#a" x="170" opacity=".4"/><use href="#b" x="250" opacity=".4"/><use href="#c" x="356"/><use href="#d" x="436"/></g>
+      <g transform="translate(0 234)"><use href="#c" x="170" opacity=".55" stroke-dasharray="4 3"/><use href="#a" x="250" opacity=".4"/><use href="#b" x="356"/><use href="#d" x="436"/></g>
+    </g>
+    <g text-anchor="start"><text x="16" y="74">打开旧榜</text><text x="16" y="157">沿用旧榜</text><text x="16" y="240">切到新榜</text>
+      <text x="502" y="74">已读 A、B，记下位置 2</text><text x="502" y="157" fill="#22674d">接着读 C、D</text><text x="502" y="240" fill="#a03e2e">重复 B，漏掉前移的 C</text></g>
+  </g>
+</svg>

@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="378" viewBox="0 0 800 378" role="img" aria-labelledby="title">
+  <title id="title">「我的关注」页面示意。选中不同的头像时，顶部作者顺序不变，下面只展示选中作者的公开笔记。</title>
+  <defs>
+    <g id="page">
+      <rect x="1" y="1" width="387" height="330" rx="8" fill="#fff" stroke="#bfced9"/>
+      <path d="M1 55H388M1 151H388M21 239H368" stroke="#dce4eb"/>
+      <path d="M22 14H44V21H30V26H41V33H30V41H22Z" fill="#16745f"/>
+      <text x="49" y="38" text-anchor="start" font-family="Georgia,serif" font-size="29" font-weight="bold">Folio</text>
+      <text x="136" y="34" text-anchor="start" fill="#146d59" font-weight="bold">我的关注</text>
+      <circle cx="355" cy="28" r="16" fill="#ffe1a9"/>
+      <text x="355" y="33" font-size="14">A</text>
+      <g transform="translate(49 91)">
+        <circle r="20" fill="#d8eafa"/><text y="6">作</text>
+        <circle cx="83" r="20" fill="#ffdfcc"/><text x="83" y="6">B</text>
+        <circle cx="166" r="20" fill="#e7e2fa"/><text x="166" y="6">C</text>
+        <circle cx="249" r="20" fill="#d9f1e5"/><text x="249" y="6">D</text>
+        <g font-size="15" fill="#51697d">
+          <text y="44">作者</text><text x="83" y="44">用户 B</text>
+          <text x="166" y="44">用户 C</text><text x="249" y="44">用户 D</text>
+        </g>
+        <path d="M306 3L313 10L306 17" fill="none" stroke="#51697d" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+      </g>
+    </g>
+    <g id="selected" stroke="#16745f" fill="none">
+      <circle r="24" stroke-width="2"/>
+      <path d="M-20 59H20" stroke-width="3" stroke-linecap="round"/>
+    </g>
+  </defs>
+  <rect width="800" height="378" fill="white"/>
+  <g font-family="Droid Sans Fallback,sans-serif" font-size="16" fill="#263c48" text-anchor="middle">
+    <g font-size="17" font-weight="bold">
+      <text x="194" y="25">默认选中最近关注的作者</text>
+      <text x="605" y="25">点选用户 B</text>
+    </g>
+    <g transform="translate(0 43)">
+      <use href="#page"/><use href="#page" x="411"/>
+      <use href="#selected" x="49" y="91"/><use href="#selected" x="543" y="91"/>
+      <g text-anchor="start" font-size="18" font-weight="bold">
+        <text x="22" y="188">用一张图理解 MySQL 联合索引</text>
+        <text x="22" y="276">慢查询排查笔记</text>
+        <text x="433" y="188">用 Go 实现一个并发任务队列</text>
+        <text x="433" y="276">用通道传递取消信号</text>
+      </g>
+      <g fill="#146d59" text-anchor="start" font-size="15">
+        <text x="22" y="218"># MySQL　# 索引</text><text x="22" y="306"># MySQL　# SQL</text>
+        <text x="433" y="218"># Go　# 并发</text><text x="433" y="306"># Go　# 通道</text>
+      </g>
+      <g fill="#51697d" text-anchor="end" font-size="14">
+        <text x="366" y="218">2 天前</text><text x="366" y="306">7 天前</text>
+        <text x="777" y="218">4 天前</text><text x="777" y="306">5 天前</text>
+      </g>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,12 @@
+sequenceDiagram
+    participant A as 读取请求
+    participant R as Redis
+    participant W as 缓存消费组
+    A->>R: 未命中
+    Note over A: 回源查到旧详情
+    Note over A,W: 发布版发生变更，后台转发变更消息
+    W->>R: 第一次删除
+    A->>R: 查完作者和计数，写回旧详情
+    Note over R: 旧详情再次出现
+    W->>R: 1 秒后再次删除
+    Note over A,R: 下一次回源读到新版

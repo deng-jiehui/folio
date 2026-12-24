@@ -1,0 +1,16 @@
+flowchart TD
+    subgraph L[Redis Lua · 发码]
+    direction TB
+    A[EXISTS 查冷却标记] -->|存在| B[拒绝，仍在冷却中]
+    A -->|不存在| C[GET 读发送次数<br/>缺失按 0 次算]
+    C -->|已达 10 次| D[拒绝，额度已用完]
+    C -->|不足 10 次| E[DEL 删除旧码<br/>HSET 写新码，错误清零<br/>EXPIRE 设置 5 分钟]
+    E --> F[SET EX 冷却 60 秒<br/>INCR 发送次数加一]
+    F -->|结果为 1| G[EXPIRE 设置 24 小时<br/>发码成功]
+    F -->|结果大于 1| H[保留原到期时间<br/>发码成功]
+    end
+    style L fill:#fff,stroke:#647485,stroke-dasharray:6 5
+    style B fill:#fff0ce
+    style D fill:#fff0ce
+    style G fill:#dcf2e9
+    style H fill:#dcf2e9

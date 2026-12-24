@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="270" viewBox="0 0 800 270" role="img" aria-labelledby="title desc">
+  <title id="title">同一篇笔记在 MinIO 中的临时文件和正式文件</title>
+  <desc id="desc">用 100 代指笔记 ID。上传时，正文、插图和封面写到 uploads/posts/100/ 下。Folio 校验后另存到 posts/100/ 下，图片沿用文件名，正文另取新名，旧正文还在。</desc>
+  <defs>
+    <g id="body" stroke="#385266" stroke-width="1.7">
+      <path d="M-22-27Q-7-28 9-27L22-14L21 26Q-4 25-22 26Z"/>
+      <path d="M9-27V-14H22" fill="white"/>
+      <path d="M-13-15H1M-13-6L12-7M-13 2H13M-13 10L10 9M-13 17H3" fill="none" stroke-width="1.5"/>
+    </g>
+    <g id="illustration" stroke="#384956" stroke-width="1.6">
+      <path d="M-25-19L25-20L24 19L-25 18Z" fill="white"/>
+      <circle cx="12" cy="-9" r="5" fill="#ffd083"/>
+      <path d="M-25 12L-9-8L3 7L12-2L24 12V19L-25 18Z" fill="#a8d7bf"/>
+    </g>
+    <g id="cover" stroke="#385266" stroke-width="1.6">
+      <path d="M-29-20Q0-21 29-19L28 20L-29 19Z" fill="#eae5fc"/>
+      <path d="M-21-10L5-11M-21-4L-3-4" fill="none"/>
+      <path d="M-28 11Q-18 3-5 9T28 3L28 20L-29 19Z" fill="#c9bbf0"/>
+      <circle cx="16" cy="-7" r="6" fill="#ffdc93"/>
+    </g>
+    <g id="images">
+      <use href="#illustration"/><use href="#cover" x="96"/>
+      <text y="50">abc.png</text><text x="96" y="50">xyz.jpg</text>
+      <text y="79">插图</text><text x="96" y="79">封面</text>
+    </g>
+  </defs>
+  <rect width="800" height="270" fill="white"/>
+  <g font-family="Droid Sans Fallback,sans-serif" text-anchor="middle" font-size="17" fill="#263c48" stroke-linecap="round" stroke-linejoin="round">
+    <g stroke="#385266" stroke-width="1.8">
+      <path d="M16 213L14 17Q67 15 114 17L133 38Q219 36 310 39L308 214Z" fill="#ffdf9d"/>
+      <path d="M15 216L9 54Q158 51 316 54L309 217Q163 215 15 216Z" fill="#fff5dd"/>
+      <path d="M409 214L407 17Q460 15 507 17L526 38Q654 36 785 39L784 214Z" fill="#addfca"/>
+      <path d="M408 216L401 54Q593 51 791 54L784 217Q598 215 408 216Z" fill="#edfaf4"/>
+    </g>
+    <g font-weight="bold">
+      <text x="69" y="41">临时文件</text><text x="462" y="41">正式文件</text>
+      <text x="161" y="82"><tspan fill="#93461c">uploads/</tspan>posts/100/</text>
+      <text x="596" y="82">posts/100/</text>
+    </g>
+    <use href="#body" fill="#bcebd8" x="65" y="124"/>
+    <text x="65" y="174">tmp.md</text><text x="65" y="203">正文</text>
+    <use href="#images" x="161" y="124"/>
+    <text x="358" y="111">校验后</text>
+    <path d="M325 130Q357 128 388 130M379 124L389 130L379 136" fill="none" stroke="#385266" stroke-width="2.2"/>
+    <text x="358" y="160">另存</text>
+    <use href="#body" fill="#bce0fc" x="454" y="124"/>
+    <use href="#body" fill="#bcebd8" x="548" y="124"/>
+    <text x="454" y="174">old.md</text><text x="548" y="174">new.md</text>
+    <text x="454" y="203">原正文</text><text x="548" y="203">新正文</text>
+    <use href="#images" x="642" y="124"/>
+    <text x="162" y="250">客户端直传，MinIO 到期清理</text>
+    <text x="596" y="250">同一篇笔记的文件共用一个前缀</text>
+  </g>
+</svg>

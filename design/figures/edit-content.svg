@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="318" viewBox="0 0 780 318" role="img" aria-labelledby="title">
+  <title id="title">同一篇笔记的两次保存。第一次改标题，修改稿沿用发布版的正文。第二次换正文，修改稿保留新标题。发布版的标题和正文始终不变。</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0L10 5L0 10L3 5Z" fill="#41596a"/>
+    </marker>
+    <g id="row" stroke="#384f5e" stroke-width="1.7" stroke-linejoin="round">
+      <path d="M0 1Q140 -2 288 0L289 54Q144 56 1 54Z"/>
+      <path d="M176 0L177 54" fill="none"/>
+    </g>
+    <g id="file" stroke="#395467" stroke-width="1.5" stroke-linejoin="round">
+      <path d="M-11 -15L3 -15L12 -6L11 15L-12 14Z"/>
+      <path d="M3 -15V-6H12" fill="white"/>
+      <path d="M-6 1H6M-6 7H3"/>
+    </g>
+    <g id="oldBody">
+      <use href="#file" x="204" y="27" fill="#d6f2e5"/>
+      <text x="251" y="33">a.md</text>
+    </g>
+    <g id="published">
+      <use href="#row" fill="#d6ebfd"/>
+      <text x="88" y="33">MySQL 学习笔记</text>
+      <use href="#oldBody"/>
+    </g>
+    <g id="edit">
+      <use href="#row" fill="#ffedc6"/>
+      <text x="88" y="33">MySQL 索引原理</text>
+    </g>
+  </defs>
+  <rect width="780" height="318" fill="white"/>
+  <g font-family="Droid Sans Fallback,sans-serif" font-size="17" text-anchor="middle" fill="#263c48">
+    <g font-weight="bold">
+      <text x="296" y="23">发布表 posts</text>
+      <text x="611" y="23">草稿表 post_drafts</text>
+    </g>
+    <g fill="#526b7c" font-size="16">
+      <text x="239" y="50">标题</text><text x="385" y="50">正文引用</text>
+      <text x="554" y="50">标题</text><text x="700" y="50">正文引用</text>
+    </g>
+    <text x="72" y="94">打开编辑页</text>
+    <use href="#published" x="151" y="61"/>
+    <path d="M466 62Q610 60 754 61L755 115L467 116Z" stroke="#96a8b6" stroke-dasharray="6 5" stroke-width="1.7" fill="#f9fbfc"/>
+    <text x="610" y="94" fill="#607787">还没有修改稿</text>
+    <text x="72" y="173">保存新标题</text>
+    <use href="#published" x="151" y="140"/>
+    <use href="#edit" x="466" y="140"/>
+    <use href="#oldBody" x="466" y="140"/>
+    <path d="M489 181Q551 183 616 180" stroke="#b27527" stroke-width="2.2" fill="none"/>
+    <text x="72" y="252">保存新正文</text>
+    <use href="#published" x="151" y="219"/>
+    <use href="#edit" x="466" y="219"/>
+    <use href="#file" x="670" y="246" fill="#e0d7ff"/>
+    <text x="717" y="252">b.md</text>
+    <path d="M695 260Q717 262 738 259" stroke="#b27527" stroke-width="2.2" fill="none"/>
+    <g fill="none" stroke="#41596a" stroke-width="1.9" marker-end="url(#arrow)">
+      <path d="M72 106Q73 126 72 143"/>
+      <path d="M72 185Q71 204 72 222"/>
+    </g>
+    <text x="296" y="305" fill="#275f87">读者一直看到原来的内容</text>
+    <text x="611" y="305" fill="#845518">作者保留新标题，换上新正文</text>
+  </g>
+</svg>
