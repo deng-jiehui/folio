@@ -1,0 +1,16 @@
+# 本地环境变量（不提交）
+.env
+
+# 临时文件与本地参考资料
+tmp/
+
+# 构建产物
+bin/
+
+# 本地生成的 JWT 密钥对（make keys 生成）
+deploy/keys/
+
+# 编辑器与系统文件
+.DS_Store
+.idea/
+.vscode/
