@@ -1,0 +1,17 @@
+{
+  "timestamp": "2026-12-26T08:44:18.9653688Z",
+  "database": "MySQL 8.4.10",
+  "network": "none",
+  "backupUnchanged": true,
+  "posts": 2,
+  "consistentIDsAuthorsTitlesAndRevisions": 2,
+  "distinctObjectKeys": 2,
+  "upgradedColumns": 0,
+  "objects": {
+    "network": "none",
+    "backedUp": 2,
+    "restored": 2,
+    "matchedBytes": 2,
+    "check": "SHA-256"
+  }
+}

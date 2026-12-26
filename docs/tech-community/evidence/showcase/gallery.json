@@ -1,0 +1,68 @@
+{
+  "kind": "本机自建演示数据，不参与验收",
+  "posts": [
+    {
+      "key": "log",
+      "id": "01a2b125-7257-755a-a52d-8cf10927d8bd",
+      "revision": 1,
+      "title": "日志轮转后终端还停在旧文件",
+      "edit_version": 3
+    },
+    {
+      "key": "isolation",
+      "id": "01a2b125-73f7-7a71-8aba-1948868de5b1",
+      "revision": 1,
+      "title": "同一个事务，两次查询结果为什么不同？",
+      "edit_version": 3
+    },
+    {
+      "key": "tree",
+      "id": "01a2b125-7621-71af-bc3f-8782480e8e59",
+      "revision": 1,
+      "title": "在任意子目录里找到仓库根目录",
+      "edit_version": 3
+    },
+    {
+      "key": "race",
+      "id": "01a2b125-77fa-7e65-bf2f-d03008ae25f6",
+      "revision": 1,
+      "title": "并发测试没报错，可以放心了吗？",
+      "edit_version": 3
+    },
+    {
+      "key": "grep",
+      "id": "01a2b125-78f0-7596-889f-f5742c446fbb",
+      "revision": 1,
+      "title": "匹配一个点号，grep 多查出了一行",
+      "edit_version": 3
+    },
+    {
+      "key": "compose",
+      "id": "01a2b125-7a60-7409-a7c5-591ef4522150",
+      "revision": 1,
+      "title": "服务容器已经运行，应用为什么还连不上？",
+      "edit_version": 3
+    },
+    {
+      "key": "branch",
+      "id": "01a2b125-7b27-712d-abe7-38150dc67e9e",
+      "revision": 1,
+      "title": "Git 分支各自多了几次提交？",
+      "edit_version": 3
+    },
+    {
+      "key": "count",
+      "id": "01a2b125-7c4d-7560-a41c-8d5554e58a5a",
+      "revision": 1,
+      "title": "同一张表，两个 COUNT 为什么相差一行？",
+      "edit_version": 3
+    },
+    {
+      "key": "cancel",
+      "id": "01a2b125-7dce-7cde-a6ce-a75817639e9d",
+      "revision": 1,
+      "title": "Go 并发里，接收方提前退出怎么办？",
+      "edit_version": 3
+    }
+  ]
+}

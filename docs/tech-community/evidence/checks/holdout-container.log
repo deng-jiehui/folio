@@ -1,0 +1,7 @@
+Docker 服务端 29.2.1
+通过 compose config --images
+通过 history --no-trunc
+通过 ps --filter label
+通过 top
+通过 logs --timestamps
+通过 wait，退出码为 7

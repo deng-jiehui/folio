@@ -1,0 +1,41 @@
+grep (GNU grep) 3.8
+date (GNU coreutils) 9.1
+grep -n  2:WARN
+grep -m 2  $'WARN1\nWARN2'
+paste  $'张\tA\n周\t'
+basename  job.txt
+dirname  /var/log
+readlink -f  /usr/bin
+env  C\ C.UTF-8
+od -An -tx1  410d
+seq -w  01
+tac  $'b\na'
+sort -c sorted  0
+sort -c unsorted  1
+sort -c file error  2
+expand -t 4  a\ \ \ b
+whoami  root
+date +%F  2025-01-03
+date +%Y%m%d  20250103
+timeout deadline  124
+timeout command  124
+fold -s  $'a b \ncd'
+第五套样例
+id -u  0
+id -Gn  root
+read -r  \ \ x\\y\ \ 
+命令替换  $'x\ny'
+stat 权限  644
+stat 字节数  6
+realpath -e  1
+参数展开  guest:
+ls -d  /bin
+sort -V  $'v2\nv10'
+type -t  builtin
+wc -w  2
+wc -L  9
+mapfile -t  blue
+ls -a  $'.\n..'
+ls -A  0
+nproc  1
+numfmt  2097152

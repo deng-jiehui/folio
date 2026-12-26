@@ -20,19 +20,25 @@ const (
 	missingDetail    = "__folio_post_missing__"
 )
 
-// DetailSnapshot 只保存正文文件名。每个请求独立签名，不能把临时地址写回共享结果。
+// DetailSnapshot 只保存正文文件名。读取版本和权限由站内接口实时检查。
 type DetailSnapshot struct {
 	postFields
 	Counts
-	Revision   uint64 `json:"revision"`
-	ContentKey string `json:"content_key"`
+	Revision     uint64 `json:"revision"`
+	Hidden       bool   `json:"-"`
+	ContentKey   string `json:"content_key"`
+	DraftVersion uint64 `json:"-"`
 }
 
 // NewDetailSnapshot 从同一条发布记录提取展示字段、发布版本和正文文件名。
 func NewDetailSnapshot(p *Post, author user.Profile, counts Counts) *DetailSnapshot {
+	var draftVersion uint64
+	if p.Status == statusDraft {
+		draftVersion = p.EditVersion
+	}
 	return &DetailSnapshot{
-		postFields: fieldsFromPost(p, author), Counts: counts,
-		Revision: p.Revision, ContentKey: p.ContentKey,
+		postFields: fieldsFromPost(p, author), Counts: counts, DraftVersion: draftVersion,
+		Revision: p.Revision, ContentKey: p.ContentKey, Hidden: p.Hidden,
 	}
 }
 
@@ -60,7 +66,29 @@ func (h *Handler) cachedPublic(ctx context.Context, viewer uint64, id idgen.ID) 
 		}
 		return nil, nil
 	}
-	return decodePublic(raw, viewer, id)
+	d, err := decodePublic(raw, viewer, id)
+	if err != nil || d == nil {
+		return d, err
+	}
+	// Redis 只缓存展示数据。读权限与正文对象必须仍属于当前发布版。
+	current, err := h.verifyPublic(ctx, d)
+	if err != nil || !current {
+		return nil, err
+	}
+	return d, nil
+}
+
+// Redis 与 singleflight 的读取者都要核验当前发布版。只有缓存版本不符时才允许重新回源。
+func (s *Service) matchesPublicSnapshot(ctx context.Context, d *DetailSnapshot) (bool, error) {
+	rows, err := s.PublicPosts(ctx, []idgen.ID{d.ID})
+	if err != nil {
+		return false, err
+	}
+	p := rows[d.ID]
+	if p == nil {
+		return false, ErrPostNotFound
+	}
+	return p.Revision == d.Revision && p.ContentKey == d.ContentKey, nil
 }
 
 func decodePublic(raw []byte, viewer uint64, id idgen.ID) (*DetailSnapshot, error) {
@@ -88,11 +116,8 @@ func (h *Handler) detail(ctx context.Context, viewer uint64, id idgen.ID) (*Post
 			return nil, err
 		}
 	}
-	url, err := h.svc.storage.presignGet(ctx, d.ContentKey)
-	if err != nil {
-		return nil, err
-	}
-	return &PostResponse{postFields: d.postFields, Counts: &d.Counts, ContentURL: url}, nil
+	url := h.svc.storage.contentURL(d.ID, d.ContentKey, d.Revision, d.DraftVersion)
+	return &PostResponse{postFields: d.postFields, Counts: &d.Counts, ContentURL: url, Revision: d.Revision, Hidden: d.Hidden}, nil
 }
 
 func (h *Handler) loadDetail(ctx context.Context, p *Post) (*DetailSnapshot, error) {
@@ -141,6 +166,14 @@ func (h *Handler) detailForViewer(ctx context.Context, read detailRead, viewer u
 		return nil, ErrPostNotFound
 	}
 	if read.public != nil {
+		// 单次回源可能跨越可见性变更。所有参与者在复用结果和组装读取地址前均按发布版复查。
+		current, err := h.verifyPublic(ctx, read.public)
+		if err != nil {
+			return nil, err
+		}
+		if !current {
+			return nil, ErrPostNotFound
+		}
 		return read.public, nil
 	}
 	return h.loadDetail(ctx, read.post)
@@ -211,7 +244,7 @@ func FillPublicDetails(ctx context.Context, rdb *redis.Client, details []*Detail
 	}
 	_, err := rdb.Pipelined(ctx, func(pipe redis.Pipeliner) error {
 		for _, d := range details {
-			if d.Status != statusPublished || d.Visibility != visibilityPublic || d.Author.ID == 0 {
+			if d.Hidden || d.Status != statusPublished || d.Visibility != visibilityPublic || d.Author.ID == 0 {
 				return fmt.Errorf("invalid public post snapshot %s", d.ID)
 			}
 			raw, err := json.Marshal(d)

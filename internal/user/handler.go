@@ -52,11 +52,7 @@ func (h *Handler) sendCode(c *gin.Context) {
 		httpx.WriteError(c, invalidArgument(err))
 		return
 	}
-	if err := h.svc.SendCode(c.Request.Context(), req.Account); err != nil {
-		httpx.WriteError(c, toHTTPError(err))
-		return
-	}
-	c.Status(http.StatusNoContent)
+	h.deliverCode(c, req.Account)
 }
 
 type registerRequest struct {

@@ -357,7 +357,7 @@ func TestDetailCache(t *testing.T) {
 	}
 	key := DetailCacheKey(draft)
 	objectKey := "posts/" + draft.String() + "/test.md"
-	contentURL := "http://127.0.0.1:9000/folio/" + objectKey + "?"
+	contentURL := "http://127.0.0.1:8080/api/v1/posts/" + draft.String() + "/content?revision=1"
 	t.Cleanup(func() {
 		ctx := context.Background()
 		_ = rdb.Del(ctx, key, recentKey(author), recentKey(author+1)).Err()
@@ -399,7 +399,7 @@ func TestDetailCache(t *testing.T) {
 			t.Fatal(err)
 		}
 		if detail.ID != draft || detail.Author.ID != author || detail.Title != title ||
-			detail.Author.Nickname != nickname || detail.Visibility != visibility || !strings.HasPrefix(detail.ContentURL, url) || (url == "") != (detail.ContentURL == "") {
+			detail.Author.Nickname != nickname || detail.Visibility != visibility || detail.ContentURL != url {
 			t.Fatalf("detail = %+v, want title %q, author %q, visibility %q and content URL %q", detail, title, nickname, visibility, url)
 		}
 	}
@@ -506,13 +506,13 @@ func TestDetailCache(t *testing.T) {
 	if _, err := svc.db.ExecContext(ctx, "UPDATE posts SET title = '新标题', content_key = ?, visibility = 'private' WHERE id = ?", privateKey, draft); err != nil {
 		t.Fatal(err)
 	}
-	assertDetail(request(router, detailPath, "author", http.StatusOK), "新标题", "新昵称", "private", "http://127.0.0.1:9000/folio/"+privateKey+"?")
+	assertDetail(request(router, detailPath, "author", http.StatusOK), "新标题", "新昵称", "private", contentURL)
 	if id, err := rdb.LIndex(ctx, recentKey(author), 0).Result(); err != nil || id != draft.String() {
 		t.Fatalf("最近浏览应记录作者的私密发布版，实际 ID %q，错误 %v", id, err)
 	}
 	request(router, "/internal/v1/posts/", "", http.StatusNotFound)
 	for _, viewer := range []string{"", "reader"} {
-		assertDetail(request(router, detailPath, viewer, http.StatusOK), title, "原昵称", visibilityPublic, contentURL)
+		request(router, detailPath, viewer, http.StatusNotFound)
 	}
 	if ttl, err := rdb.PTTL(ctx, key).Result(); err != nil || ttl <= 0 || ttl > 10*time.Second {
 		t.Fatalf("命中后剩余期限 %s，错误 %v", ttl, err)
@@ -535,7 +535,7 @@ func TestDetailCache(t *testing.T) {
 		t.Fatal(err)
 	}
 	request(router, detailPath, "author", http.StatusNotFound)
-	assertDetail(request(router, detailPath, "", http.StatusOK), title, "原昵称", visibilityPublic, contentURL)
+	request(router, detailPath, "", http.StatusNotFound)
 	if err := rdb.Del(ctx, key).Err(); err != nil {
 		t.Fatal(err)
 	}

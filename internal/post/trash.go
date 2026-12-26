@@ -64,7 +64,7 @@ func (s *Service) changeTrash(ctx context.Context, author uint64, id idgen.ID, v
 		if !restore {
 			return purgePublication(ctx, tx, id)
 		}
-		res, err := tx.ExecContext(ctx, `UPDATE posts SET deleted_at=NULL,edit_version=edit_version+1
+		res, err := tx.ExecContext(ctx, `UPDATE posts SET deleted_at=NULL,revision=revision+1,edit_version=edit_version+1
 			WHERE id=? AND deleted_at > `+trashCutoff, id)
 		if err != nil {
 			return err

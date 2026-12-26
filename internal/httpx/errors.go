@@ -8,6 +8,7 @@ package httpx
 
 import (
 	"errors"
+	"fmt"
 	"log/slog"
 	"net/http"
 
@@ -49,16 +50,16 @@ type errorBody struct {
 
 // WriteError 写出错误响应并终止后续 handler。
 // err 是 *Error 时按它的状态码与错误码返回；其他错误都视为服务端内部错误：
-// 记录完整错误，但只给客户端一个笼统的说明，避免泄露内部细节。
+// 仅记录错误类型，但只给客户端一个笼统的说明，避免泄露内部细节。
 func WriteError(c *gin.Context, err error) {
 	var apiErr *Error
 	if errors.As(err, &apiErr) {
 		// 预期内的错误：原样返回
 		c.AbortWithStatusJSON(apiErr.Status, errorBody{Code: apiErr.Code, Message: apiErr.Message})
 	} else {
-		// 预期外的错误：记录日志，对外只说「内部错误」
+		// 预期外的错误：避免输出带查询参数的错误，对外只说「内部错误」
 		slog.ErrorContext(c.Request.Context(), "internal error",
-			"method", c.Request.Method, "path", c.FullPath(), "err", err)
+			"method", c.Request.Method, "path", c.FullPath(), "error_type", fmt.Sprintf("%T", err))
 		c.AbortWithStatusJSON(http.StatusInternalServerError, errorBody{Code: CodeInternal, Message: "internal error"})
 	}
 }

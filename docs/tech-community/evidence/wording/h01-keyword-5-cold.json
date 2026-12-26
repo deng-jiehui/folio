@@ -1,0 +1,108 @@
+{
+  "webIndex": "616cfa39a7bea24d9db9b179907c20aa46b7dcb77cd94e5fa63de7c2da24e665",
+  "api": "02c318dd096fd6f4269c176913ed4901eb858a20fbe76c294398752b96b9d383",
+  "protocol": "Chrome 可见帧",
+  "started": "2026-12-26T07:30:30.863Z",
+  "groupStart": "2026-12-26T07:36:05.020Z",
+  "browser": "159.0.8154.113",
+  "viewport": {
+    "width": 1440,
+    "height": 1000
+  },
+  "method": "keyword",
+  "concurrency": 5,
+  "phase": "cold",
+  "definition": "cold 每题新浏览器上下文首提，warm 同页面立即再次提交。服务、依赖和模型常驻。",
+  "completed": "2026-12-26T07:36:45.687Z",
+  "digest": "cf8c524f25495ad36066ae0f15e32f1baee4f2c490faefe75024a1041734099c",
+  "stats": {
+    "n": 100,
+    "answerable": 80,
+    "negative": 20,
+    "hit5": 79,
+    "correct": 73,
+    "refused": 19,
+    "supported": 89,
+    "judgments": 97,
+    "longest": 239,
+    "refusedTotal": 19,
+    "noAnswer": 0,
+    "errors": 0,
+    "listErrors": 0,
+    "model": 81,
+    "modelCalls": 81,
+    "timeouts": 0,
+    "fallbacks": 0,
+    "vectors": 0,
+    "shared": 100,
+    "supplements": 19,
+    "rankingFallbacks": 0,
+    "listHTTP": {
+      "n": 100,
+      "p50": 52.4,
+      "p95": 107.7
+    },
+    "listRest": {
+      "n": 100,
+      "p50": 41.6,
+      "p95": 58.4
+    },
+    "rerank": {
+      "n": 0,
+      "p50": null,
+      "p95": null
+    },
+    "inputTokens": 26510,
+    "outputTokens": 599,
+    "list": {
+      "n": 100,
+      "p50": 93,
+      "p95": 163.8
+    },
+    "first": {
+      "n": 81,
+      "p50": 252,
+      "p95": 405.8
+    },
+    "complete": {
+      "n": 81,
+      "p50": 252.9,
+      "p95": 405.8
+    },
+    "rejected": {
+      "n": 19,
+      "p50": 100.4,
+      "p95": 163.6
+    },
+    "emptyList": {
+      "n": 0,
+      "p50": null,
+      "p95": null
+    },
+    "transport": {
+      "n": 100,
+      "p50": 10.485,
+      "p95": 26.472
+    },
+    "retrieve": {
+      "n": 100,
+      "p50": 27.766,
+      "p95": 83.856
+    },
+    "verify": {
+      "n": 81,
+      "p50": 25.096999999999998,
+      "p95": 97.19200000000001
+    },
+    "inference": {
+      "n": 81,
+      "p50": 167.91600000000003,
+      "p95": 195.451
+    },
+    "total": {
+      "n": 100,
+      "p50": 214.727,
+      "p95": 311.548
+    }
+  }
+}

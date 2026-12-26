@@ -99,5 +99,8 @@ func (s *Service) ActiveTags(ctx context.Context) ([]string, error) {
 	if err := json.Unmarshal(data, &tags); err != nil {
 		return nil, fmt.Errorf("decode active tags: %w", err)
 	}
-	return tags, nil
+	if len(tags) > tagLimit {
+		tags = tags[:tagLimit]
+	}
+	return s.posts.VisibleTags(ctx, tags)
 }

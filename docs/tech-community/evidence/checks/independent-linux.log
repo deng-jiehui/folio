@@ -1,0 +1,20 @@
+wc (GNU coreutils) 9.1
+wc -l  1
+sort | uniq  $'ada\nbob'
+cut -s -f 3  3
+default  0
+pipefail  1
+tail -n +3  C
+pwd -P  /usr/bin
+head -n -2  A
+tr -s  X\ Y
+2>&1  notice
+wc -c  3
+wc -m  1
+xargs  once
+xargs -r  ''
+comm -12  b
+sort -V  $'v8\nv10'
+sort -s -k1,1  $'a y\na b'
+nl -ba  $'1\n2\n3'
+grep -o  $'ab\nab'

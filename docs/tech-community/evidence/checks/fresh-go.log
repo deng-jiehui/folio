@@ -1,0 +1,36 @@
+=== RUN   TestFreshGoExamples
+=== RUN   TestFreshGoExamples/启动前计数
+=== RUN   TestFreshGoExamples/重复扣减
+=== RUN   TestFreshGoExamples/取消原因
+=== RUN   TestFreshGoExamples/独立错误值
+=== RUN   TestFreshGoExamples/构造器指针
+=== RUN   TestFreshGoExamples/单次去前缀
+=== RUN   TestFreshGoExamples/空切片
+=== RUN   TestFreshGoExamples/查找首个或插入点
+=== RUN   TestFreshGoExamples/复制映射
+=== RUN   TestFreshGoExamples/追加和读取
+=== RUN   TestFreshGoExamples/剩余字节
+=== RUN   TestFreshGoExamples/布尔值
+=== RUN   TestFreshGoExamples/整数循环
+=== RUN   TestFreshGoExamples/迭代器中断
+=== RUN   TestFreshGoExamples/非零值
+=== RUN   TestFreshGoExamples/替换字段
+--- PASS: TestFreshGoExamples (0.00s)
+    --- PASS: TestFreshGoExamples/启动前计数 (0.00s)
+    --- PASS: TestFreshGoExamples/重复扣减 (0.00s)
+    --- PASS: TestFreshGoExamples/取消原因 (0.00s)
+    --- PASS: TestFreshGoExamples/独立错误值 (0.00s)
+    --- PASS: TestFreshGoExamples/构造器指针 (0.00s)
+    --- PASS: TestFreshGoExamples/单次去前缀 (0.00s)
+    --- PASS: TestFreshGoExamples/空切片 (0.00s)
+    --- PASS: TestFreshGoExamples/查找首个或插入点 (0.00s)
+    --- PASS: TestFreshGoExamples/复制映射 (0.00s)
+    --- PASS: TestFreshGoExamples/追加和读取 (0.00s)
+    --- PASS: TestFreshGoExamples/剩余字节 (0.00s)
+    --- PASS: TestFreshGoExamples/布尔值 (0.00s)
+    --- PASS: TestFreshGoExamples/整数循环 (0.00s)
+    --- PASS: TestFreshGoExamples/迭代器中断 (0.00s)
+    --- PASS: TestFreshGoExamples/非零值 (0.00s)
+    --- PASS: TestFreshGoExamples/替换字段 (0.00s)
+PASS
+ok  	folio/scripts/tech-community	1.282s

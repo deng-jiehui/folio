@@ -1,0 +1,30 @@
+{
+  "input": {
+    "posts": 300000,
+    "answers": 412554,
+    "text_bytes": 749877466,
+    "stored_bytes": 932358120,
+    "duplicate_id": 0,
+    "duplicate_text": 4,
+    "batches": 1200,
+    "by_site": {
+      "dba.stackexchange.com": 96894,
+      "devops.stackexchange.com": 5158,
+      "stackoverflow.com": 98973,
+      "unix.stackexchange.com": 98975
+    }
+  },
+  "seconds": 155.9893593,
+  "target_bytes": 5368709120,
+  "target_reached": false,
+  "verified": {
+    "mysql_posts": 300000,
+    "origins": 300000,
+    "search_posts": 300000,
+    "indexed_posts": 300000,
+    "answers": 412554,
+    "text_bytes": 749877466,
+    "stored_bytes": 932358120,
+    "packs": 1200
+  }
+}

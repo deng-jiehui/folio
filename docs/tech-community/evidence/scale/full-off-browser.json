@@ -1,0 +1,799 @@
+{
+  "at": "2026-12-26T13:50:08.268Z",
+  "browser": "159.0.8154.113",
+  "cases": [
+    {
+      "width": 1440,
+      "q": "linux",
+      "count": 20,
+      "render_ms": 228,
+      "answer": {
+        "code": "disabled",
+        "mode": "extract",
+        "generated": false,
+        "citations": 0
+      }
+    },
+    {
+      "width": 1440,
+      "q": "python",
+      "count": 20,
+      "render_ms": 65,
+      "answer": {
+        "code": "disabled",
+        "mode": "extract",
+        "generated": false,
+        "citations": 0
+      }
+    },
+    {
+      "width": 1440,
+      "q": "git",
+      "count": 20,
+      "render_ms": 51,
+      "answer": {
+        "code": "disabled",
+        "mode": "extract",
+        "generated": false,
+        "citations": 0
+      }
+    },
+    {
+      "width": 1440,
+      "q": "java",
+      "count": 20,
+      "render_ms": 58,
+      "answer": {
+        "code": "disabled",
+        "mode": "extract",
+        "generated": false,
+        "citations": 0
+      }
+    },
+    {
+      "width": 1440,
+      "q": "mysql",
+      "count": 20,
+      "render_ms": 54,
+      "answer": {
+        "code": "disabled",
+        "mode": "extract",
+        "generated": false,
+        "citations": 0
+      }
+    },
+    {
+      "width": 1440,
+      "q": "docker",
+      "count": 20,
+      "render_ms": 48,
+      "answer": {
+        "code": "disabled",
+        "mode": "extract",
+        "generated": false,
+        "citations": 0
+      }
+    },
+    {
+      "width": 1440,
+      "q": "javascript",
+      "count": 20,
+      "render_ms": 61,
+      "answer": {
+        "code": "disabled",
+        "mode": "extract",
+        "generated": false,
+        "citations": 0
+      }
+    },
+    {
+      "width": 1440,
+      "q": "server",
+      "count": 20,
+      "render_ms": 77,
+      "answer": {
+        "code": "disabled",
+        "mode": "extract",
+        "generated": false,
+        "citations": 0
+      }
+    },
+    {
+      "width": 1440,
+      "q": "postgresql",
+      "count": 20,
+      "render_ms": 52,
+      "answer": {
+        "code": "disabled",
+        "mode": "extract",
+        "generated": false,
+        "citations": 0
+      }
+    },
+    {
+      "width": 1440,
+      "q": "ubuntu",
+      "count": 20,
+      "render_ms": 70,
+      "answer": {
+        "code": "disabled",
+        "mode": "extract",
+        "generated": false,
+        "citations": 0
+      }
+    },
+    {
+      "width": 1440,
+      "q": "nginx",
+      "count": 20,
+      "render_ms": 59,
+      "answer": {
+        "code": "disabled",
+        "mode": "extract",
+        "generated": false,
+        "citations": 0
+      }
+    },
+    {
+      "width": 1440,
+      "q": "redis",
+      "count": 20,
+      "render_ms": 72,
+      "answer": {
+        "code": "disabled",
+        "mode": "extract",
+        "generated": false,
+        "citations": 0
+      }
+    },
+    {
+      "width": 1440,
+      "q": "bash",
+      "count": 20,
+      "render_ms": 53,
+      "answer": {
+        "code": "disabled",
+        "mode": "extract",
+        "generated": false,
+        "citations": 0
+      }
+    },
+    {
+      "width": 1440,
+      "q": "database",
+      "count": 20,
+      "render_ms": 60,
+      "answer": {
+        "code": "disabled",
+        "mode": "extract",
+        "generated": false,
+        "citations": 0
+      }
+    },
+    {
+      "width": 1440,
+      "q": "ssh",
+      "count": 20,
+      "render_ms": 46,
+      "answer": {
+        "code": "disabled",
+        "mode": "extract",
+        "generated": false,
+        "citations": 0
+      }
+    },
+    {
+      "width": 1440,
+      "q": "kubernetes",
+      "count": 20,
+      "render_ms": 53,
+      "answer": {
+        "code": "disabled",
+        "mode": "extract",
+        "generated": false,
+        "citations": 0
+      }
+    },
+    {
+      "width": 1440,
+      "q": "git merge",
+      "count": 20,
+      "render_ms": 71,
+      "answer": {
+        "code": "disabled",
+        "mode": "extract",
+        "generated": false,
+        "citations": 0
+      }
+    },
+    {
+      "width": 1440,
+      "q": "docker compose",
+      "count": 20,
+      "render_ms": 64,
+      "answer": {
+        "code": "disabled",
+        "mode": "extract",
+        "generated": false,
+        "citations": 0
+      }
+    },
+    {
+      "width": 1440,
+      "q": "python pandas",
+      "count": 20,
+      "render_ms": 72,
+      "answer": {
+        "code": "disabled",
+        "mode": "extract",
+        "generated": false,
+        "citations": 0
+      }
+    },
+    {
+      "width": 1440,
+      "q": "linux kernel",
+      "count": 20,
+      "render_ms": 56,
+      "answer": {
+        "code": "disabled",
+        "mode": "extract",
+        "generated": false,
+        "citations": 0
+      }
+    },
+    {
+      "width": 1440,
+      "q": "sql server",
+      "count": 20,
+      "render_ms": 73,
+      "answer": {
+        "code": "disabled",
+        "mode": "extract",
+        "generated": false,
+        "citations": 0
+      }
+    },
+    {
+      "width": 1440,
+      "q": "java string",
+      "count": 20,
+      "render_ms": 61,
+      "answer": {
+        "code": "disabled",
+        "mode": "extract",
+        "generated": false,
+        "citations": 0
+      }
+    },
+    {
+      "width": 1440,
+      "q": "http request",
+      "count": 20,
+      "render_ms": 66,
+      "answer": {
+        "code": "disabled",
+        "mode": "extract",
+        "generated": false,
+        "citations": 0
+      }
+    },
+    {
+      "width": 1440,
+      "q": "mysql index",
+      "count": 20,
+      "render_ms": 48,
+      "answer": {
+        "code": "disabled",
+        "mode": "extract",
+        "generated": false,
+        "citations": 0
+      }
+    },
+    {
+      "width": 1440,
+      "q": "permission denied",
+      "count": 20,
+      "render_ms": 54,
+      "answer": {
+        "code": "disabled",
+        "mode": "extract",
+        "generated": false,
+        "citations": 0
+      }
+    },
+    {
+      "width": 1440,
+      "q": "connection refused",
+      "count": 20,
+      "render_ms": 79,
+      "answer": {
+        "code": "disabled",
+        "mode": "extract",
+        "generated": false,
+        "citations": 0
+      }
+    },
+    {
+      "width": 1440,
+      "q": "out of memory",
+      "count": 20,
+      "render_ms": 72,
+      "answer": {
+        "code": "disabled",
+        "mode": "extract",
+        "generated": false,
+        "citations": 0
+      }
+    },
+    {
+      "width": 1440,
+      "q": "file not found",
+      "count": 20,
+      "render_ms": 62,
+      "answer": {
+        "code": "disabled",
+        "mode": "extract",
+        "generated": false,
+        "citations": 0
+      }
+    },
+    {
+      "width": 1440,
+      "q": "null pointer exception",
+      "count": 20,
+      "render_ms": 89,
+      "answer": {
+        "code": "disabled",
+        "mode": "extract",
+        "generated": false,
+        "citations": 0
+      }
+    },
+    {
+      "width": 1440,
+      "q": "access denied",
+      "count": 20,
+      "render_ms": 49,
+      "answer": {
+        "code": "disabled",
+        "mode": "extract",
+        "generated": false,
+        "citations": 0
+      }
+    },
+    {
+      "width": 1440,
+      "q": "bad gateway",
+      "count": 20,
+      "render_ms": 84,
+      "answer": {
+        "code": "disabled",
+        "mode": "extract",
+        "generated": false,
+        "citations": 0
+      }
+    },
+    {
+      "width": 1440,
+      "q": "connection timeout",
+      "count": 20,
+      "render_ms": 79,
+      "answer": {
+        "code": "disabled",
+        "mode": "extract",
+        "generated": false,
+        "citations": 0
+      }
+    },
+    {
+      "width": 1440,
+      "q": "go语言有什么特点",
+      "count": 20,
+      "render_ms": 75,
+      "answer": {
+        "code": "disabled",
+        "mode": "extract",
+        "generated": false,
+        "citations": 0
+      }
+    },
+    {
+      "width": 390,
+      "q": "linux",
+      "count": 20,
+      "render_ms": 82,
+      "answer": {
+        "code": "disabled",
+        "mode": "extract",
+        "generated": false,
+        "citations": 0
+      }
+    },
+    {
+      "width": 390,
+      "q": "python",
+      "count": 20,
+      "render_ms": 59,
+      "answer": {
+        "code": "disabled",
+        "mode": "extract",
+        "generated": false,
+        "citations": 0
+      }
+    },
+    {
+      "width": 390,
+      "q": "git",
+      "count": 20,
+      "render_ms": 60,
+      "answer": {
+        "code": "disabled",
+        "mode": "extract",
+        "generated": false,
+        "citations": 0
+      }
+    },
+    {
+      "width": 390,
+      "q": "java",
+      "count": 20,
+      "render_ms": 67,
+      "answer": {
+        "code": "disabled",
+        "mode": "extract",
+        "generated": false,
+        "citations": 0
+      }
+    },
+    {
+      "width": 390,
+      "q": "mysql",
+      "count": 20,
+      "render_ms": 68,
+      "answer": {
+        "code": "disabled",
+        "mode": "extract",
+        "generated": false,
+        "citations": 0
+      }
+    },
+    {
+      "width": 390,
+      "q": "docker",
+      "count": 20,
+      "render_ms": 60,
+      "answer": {
+        "code": "disabled",
+        "mode": "extract",
+        "generated": false,
+        "citations": 0
+      }
+    },
+    {
+      "width": 390,
+      "q": "javascript",
+      "count": 20,
+      "render_ms": 60,
+      "answer": {
+        "code": "disabled",
+        "mode": "extract",
+        "generated": false,
+        "citations": 0
+      }
+    },
+    {
+      "width": 390,
+      "q": "server",
+      "count": 20,
+      "render_ms": 58,
+      "answer": {
+        "code": "disabled",
+        "mode": "extract",
+        "generated": false,
+        "citations": 0
+      }
+    },
+    {
+      "width": 390,
+      "q": "postgresql",
+      "count": 20,
+      "render_ms": 58,
+      "answer": {
+        "code": "disabled",
+        "mode": "extract",
+        "generated": false,
+        "citations": 0
+      }
+    },
+    {
+      "width": 390,
+      "q": "ubuntu",
+      "count": 20,
+      "render_ms": 50,
+      "answer": {
+        "code": "disabled",
+        "mode": "extract",
+        "generated": false,
+        "citations": 0
+      }
+    },
+    {
+      "width": 390,
+      "q": "nginx",
+      "count": 20,
+      "render_ms": 60,
+      "answer": {
+        "code": "disabled",
+        "mode": "extract",
+        "generated": false,
+        "citations": 0
+      }
+    },
+    {
+      "width": 390,
+      "q": "redis",
+      "count": 20,
+      "render_ms": 62,
+      "answer": {
+        "code": "disabled",
+        "mode": "extract",
+        "generated": false,
+        "citations": 0
+      }
+    },
+    {
+      "width": 390,
+      "q": "bash",
+      "count": 20,
+      "render_ms": 79,
+      "answer": {
+        "code": "disabled",
+        "mode": "extract",
+        "generated": false,
+        "citations": 0
+      }
+    },
+    {
+      "width": 390,
+      "q": "database",
+      "count": 20,
+      "render_ms": 62,
+      "answer": {
+        "code": "disabled",
+        "mode": "extract",
+        "generated": false,
+        "citations": 0
+      }
+    },
+    {
+      "width": 390,
+      "q": "ssh",
+      "count": 20,
+      "render_ms": 59,
+      "answer": {
+        "code": "disabled",
+        "mode": "extract",
+        "generated": false,
+        "citations": 0
+      }
+    },
+    {
+      "width": 390,
+      "q": "kubernetes",
+      "count": 20,
+      "render_ms": 53,
+      "answer": {
+        "code": "disabled",
+        "mode": "extract",
+        "generated": false,
+        "citations": 0
+      }
+    },
+    {
+      "width": 390,
+      "q": "git merge",
+      "count": 20,
+      "render_ms": 67,
+      "answer": {
+        "code": "disabled",
+        "mode": "extract",
+        "generated": false,
+        "citations": 0
+      }
+    },
+    {
+      "width": 390,
+      "q": "docker compose",
+      "count": 20,
+      "render_ms": 59,
+      "answer": {
+        "code": "disabled",
+        "mode": "extract",
+        "generated": false,
+        "citations": 0
+      }
+    },
+    {
+      "width": 390,
+      "q": "python pandas",
+      "count": 20,
+      "render_ms": 52,
+      "answer": {
+        "code": "disabled",
+        "mode": "extract",
+        "generated": false,
+        "citations": 0
+      }
+    },
+    {
+      "width": 390,
+      "q": "linux kernel",
+      "count": 20,
+      "render_ms": 57,
+      "answer": {
+        "code": "disabled",
+        "mode": "extract",
+        "generated": false,
+        "citations": 0
+      }
+    },
+    {
+      "width": 390,
+      "q": "sql server",
+      "count": 20,
+      "render_ms": 64,
+      "answer": {
+        "code": "disabled",
+        "mode": "extract",
+        "generated": false,
+        "citations": 0
+      }
+    },
+    {
+      "width": 390,
+      "q": "java string",
+      "count": 20,
+      "render_ms": 59,
+      "answer": {
+        "code": "disabled",
+        "mode": "extract",
+        "generated": false,
+        "citations": 0
+      }
+    },
+    {
+      "width": 390,
+      "q": "http request",
+      "count": 20,
+      "render_ms": 61,
+      "answer": {
+        "code": "disabled",
+        "mode": "extract",
+        "generated": false,
+        "citations": 0
+      }
+    },
+    {
+      "width": 390,
+      "q": "mysql index",
+      "count": 20,
+      "render_ms": 54,
+      "answer": {
+        "code": "disabled",
+        "mode": "extract",
+        "generated": false,
+        "citations": 0
+      }
+    },
+    {
+      "width": 390,
+      "q": "permission denied",
+      "count": 20,
+      "render_ms": 52,
+      "answer": {
+        "code": "disabled",
+        "mode": "extract",
+        "generated": false,
+        "citations": 0
+      }
+    },
+    {
+      "width": 390,
+      "q": "connection refused",
+      "count": 20,
+      "render_ms": 70,
+      "answer": {
+        "code": "disabled",
+        "mode": "extract",
+        "generated": false,
+        "citations": 0
+      }
+    },
+    {
+      "width": 390,
+      "q": "out of memory",
+      "count": 20,
+      "render_ms": 61,
+      "answer": {
+        "code": "disabled",
+        "mode": "extract",
+        "generated": false,
+        "citations": 0
+      }
+    },
+    {
+      "width": 390,
+      "q": "file not found",
+      "count": 20,
+      "render_ms": 58,
+      "answer": {
+        "code": "disabled",
+        "mode": "extract",
+        "generated": false,
+        "citations": 0
+      }
+    },
+    {
+      "width": 390,
+      "q": "null pointer exception",
+      "count": 20,
+      "render_ms": 68,
+      "answer": {
+        "code": "disabled",
+        "mode": "extract",
+        "generated": false,
+        "citations": 0
+      }
+    },
+    {
+      "width": 390,
+      "q": "access denied",
+      "count": 20,
+      "render_ms": 58,
+      "answer": {
+        "code": "disabled",
+        "mode": "extract",
+        "generated": false,
+        "citations": 0
+      }
+    },
+    {
+      "width": 390,
+      "q": "bad gateway",
+      "count": 20,
+      "render_ms": 60,
+      "answer": {
+        "code": "disabled",
+        "mode": "extract",
+        "generated": false,
+        "citations": 0
+      }
+    },
+    {
+      "width": 390,
+      "q": "connection timeout",
+      "count": 20,
+      "render_ms": 50,
+      "answer": {
+        "code": "disabled",
+        "mode": "extract",
+        "generated": false,
+        "citations": 0
+      }
+    },
+    {
+      "width": 390,
+      "q": "go语言有什么特点",
+      "count": 20,
+      "render_ms": 65,
+      "answer": {
+        "code": "disabled",
+        "mode": "extract",
+        "generated": false,
+        "citations": 0
+      }
+    }
+  ],
+  "issues": []
+}

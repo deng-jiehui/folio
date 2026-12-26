@@ -1,0 +1,19 @@
+{
+  "question": "为什么 find 找到了 node_modules 里的日志，fd 却没找到？",
+  "posts": [
+    {
+      "key": "ignore",
+      "title": "项目里的忽略规则，为什么 fd 会跳过 node_modules",
+      "description": "同一个仓库，用 find 能看到 app.log，换成 fd 就消失了。先看项目根目录的 .gitignore。",
+      "tags": ["Linux", "命令行", "Git"],
+      "body": "# 仓库配置\n\n这个仓库的 .gitignore 中有一条 node_modules/ 规则，fd 默认遵守它并忽略 node_modules 目录，所以漏掉了其中的日志，find 仍会遍历该目录。\n\n## 现场记录\n\nDebian 12，fd 8.6.0。根目录含 .git 标记，唯一一份日志是 node_modules/app.log。忽略文件只有一行。\n\n```gitignore\nnode_modules/\n```\n\n这里讨论的是这个仓库的配置，不能只凭文件名推断其他项目也有同样的规则。"
+    },
+    {
+      "key": "compare",
+      "title": "一次文件查找实验，比较 find、fd 和 --no-ignore",
+      "description": "用一个临时仓库对照三条只读命令。记录 fd 8.6.0 与 GNU find 4.9.0 各自列出的文件。",
+      "tags": ["Linux", "命令行", "实验"],
+      "body": "# 现场验证\n\n在仓库根目录依次运行 find . -name '*.log'、fd -e log 和 fd --no-ignore -e log 对照。第一条与第三条都列出 node_modules/app.log，第二条没有输出。\n\n## 环境与复现\n\nDebian 12，GNU find 4.9.0、fd 8.6.0。在新建的空临时目录中创建 .git 目录作为标记，node_modules 内放一份 app.log。根目录 .gitignore 写入一行 node_modules/。\n\n```bash\nfind . -name '*.log'\nfd -e log\nfd --no-ignore -e log\n```\n\n仅比较三个结果中的相对文件名，路径前缀 ./ 不影响结论。"
+    }
+  ]
+}

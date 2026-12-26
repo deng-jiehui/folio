@@ -346,16 +346,25 @@ func (s *Service) DiscoveryItems(ctx context.Context, viewer uint64, ids []idgen
 	if err != nil {
 		return nil, err
 	}
-	var missing []idgen.ID
+	// ES 和 Redis 可以同时滞后，每页用一次主库查询确定资格，批量补齐展示信息。
+	visible, err := s.posts.PublicPosts(ctx, ids)
+	if err != nil {
+		return nil, err
+	}
+	missing := make(map[idgen.ID]*post.Post)
 	for _, id := range ids {
-		if d := details[id]; d == nil || !filter.matchesRevision(d) {
-			// 回查可能发现笔记已撤下，此时不能再用缓存中的旧卡片。
+		p := visible[id]
+		if p == nil {
 			delete(details, id)
-			missing = append(missing, id)
+			continue
+		}
+		if d := details[id]; d == nil || d.Revision != p.Revision || d.ContentKey != p.ContentKey {
+			delete(details, id)
+			missing[id] = p
 		}
 	}
 	if len(missing) != 0 {
-		fresh, err := s.loadPublicDetails(ctx, missing)
+		fresh, err := s.publicDetails(ctx, missing)
 		if err != nil {
 			return nil, err
 		}
@@ -388,6 +397,10 @@ func (s *Service) loadPublicDetails(ctx context.Context, ids []idgen.ID) ([]*pos
 	if err != nil || len(posts) == 0 {
 		return nil, err
 	}
+	return s.publicDetails(ctx, posts)
+}
+
+func (s *Service) publicDetails(ctx context.Context, posts map[idgen.ID]*post.Post) ([]*post.DetailSnapshot, error) {
 	visible := make([]*post.Post, 0, len(posts))
 	publicIDs := make([]idgen.ID, 0, len(posts))
 	for id, p := range posts {

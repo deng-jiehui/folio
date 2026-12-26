@@ -1,0 +1,29 @@
+# 题集和逐题记录按原始字节核对摘要，避免不同平台自动转换换行。
+bench/community/*.json -text
+docs/tech-community/evidence/** -text whitespace=cr-at-eol
+# 终端输出保留行末空格与换行，和原始日志逐字节一致。
+docs/tech-community/evidence/**/*.log -whitespace
+web/public/*.png binary
+deploy/tech-community/*.sh text eol=lf
+# 应用指纹基于 LF 字节。保持 Windows 工作区与 Linux 构建端一致。
+cmd/** text eol=lf
+internal/** text eol=lf
+configs/** text eol=lf
+deploy/** text eol=lf
+go.mod text eol=lf
+go.sum text eol=lf
+web/src/** text eol=lf
+web/public/*.svg text eol=lf
+web/*.ts text eol=lf
+web/*.html text eol=lf
+web/*.json text eol=lf
+scripts/*.ps1 text eol=lf
+scripts/scale/** text eol=lf
+scripts/tech-community/** text eol=lf
+web/bench/*.mjs text eol=lf
+web/tests/*.ts text eol=lf
+web/e2e/*.ts text eol=lf
+docs/tech-community/*.md text eol=lf
+docs/tech-community/manuals/*.md text eol=lf
+docs/tech-community/*.html text eol=lf
+README.md text eol=lf

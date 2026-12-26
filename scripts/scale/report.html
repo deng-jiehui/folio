@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>小年书 · 5 GiB 技术帖搜索实测</title>
+<style>
+:root{
+  color-scheme:light dark;
+  --bg:#f6f7f7;--ink:#20364b;--muted:#4c6375;--line:#cfdae1;--card:#ffffffbb;--edge:#ffffff;
+  --accent:#335879;--soft:#dce8f1;--main:#326e69;--on:#fbffff;--track:#e5ecf0;--bar:#89a7be;
+  --glow:#d9e7ef;--glow2:#e6edeb;--shadow:#314c6f0a;--warn:#925024;
+}
+@media(prefers-color-scheme:dark){
+  :root{
+    --bg:#111c28;--ink:#e2ecf3;--muted:#afc2cf;--line:#324b5f;--card:#182b3ace;--edge:#395064;
+    --accent:#adcae0;--soft:#2e475e;--main:#9bd3c7;--on:#11283b;--track:#2a4357;--bar:#7092ac;
+    --glow:#1d3548;--glow2:#183138;--shadow:#0001;--warn:#efbd93;
+  }
+}
+*{box-sizing:border-box}
+body{
+  margin:0;background:radial-gradient(ellipse at 15% 5%,var(--glow),transparent 60%),
+  radial-gradient(ellipse at right bottom,var(--glow2),transparent 55%),var(--bg);
+  background-repeat:no-repeat;color:var(--ink);font:15px/1.65 "Segoe UI","Microsoft YaHei",sans-serif;
+  font-variant-numeric:tabular-nums;
+}
+main{max-width:1130px;margin:auto;padding:32px clamp(14px,3vw,38px) 44px}
+h1,h2,h3,p{margin:0}
+h1,h2{text-wrap:balance}
+footer a{display:inline-block}
+h1{font-size:clamp(28px,3.8vw,43px);line-height:1.25;letter-spacing:-.02em}
+h2{font-size:20px;font-weight:650}h3{font-size:16px}
+small,.note{font-size:13px;color:var(--muted)}
+.note{margin-top:9px}
+.top,.brand,.controls,.tabs,.head,.stat,.pitch{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.top,.head{justify-content:space-between}
+.brand{font-weight:700;font-size:18px}
+.brand svg{color:var(--accent)}
+.top{padding-bottom:22px;border-bottom:1px solid var(--line)}
+.pitch{align-items:baseline;justify-content:space-between;gap:7px;margin:28px 0 23px}
+.pitch p{color:var(--muted);font-size:15px}
+.pane{
+  padding:clamp(16px,3.2vw,30px);border:1px solid var(--edge);border-radius:24px;
+  box-shadow:0 10px 36px var(--shadow);background:var(--card);backdrop-filter:blur(20px);
+  min-width:0;
+}
+.controls{gap:18px;justify-content:space-between}
+.tabs{gap:4px;background:var(--track);border-radius:14px;padding:4px}
+button{color:var(--muted);font:inherit;font-size:14px;padding:7px 16px;background:transparent;border:0;border-radius:10px;cursor:pointer}
+button[aria-pressed=true]{background:var(--accent);color:var(--on);font-weight:600}
+button:hover:not([aria-pressed=true]){background:var(--soft);color:var(--ink)}
+.controls label{color:var(--muted);font-size:14px;display:flex;gap:10px;align-items:center}
+select{color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:11px;padding:9px 10px;font:inherit}
+select option{background:var(--bg)}
+.stat{align-items:baseline;gap:12px 30px;margin:25px 0 16px}
+.big{font-size:clamp(42px,5vw,56px);font-weight:650;letter-spacing:-.04em;line-height:1.25;color:var(--main)}
+.unit{font-size:18px;color:var(--main);margin-inline-start:7px}
+.stat span{display:inline-block}
+.stat .aside{font-size:15px;color:var(--muted)}
+.stat b{font-size:19px;color:var(--ink)}
+.plot{margin:18px 0 12px;padding:17px 0 14px;border-block:1px solid var(--line)}
+.labels,.row{display:grid;grid-template-columns:94px minmax(80px,1fr) 80px 86px 84px 80px 85px;align-items:center;gap:10px;text-align:right}
+.labels{text-align:right;color:var(--muted);font-size:13px;line-height:1.45;padding-bottom:7px}
+.labels :first-child,.labels :nth-child(2),.row :first-child{text-align:left}
+.row{padding:8px 0;font-size:14px}
+.row:last-child{font-weight:650;color:var(--main)}
+.track{height:16px;background:var(--track);overflow:hidden;border-radius:4px}
+.fill{height:100%;background:var(--bar);border-radius:4px}
+.row:last-child .fill{background:var(--main)}
+.row .value{font-weight:650}
+.mobile{display:none}
+.tagline{font-size:13px;color:var(--muted);letter-spacing:.03em}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:18px 0}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:12px 0}
+th,td{padding:9px 5px;border-bottom:1px solid var(--line);text-align:right}
+th{color:var(--muted);font-weight:500;font-size:13px}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+th:last-child,td:last-child{padding-right:0}
+.good{color:var(--main);font-weight:600}
+.attn{color:var(--warn);font-weight:600}
+summary{cursor:pointer;font-size:16px;font-weight:600}
+details{margin-top:16px}
+details p{max-width:78ch;margin-top:9px}
+.kv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;padding-top:15px}
+.kv b{display:block;font-size:21px;margin-top:4px}
+footer{margin:22px 2px 0;font-size:13px;color:var(--muted);line-height:2.2}
+a{color:var(--accent);text-underline-offset:3px}
+a:hover{color:var(--main)}
+@media(max-width:930px){
+  .grid{grid-template-columns:1fr}
+  .labels,.row{grid-template-columns:86px minmax(48px,1fr) 64px 62px 62px 65px 82px;gap:7px}
+  .kv{grid-template-columns:1fr 1fr}
+}
+@media(max-width:690px){
+  main{padding-top:18px}
+  .top{gap:8px;padding-bottom:14px}
+  .pitch{margin:20px 0}
+  .controls{gap:12px}
+  .tabs{width:100%;display:grid;grid-template-columns:repeat(4,1fr)}
+  button{padding:8px 0;min-height:42px;font-size:13px}
+  select{font-size:16px;min-height:44px}
+  .controls label{width:100%;justify-content:space-between}
+  .stat{margin:16px 0 10px;gap:6px 16px}
+  .stat .aside{font-size:13px}
+  .stat b{font-size:16px}
+  .labels,.row{grid-template-columns:78px 1fr 54px;gap:6px 8px;font-size:13px}
+  .labels .wide,.row .wide{display:none}
+  .mobile{display:block;grid-column:1/-1;text-align:left;color:var(--muted);font-size:12px;font-weight:400}
+  th,td{padding:9px 2px;font-size:12px;overflow-wrap:anywhere}
+  table{table-layout:fixed}
+  .data th:first-child{width:32%}
+  .probes th:first-child{width:52%}
+  .pane{border-radius:19px}
+  .kv b{font-size:17px}
+  .quarter th:first-child{width:31%}
+  .writing th:first-child{width:38%}
+  .repair th:first-child{width:17%}
+  #repeat{text-wrap:balance}
+  #methods td:first-child{width:68%;word-break:break-word}
+  .grid{gap:14px;margin:14px 0}
+  .plot{margin-top:13px}
+}
+@media(max-width:410px){.tabs{grid-template-columns:1fr 1fr}.brand{font-size:16px}.top small{font-size:12px}h2{font-size:18px}}
+@media(max-width:355px){
+  .mobile span{display:block}
+  .mobile .sep{display:none}
+  h1{font-size:26px}
+  .stat{gap:4px 12px}
+}
+@media print{.pane{box-shadow:none;break-inside:avoid;border-color:var(--line)}body{background:none}main{padding:0}details:not([open]){display:none}}
+</style>
+</head>
+<body>
+<main>
+  <header class="top">
+    <div class="brand">
+      <svg width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.2" aria-hidden="true">
+        <path d="M4 6c4-2 8-1 12 1v20c-4-2-8-3-12-1zM16 7c4-2 8-3 12-1v20c-4-2-8-1-12 1zM9 11l3 1M20 12l3-1"/>
+      </svg>
+      小年书 <span class="tagline">搜索实测</span>
+    </div>
+    <small id="meta"></small>
+  </header>
+  <div class="pitch">
+    <h1>5 GiB 技术帖，搜索有多快？</h1>
+    <p id="scope"></p>
+  </div>
+  <section class="pane" aria-label="不同库容量的搜索接口测试">
+    <div class="controls">
+      <div class="tabs" role="group" aria-label="查询类型">
+        <button data-mode="keyword" aria-pressed="true">常用关键词</button>
+        <button data-mode="unique" aria-pressed="false">长尾查询</button>
+        <button data-mode="filter" aria-pressed="false">标签筛选</button>
+        <button data-mode="suggest" aria-pressed="false">标题联想</button>
+      </div>
+      <label>并发请求数
+        <select id="conc"><option>1</option><option>5</option><option selected>20</option></select>
+      </label>
+    </div>
+    <div class="stat" aria-live="polite" id="stat"></div>
+    <h2 id="measure"></h2>
+    <p class="note" id="how"></p>
+    <div class="plot" id="chart"></div>
+    <p class="good" id="repeat"></p>
+    <p class="note">P95 表示 95% 的请求在这个时间内返回。每行从零起算，条形长度随当前组的最大 P95 等比例缩放。空结果和失败分开统计。</p>
+    <p class="note">经本机小年书 API 查询至收到完整响应，含失败和空结果。前两档未限制容器内存，30 万篇起使用相同的容器上限。各阶段的来源构成和索引合并状态有差异。</p>
+  </section>
+  <div class="grid">
+    <section class="pane">
+      <h2>首条帖子何时可见？</h2>
+      <p class="note">全量库 · 每组 33 次提交 · 从回车到标题进入视口</p>
+      <table class="data"><thead><tr><th>设备与解答</th><th>P50</th><th>P95</th><th>最长</th></tr></thead><tbody id="ui"></tbody></table>
+      <p id="ui-note" class="note"></p>
+      <p class="note">单位为毫秒。桌面宽 1440 像素，手机为 Chrome 模拟的 390 像素视口，均逐条提交。</p>
+      <p class="note" id="stream"></p>
+    </section>
+    <section class="pane">
+      <h2>并发上升时的响应</h2>
+      <p class="note">全量库 · 常用词每档 3,200 次，另测 4,000 个新短语</p>
+      <table class="data"><thead><tr><th>查询与并发</th><th>P95</th><th>P99</th><th>次/秒</th><th>失败</th></tr></thead><tbody id="stress"></tbody></table>
+      <p class="note">延迟单位为毫秒。每个并发客户端收到上次响应后立即发起下一次请求。吞吐会随负载变化，不能直接换算成在线人数。</p>
+    </section>
+    <section class="pane">
+      <h2>边写入边搜索</h2>
+      <p class="note">常用词 · 5 和 20 并发各 320 次 · P95 毫秒</p>
+      <table class="data writing"><thead><tr><th>写入区间（万）</th><th>5 并发</th><th>20 并发</th><th>失败</th></tr></thead><tbody id="write"></tbody></table>
+      <p class="note">区间为测量前后的索引累计写入次数。索引按批刷新，刚写入的帖子可能尚不可检索。</p>
+    </section>
+    <section class="pane">
+      <h2>目标帖能搜到吗？</h2>
+      <p class="note">全量库 · 用原题搜索，再核对帖子 ID</p>
+      <table class="data"><thead><tr><th>标题来源</th><th>样本数</th><th>第一名</th><th>前 20 名</th></tr></thead><tbody id="quality"></tbody></table>
+      <p class="note" id="quality-note"></p>
+      <p class="note">英文技术问答占主导。标题命中只验证已知帖子可找回，中文自然语言查询还需要人工判断结果是否相关。</p>
+    </section>
+  </div>
+  <section class="pane" style="margin-bottom:16px">
+    <h2>连续检索 2 万个不同短语</h2>
+    <p class="note">全量库 · 20 并发 · 25 个分片各取 800 个短语，剔除前两组测试用过的 4,320 个短语。下表每段按请求分发顺序划分。</p>
+    <div class="kv" id="extended"></div>
+    <table class="quarter"><thead><tr><th>每段 5,000 次</th><th>第 1 段</th><th>第 2 段</th><th>第 3 段</th><th>第 4 段</th></tr></thead><tbody id="quarters"></tbody></table>
+    <p class="note" id="extra-note"></p>
+  </section>
+  <section class="pane">
+    <h2>正文和索引逐条核对</h2>
+    <div id="vol" class="kv"></div>
+    <p id="audit" class="note"></p>
+  </section>
+  <details class="pane" open>
+    <summary>长标题联想的修复与复测</summary>
+    <p class="note" id="repair"></p>
+    <table class="data repair"><thead><tr><th>并发</th><th>原 P95</th><th>复测 P95</th><th>原空数</th><th>复测空数</th></tr></thead><tbody id="compare"></tbody></table>
+    <p class="note">每档 80 次请求，单位为毫秒。两次测试之间索引后台合并与缓存状态可能变化。修复前后重点比较候选是否完整。</p>
+  </details>
+  <details class="pane">
+    <summary>查看中文、混合查询和无匹配对照</summary>
+    <p class="note">全量库 · 纯中文和中英混合各 16 个问题，每档 10 轮。延迟单位为毫秒。单个汉字也可能产生匹配，英文语料上的非空响应需要核对原文。</p>
+    <table class="data"><thead><tr><th>类型与并发</th><th>P50</th><th>P95</th><th>空结果</th><th>失败</th></tr></thead><tbody id="language"></tbody></table>
+    <p class="note">下表取全量库分阶段测试中每个问题的一次结果，最多返回 20 篇。数量只表示接口本页返回条数，不能据此判定相关性。</p>
+    <table class="probes"><thead><tr><th>查询</th><th>本页条数</th><th>耗时（毫秒）</th></tr></thead><tbody id="probes"></tbody></table>
+  </details>
+  <details class="pane">
+    <summary>查看数据来源和测试条件</summary>
+    <div id="methods"></div>
+  </details>
+  <footer>离线实测快照　<a href="SCALE.md">复现步骤</a>　<a href="evidence/scale/">原始记录</a>　<a href="http://127.0.0.1:5186/search?q=git%20merge" target="_blank" rel="noopener noreferrer">在本机实验站试搜 git merge ↗</a></footer>
+</main>
+<script type="application/json" id="raw">__MEASURED__</script>
+<script>
+'use strict'
+const $=id=>document.getElementById(id)
+const db=JSON.parse($('raw').textContent)
+const last=db.steps.at(-1)
+const count=n=>n.toLocaleString('zh-CN')
+const round=n=>n.toFixed(1)
+const gib=n=>(n/2**30).toFixed(2)+' GiB'
+const wan=n=>(n/10000).toFixed(2).replace(/\.?0+$/,'')+' 万'
+const titles={keyword:'常用关键词',unique:'长尾查询',filter:'标签筛选',suggest:'标题联想'}
+const notes={
+  keyword:'32 个技术词与报错短语，每轮以固定种子洗牌，循环 10 轮。',
+  unique:'从起始 1 万篇标题中抽取 320 个不同短语，每个短语在本档请求一次。',
+  filter:'8 个标签各检索 10 次，逐条核对返回帖子的标签。',
+  suggest:'8 个标题前缀各检索 10 次，核对最多 5 条联想建议。'
+}
+let mode='keyword'
+function node(tag,text,cls){
+  const el=document.createElement(tag)
+  if(text!==undefined)el.textContent=text
+  if(cls)el.className=cls
+  return el
+}
+function addRow(table,values){
+  const row=node('tr')
+  for(const item of values){
+    const td=node('td')
+    if(item instanceof Node)td.append(item)
+    else td.textContent=String(item)
+    row.append(td)
+  }
+  $(table).append(row)
+}
+function render(){
+  const c=$('conc').value
+  const rows=db.steps.map(d=>d.tests[mode][c])
+  const end=rows.at(-1)
+  const repeat=db.fixed[mode][c]
+  $('repeat').textContent='全量库修复联想后复测 · P95 '+round(repeat.p95_ms)+' 毫秒 · 每秒 '+round(repeat.qps)+' 次 · 空结果 '+repeat.empty+' 次 · 失败 '+repeat.failures+' 次'
+  const limit=Math.max(...rows.map(r=>r.p95_ms))
+  const stat=$('stat')
+  stat.replaceChildren()
+  const lead=node('div')
+  lead.append(node('span',round(end.p95_ms),'big'),node('span',' 毫秒','unit'))
+  stat.append(lead)
+  for(const [title,value] of [['全量 P95',c+' 并发'],['每秒完成',round(end.qps)+' 次'],['失败',end.failures+' / '+count(end.n)]]){
+    const aside=node('span',title+' ','aside')
+    aside.append(node('b',value))
+    stat.append(aside)
+  }
+  $('measure').textContent=titles[mode]+'的接口延迟 · 分阶段测量'
+  $('how').textContent=notes[mode]+' 每档 '+end.n+' 次请求，延迟单位为毫秒。'
+  const header=node('div',undefined,'labels')
+  ;['帖子数量','P95 延迟对比','P95','P50','P99','请求/秒','空 / 失败'].forEach((v,i)=>header.append(node('span',v,i>2?'wide':'')))
+  $('chart').replaceChildren(header)
+  rows.forEach((r,i)=>{
+    const row=node('div',undefined,'row')
+    const name=wan(db.steps[i].data.mysql_posts)
+    const track=node('div',undefined,'track')
+    const fill=node('div',undefined,'fill')
+    fill.style.width=String(r.p95_ms/limit*100)+'%'
+    track.append(fill)
+    row.append(node('span',name),track,node('span',round(r.p95_ms),'value'))
+    for(const val of [round(r.p50_ms),round(r.p99_ms),round(r.qps),r.empty+' / '+r.failures]){
+      row.append(node('span',val,'wide'))
+    }
+    const mobile=node('span',undefined,'mobile')
+    mobile.append(node('span','P50 '+round(r.p50_ms)+' · P99 '+round(r.p99_ms)),node('span',' · ','sep'),
+      node('span',round(r.qps)+' 次/秒 · 空 '+r.empty+' · 失败 '+r.failures))
+    row.append(mobile)
+    $('chart').append(row)
+  })
+}
+for(const btn of document.querySelectorAll('button[data-mode]')){
+  btn.addEventListener('click',()=>{
+    mode=btn.dataset.mode
+    for(const b of document.querySelectorAll('button[data-mode]'))b.setAttribute('aria-pressed',String(b===btn))
+    render()
+  })
+}
+$('conc').addEventListener('change',render)
+$('meta').textContent=db.date+' · 本机单节点'
+$('scope').textContent=count(db.load.posts)+' 篇帖子 · 含 '+count(db.load.answers)+' 条回答'
+render()
+let slow=0
+for(const i of [0,1]){
+  for(const key of ['off','chat']){
+    const r=db.browser[key][i]
+    const label=(i===0?'桌面':'手机')+' · '+(key==='chat'?'开启':'关闭')
+    if(r.p95_ms>500)slow++
+    addRow('ui',[label,r.p50_ms,node('span',r.p95_ms,r.p95_ms>500?'attn':'good'),r.max_ms])
+  }
+}
+const total=db.browser.chat.reduce((s,r)=>s+r.n,0)
+const generated=db.browser.chat.reduce((s,r)=>s+r.generated,0)
+$('stream').textContent='另计服务端完整解答请求的 P95，桌面组 '+(db.browser.answer[0].p95_ms/1000).toFixed(2)+' 秒，手机组 '+(db.browser.answer[1].p95_ms/1000).toFixed(2)+' 秒。长回答展开后可能把帖子推到视口下方。'
+$('ui-note').textContent=(slow?slow+' 组 P95 超过 500 毫秒。':'四组 P95 均在 500 毫秒以内。')+'开启解答的 '+total+' 次提交中，'+generated+' 次显示了模型正文。'
+for(const [c,r] of Object.entries(db.steady)){
+  addRow('stress',['常用 · '+c,round(r.p95_ms),round(r.p99_ms),round(r.qps),r.failures])
+}
+for(const [c,r] of Object.entries(db.tail)){
+  addRow('stress',['长尾 · '+c,round(r.p95_ms),round(r.p99_ms),round(r.qps),r.failures])
+}
+const longer=db.endurance.summary
+for(const [title,value] of [['整体 P95',round(longer.p95_ms)+' 毫秒'],['整体 P99',round(longer.p99_ms)+' 毫秒'],['每秒完成',round(longer.qps)+' 次'],['持续时间',round(longer.duration_s)+' 秒']]){
+  const item=node('div')
+  item.append(node('small',title),node('b',value))
+  $('extended').append(item)
+}
+addRow('quarters',['P95（毫秒）',...db.endurance.windows.p95_ms.map(round)])
+$('extra-note').textContent='这些查询只发送一次。共 '+count(longer.n)+' 次，空结果 '+longer.empty+' 次，失败 '+longer.failures+' 次。超过 500 毫秒的请求有 '+db.endurance.windows.over_500_ms+' 次，最长 '+round(longer.max_ms)+' 毫秒。保留系统和索引缓存。'
+for(const w of db.writing){
+  const a=w.tests[5],b=w.tests[20]
+  addRow('write',[wan(w.start).replace(' 万','')+'–'+wan(w.end).replace(' 万',''),round(a.p95_ms),round(b.p95_ms),a.failures+b.failures])
+}
+for(const [title,s] of [['前 1 万篇',last.check],['跨批次',db.spread]])addRow('quality',[title,s.queries,s.top1,s.top20])
+$('quality-note').textContent='另外抽查 '+last.check.verified_details+' 篇详情的原文链接与许可，'+last.check.wrong_version_blocked+' 次错误版本请求均被拦截。连续检索得到 '+last.check.unique_paged_items+' 个不同的帖子 ID。'
+for(const [title,value] of [['净正文',gib(last.data.text_bytes)],['含署名的正文',gib(last.data.stored_bytes)],['主索引快照',gib(last.index_bytes)],['已回读帖子',count(last.data.mysql_posts)]]){
+  const item=node('div')
+  item.append(node('small',title),node('b',value))
+  $('vol').append(item)
+}
+$('audit').textContent='净正文共 '+count(last.data.text_bytes)+' 字节，含文字和代码，剔除标题、署名与新增排版。校验 '+count(last.data.packs)+' 个对象包的 SHA-256，逐帖与数据库、搜索索引比对，耗时 '+round(db.audit_s)+' 秒。'
+const sug=db.suggestion
+$('repair').textContent='检查 '+sug.prefixes+' 个前缀的 '+sug.after+' 个候选时，'+sug.truncated+' 个标题的联想文本被截短，旧接口只返回 '+sug.before+' 个标题。现在用索引完整标题、版本号及主库公开状态复核，同组返回 '+sug.after+' 个完整标题。'
+for(const [c,r] of Object.entries(db.fixed.suggest)){
+  const original=last.tests.suggest[c]
+  addRow('compare',[c,round(original.p95_ms),round(r.p95_ms),original.empty,r.empty])
+}
+for(const [key,name] of [['zh','中文'],['mixed','混合']]){
+  for(const [c,r] of Object.entries(db[key])){
+    addRow('language',[name+' · '+c,round(r.p50_ms),round(r.p95_ms),r.empty,r.failures])
+  }
+}
+for(const s of [...db.probe.runs[0].samples].sort((a,b)=>a.id-b.id)){
+  addRow('probes',[db.probe.queries[s.id].q,s.status===200&&!s.error?s.hits:'失败',round(s.ms)])
+}
+const env=db.env
+for(const text of [
+  '来源为 HuggingFaceTB 的 Stack Exchange 2025 固定版本及 ClickHouse 的 Stack Overflow 月度归档。选用 '+db.shards+' 个文件，一个问题及其收录的回答合为一篇。按来源 ID 去重 '+count(db.load.duplicate_id)+' 次，按正文去重 '+count(db.load.duplicate_text)+' 次。每篇保留原文、署名和许可链接。',
+  '本机使用 '+env.cpu+'，可见内存 '+gib(env.host_bytes)+'，Docker 可用 '+gib(env.docker.memory)+'。Elasticsearch '+env.es.version+'，单主分片、无副本，堆上限 '+gib(env.es.heap)+'。测试使用应用的全文检索，没有为历史文章预建向量。',
+  '百分位使用最近秩，未扣除网络或数据库耗时。除长尾词外，首次遍历单列在原始文件中，不算入上表。每次阶段测试前刷新索引，未强制合并分段。源码包中保留采集清单、测量记录及复现步骤，完整正文存在实验库。'
+])$('methods').append(node('p',text,'note'))
+const sites=node('table')
+const body=node('tbody')
+sites.append(body)
+for(const [site,n] of Object.entries(db.load.by_site).sort((a,b)=>b[1]-a[1])){
+  const tr=node('tr')
+  tr.append(node('td',site),node('td',count(n)+' 篇'))
+  body.append(tr)
+}
+$('methods').append(sites)
+</script>
+</body>
+</html>

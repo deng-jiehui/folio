@@ -1,0 +1,11 @@
+{
+  "stage": "backfill",
+  "at": "2026-12-26T06:39:33.054Z",
+  "ready": 180,
+  "code": "ok",
+  "mode": "extract",
+  "citations": [
+    "01a2b112-4c26-738c-b3a8-074737891be8",
+    "01a2b112-4ca5-7804-a757-b6bc21435ba5"
+  ]
+}

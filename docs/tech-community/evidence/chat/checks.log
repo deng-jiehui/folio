@@ -1,0 +1,48 @@
+2026-12-26，应用 0f513e4c055a，运行检查选录
+开发脚本测试、发布工具与静态检查
+All checks passed!
+ℹ tests 31
+ℹ pass 31
+ℹ fail 0
+Ran 4 tests in 0.075s
+OK
+脚本文件 14，手册命令块 23，PowerShell 语法通过
+
+前端检查
+✔ 搜索摘要去掉链接地址，纯链接或被截断的链接回退到帖子简介 (1.8054ms)
+✔ 搜索高亮只保留标记边界，其他内容作为纯文本 (1.1979ms)
+✔ SSE 接收分片中文、回车换行和注释，丢弃其他请求 (6.7871ms)
+✔ 返回搜索时能还原停用、回退和中断提示，不携带模型或帖子原文 (0.4707ms)
+✔ 对话流按请求拼接 Markdown，只读取本轮的续问凭据 (0.8176ms)
+✔ 没有结束事件时不把中断视为已完成 (0.7278ms)
+✔ 等待登录状态更新期间切换账号，不能让新账号提交旧账号的操作 (104.5874ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 438.0088
+
+日志检查器自测
+test_conversation_credential (test_log_audit.LogAuditTests.test_conversation_credential) ... ok
+test_only_registered_app_logs (test_log_audit.LogAuditTests.test_only_registered_app_logs) ... ok
+test_patterns_and_body (test_log_audit.LogAuditTests.test_patterns_and_body) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.007s
+
+OK
+
+手册、图像原件与渲染检查
+01-产品与验收.docx 表格 3 插图 14 链接 33 全部可定位
+02-架构与搜索问答.docx 表格 7 插图 2 链接 33 全部可定位
+03-部署与实测.docx 表格 21 插图 0 链接 101 全部可定位
+04-后端面试复盘.docx 表格 8 插图 0 链接 31 全部可定位
+05-多轮问答实测.docx 表格 2 插图 3 链接 11 全部可定位
+01-产品与验收.pdf 核对 8 页，14 图，33 链接
+02-架构与搜索问答.pdf 核对 8 页，2 图，33 链接
+03-部署与实测.pdf 核对 20 页，0 图，101 链接
+04-后端面试复盘.pdf 核对 6 页，0 图，31 链接
+05-多轮问答实测.pdf 核对 3 页，3 图，11 链接

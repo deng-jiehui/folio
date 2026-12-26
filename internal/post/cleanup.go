@@ -81,7 +81,7 @@ func (s *Service) removeFile(ctx context.Context, key string) error {
 
 func (s *Service) cleanPurgedPost(ctx context.Context, id idgen.ID) error {
 	// 每批独立提交。失败重试时，已经删掉的关系和文件不会再次出现。
-	for _, table := range []string{"post_likes", "post_favorites"} {
+	for _, table := range []string{"post_likes", "post_favorites", "post_comments", "post_reports"} {
 		for {
 			res, err := s.db.ExecContext(ctx, `DELETE FROM `+table+` WHERE post_id=? LIMIT 500`, id)
 			if err != nil {

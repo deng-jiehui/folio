@@ -14,6 +14,7 @@ import (
 
 	"folio/internal/idgen"
 	"folio/internal/messaging"
+	"folio/internal/postpack"
 )
 
 // Service 是笔记模块的业务逻辑。
@@ -113,7 +114,7 @@ func (s *Service) prepareContent(ctx context.Context, author uint64, id idgen.ID
 	if version != before.EditVersion {
 		return preparedContent{}, ErrEditConflict
 	}
-	data, err := s.storage.readUpload(ctx, upload, maxContentSize)
+	data, err := s.storage.readBounded(ctx, upload, maxContentSize)
 	if err != nil {
 		return preparedContent{}, err
 	}
@@ -219,7 +220,8 @@ func (s *Service) SetVisibility(ctx context.Context, authorID uint64, postID idg
 			return nil
 		}
 		p.Visibility = visibility
-		if _, err := tx.ExecContext(ctx, "UPDATE posts SET visibility=? WHERE id=?", visibility, postID); err != nil {
+		p.Revision++
+		if _, err := tx.ExecContext(ctx, "UPDATE posts SET visibility=?, revision=revision+1 WHERE id=?", visibility, postID); err != nil {
 			return fmt.Errorf("update post %s visibility: %w", p.ID, err)
 		}
 		return s.appendPostMessage(ctx, tx, p, messaging.PostUpdated)
@@ -305,7 +307,7 @@ func (s *Service) Delete(ctx context.Context, authorID uint64, postID idgen.ID) 
 }
 
 func (p *Post) public() bool {
-	return p.Published() && p.Visibility == visibilityPublic
+	return p.Published() && !p.Hidden && p.Visibility == visibilityPublic
 }
 
 func (p *Post) isAuthor(viewerID uint64) bool {
@@ -332,6 +334,9 @@ func (s *Service) Get(ctx context.Context, viewerID uint64, postID idgen.ID) (*P
 func (s *Service) Content(ctx context.Context, p *Post) (string, error) {
 	if p.ContentKey == "" {
 		return "", nil
+	}
+	if strings.HasPrefix(p.ContentKey, postpack.Prefix) {
+		return postpack.Read(ctx, s.storage.mc, s.storage.bucket, p.ID, p.ContentKey, p.ContentSize)
 	}
 	return s.storage.readContent(ctx, p.ContentKey)
 }

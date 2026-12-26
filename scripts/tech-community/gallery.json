@@ -1,0 +1,117 @@
+[
+  {
+    "key": "cancel",
+    "author": "南栀",
+    "title": "Go 并发里，接收方提前退出怎么办？",
+    "description": "给发送操作留一条退出路径。用一个没有接收人的无缓冲通道，验证取消信号何时起作用。",
+    "tags": [
+      "Go",
+      "并发",
+      "排错"
+    ],
+    "cover": "tmp/covers/flow.png",
+    "body": "# 接收方不再读取\n\nGo 并发任务使用无缓冲通道时，接收方若提前退出，发送者可能一直在等。让发送操作和 ctx.Done() 一起进入 select，调用方取消后，发送者可以从取消分支退出。\n\n## 最小示例\n\n```go\nfunc send(ctx context.Context, out chan<- int, n int) error {\n    select {\n    case out <- n:\n        return nil\n    case <-ctx.Done():\n        return ctx.Err()\n    }\n}\n```\n\n## 读一遍执行顺序\n\n先创建一个没有接收者的无缓冲通道，再取消上下文。此时发送不能继续，返回值应是 context.Canceled。若两个分支都已就绪，select 不保证优先处理取消。\n\n[Go 语言规范](https://go.dev/ref/spec#Select_statements) · [context 文档](https://pkg.go.dev/context)",
+    "comment": "如果通道有缓冲且仍有空间，取消后也可能选中发送分支。这个边界很重要。"
+  },
+  {
+    "key": "count",
+    "author": "林间",
+    "title": "同一张表，两个 COUNT 为什么相差一行？",
+    "description": "三行试验数据里有一行邮箱为空。分开看总行数和非空列值，结果就好解释了。",
+    "tags": [
+      "数据库",
+      "MySQL",
+      "SQL"
+    ],
+    "body": "# 先看数据\n\nMySQL 8.4 的 COUNT(*) 统计结果集中的行数，COUNT(email) 只统计 email 不为 NULL 的行。空字符串仍是一个非空值。\n\n## 只读验证\n\n```sql\nWITH sample AS (\n    SELECT 'a' AS email\n    UNION ALL SELECT NULL\n    UNION ALL SELECT ''\n)\nSELECT COUNT(*) AS rows_seen, COUNT(email) AS emails_seen\nFROM sample;\n```\n\n上面的输入对应 3 行、2 个非空列值。若还需要排除空字符串，可以在计数前单独定义业务上的空值条件。\n\n[MySQL 聚合函数](https://dev.mysql.com/doc/refman/8.4/en/aggregate-functions.html)",
+    "comment": "把 NULL 和空字符串都放进例子，容易看出两种计数的区别。"
+  },
+  {
+    "key": "branch",
+    "author": "徐川",
+    "title": "Git 分支各自多了几次提交？",
+    "description": "不用切换分支，读一遍左右两侧的计数，再按提交标题逐条核对。",
+    "tags": [
+      "Git",
+      "版本控制"
+    ],
+    "cover": "tmp/covers/branch.png",
+    "body": "# 两边各有多少提交\n\n查看两个 Git 分支各自独有的提交数，可以使用 git rev-list --left-right --count main...topic。左列只属于 main，右列只属于 topic。这里比较的是提交可达性。\n\n## 对照分支图\n\n示例中，两条线从同一个提交分开，之后没有合并。main 侧前进了两次，topic 侧前进了三次，两个数应为 2 和 3。\n\n```bash\ngit rev-list --left-right --count main...topic\ngit log --left-right --oneline main...topic\n```\n\n第二条命令直接展示对应的提交。三个点表示两边独有的提交集合，不能随手改成两个点。\n\n[git rev-list 文档](https://git-scm.com/docs/git-rev-list)",
+    "comment": "如果本地没有刷新远端引用，这里看到的也只是本地现有的提交关系。"
+  },
+  {
+    "key": "compose",
+    "author": "芥末",
+    "title": "服务容器已经运行，应用为什么还连不上？",
+    "description": "把“已启动”和“能接收请求”分开检查。几行 Compose 配置说明依赖等待的边界。",
+    "tags": [
+      "容器",
+      "Compose",
+      "排错"
+    ],
+    "body": "# 先判断就绪条件\n\n在 Docker Compose 里，短格式 depends_on 只保证启动顺序。数据库容器处于运行状态时，服务可能仍在初始化。\n\n## 依赖方的配置片段\n\n```yaml\ndepends_on:\n  db:\n    condition: service_healthy\n```\n\n要让这个条件有意义，还需为 db 定义能反映服务就绪状态的 healthcheck。这里只检查启动次序，应用运行中仍要自行处理断连。\n\n[Compose 启动顺序](https://docs.docker.com/compose/how-tos/startup-order/)",
+    "comment": "健康检查里最好使用和业务相符的连接方式。"
+  },
+  {
+    "key": "grep",
+    "author": "周野",
+    "title": "匹配一个点号，grep 多查出了一行",
+    "description": "用两行文本对照正则和固定字符串。输入没变，差异来自点号的含义。",
+    "tags": [
+      "Linux",
+      "命令行",
+      "实验"
+    ],
+    "cover": "tmp/covers/shell.png",
+    "body": "# 同样的输入\n\ngrep 默认把模式当作正则表达式，a.b 中的点号能匹配任意单个字符，所以 axb 也会命中。要按字面搜索可以使用 grep -F。\n\n## 从标准输入复现\n\n```bash\nprintf 'a.b\\naxb\\n' | grep 'a.b'\nprintf 'a.b\\naxb\\n' | grep -F 'a.b'\n```\n\n第一条应返回两行，第二条只保留 a.b。图里的 app.log 也只包含这两行。\n\n[grep 参数手册](https://man7.org/linux/man-pages/man1/grep.1.html)",
+    "comment": "定位带点号的主机名时，固定字符串模式也很有用。"
+  },
+  {
+    "key": "race",
+    "author": "阿圆",
+    "title": "并发测试没报错，可以放心了吗？",
+    "description": "从一个没有触发的分支说起，聊聊 Go 竞争检测器能够覆盖的范围。",
+    "tags": [
+      "Go",
+      "测试"
+    ],
+    "body": "# 一次检查的范围\n\nGo 的竞争检测器只能发现实际运行路径上出现的数据竞争。即使测试通过，也无法据此证明所有调用顺序都安全。\n\n## 检查办法\n\n```bash\ngo test -race -count=1 ./...\n```\n\n在受信任的本地项目里先检查并发读写是否都被用例执行，再考虑增加并行度和真实负载。运行测试会执行该项目代码。\n\n[Go 竞争检测器说明](https://go.dev/doc/articles/race_detector)",
+    "comment": "我会先看触发条件有没有覆盖到。"
+  },
+  {
+    "key": "tree",
+    "author": "徐川",
+    "title": "在任意子目录里找到仓库根目录",
+    "description": "让脚本从当前工作树读取路径，不必猜测目录层级。",
+    "tags": [
+      "Git",
+      "脚本"
+    ],
+    "body": "# 工作树位置\n\n在 Git 工作树的子目录里执行 git rev-parse --show-toplevel，会打印当前工作树的顶层路径。脚本可先检查退出状态，再使用这一结果。\n\n```bash\ngit rev-parse --show-toplevel\ngit rev-parse --show-prefix\n```\n\n第二条给出当前目录相对工作树根目录的前缀。这里假设当前目录位于普通工作树中。\n\n[git rev-parse 文档](https://git-scm.com/docs/git-rev-parse)",
+    "comment": "多个工作树共用一个仓库时也要分清当前所在目录。"
+  },
+  {
+    "key": "isolation",
+    "author": "林间",
+    "title": "同一个事务，两次查询结果为什么不同？",
+    "description": "用两次 SELECT 观察语句快照。先确认隔离级别，再解释中间发生的提交。",
+    "tags": [
+      "数据库",
+      "PostgreSQL"
+    ],
+    "body": "# 适用条件\n\nPostgreSQL 16 采用 READ COMMITTED 隔离级别时，普通 SELECT 按语句取得快照。两次 SELECT 之间若有另一事务提交更新，两次查询可能看到不同的结果。\n\n## 先只读确认\n\n```sql\nSHOW transaction_isolation;\n```\n\n记录每次语句的开始时刻和另一个事务的提交时刻。更高隔离级别的行为需要单独核对。\n\n[PostgreSQL 事务隔离](https://www.postgresql.org/docs/16/transaction-iso.html)",
+    "comment": "时间轴画出来之后，两次读取就不容易混淆了。"
+  },
+  {
+    "key": "log",
+    "author": "周野",
+    "title": "日志轮转后终端还停在旧文件",
+    "description": "同一路径的文件被替换后，跟随描述符和跟随文件名会看到不同内容。",
+    "tags": [
+      "Linux",
+      "排错"
+    ],
+    "body": "# GNU tail 的跟随方式\n\nGNU tail 默认的 tail -f 跟随已打开的文件描述符。如果轮转时旧文件被重命名并创建了同名新文件，可以用 tail -F 按文件名跟随并重试。\n\n```bash\ntail -F ./app.log\n```\n\n这里讨论的是替换文件的轮转方式。若日志工具在原文件上直接截断，先核对轮转策略。\n\n[GNU tail 选项](https://www.gnu.org/software/coreutils/manual/html_node/tail-invocation.html)",
+    "comment": "判断是否发生文件替换时，也可以对照轮转前后的文件编号。"
+  }
+]

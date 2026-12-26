@@ -1,0 +1,32 @@
+{
+  "start": {
+    "at": "2026-12-26T13:26:11.8407189Z",
+    "completed_floor": 1020000,
+    "index_stats": {
+      "docs": {
+        "count": 1025000
+      },
+      "indexing": {
+        "index_total": 1025500
+      },
+      "merges": {
+        "current": 2
+      }
+    }
+  },
+  "end": {
+    "at": "2026-12-26T13:26:20.4049189Z",
+    "completed_floor": 1030000,
+    "index_stats": {
+      "docs": {
+        "count": 1031000
+      },
+      "indexing": {
+        "index_total": 1031500
+      },
+      "merges": {
+        "current": 1
+      }
+    }
+  }
+}

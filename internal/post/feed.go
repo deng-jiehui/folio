@@ -2,7 +2,10 @@ package post
 
 import (
 	"context"
+	"encoding/json"
+	"errors"
 	"fmt"
+	"math"
 	"time"
 
 	"github.com/jmoiron/sqlx"
@@ -22,7 +25,7 @@ func (p FeedPosition) IsZero() bool {
 	return p.ID == (idgen.ID{})
 }
 
-const publicPositionsQuery = "SELECT id, published_at FROM posts WHERE deleted_at IS NULL AND visibility = 'public'"
+const publicPositionsQuery = "SELECT id, published_at FROM posts WHERE deleted_at IS NULL AND hidden_at IS NULL AND visibility = 'public'"
 
 // ListPublicPositions 返回已发布且公开的笔记中，排在 after 之后的最多 limit 篇的位置，以及后面是否还有。
 // 查询走索引 (deleted_at, visibility, published_at, id) 的范围扫描。
@@ -54,13 +57,13 @@ func (s *Service) listPositions(ctx context.Context, query string, args []any, a
 	return rows, false, nil
 }
 
-// PublicPosts 批量读取笔记，只返回已发布且公开的；其余（不存在、已删除、私密）不在结果中。
+// PublicPosts 批量读取笔记，只返回已发布且公开的；其余（不存在、已删除、私密、管理员下架）不在结果中。
 func (s *Service) PublicPosts(ctx context.Context, ids []idgen.ID) (map[idgen.ID]*Post, error) {
 	if len(ids) == 0 {
 		return map[idgen.ID]*Post{}, nil
 	}
 	query, args, err := sqlx.In("SELECT "+postColumns+
-		" FROM posts WHERE id IN (?) AND deleted_at IS NULL AND visibility = 'public'", ids)
+		" FROM posts WHERE id IN (?) AND deleted_at IS NULL AND hidden_at IS NULL AND visibility = 'public'", ids)
 	if err != nil {
 		return nil, fmt.Errorf("build posts query: %w", err)
 	}
@@ -74,6 +77,22 @@ func (s *Service) PublicPosts(ctx context.Context, ids []idgen.ID) (map[idgen.ID
 		posts[rows[i].ID] = &rows[i]
 	}
 	return posts, nil
+}
+
+// IndexState 在一次查询中取到当前发布版本和访问状态，撤回时不传递任何正文。
+// UUID 永不复用，彻底删除的主键用最高版本阻止迟到的旧任务重新写回。
+func (s *Service) IndexState(ctx context.Context, id idgen.ID) (*Post, uint64, error) {
+	p, err := getPost(ctx, s.db, "SELECT "+postColumns+" FROM posts WHERE id=?", id)
+	if errors.Is(err, ErrPostNotFound) {
+		return nil, math.MaxInt64, nil
+	}
+	if err != nil {
+		return nil, 0, err
+	}
+	if !p.public() {
+		return nil, p.Revision, nil
+	}
+	return p, p.Revision, nil
 }
 
 // AuthorPosts 返回作者已发布的公开和私密笔记，按创建时间和 ID 倒序。
@@ -128,6 +147,28 @@ func (s *Service) AuthorDrafts(ctx context.Context, author uint64, before time.T
 		return nil, fmt.Errorf("query drafts of author %d: %w", author, err)
 	}
 	return rows, nil
+}
+
+// VisibleTags 按原排名返回仍属于至少一篇公开帖的标签，不信任 Redis 聚合的可见性。
+// 一次查询核对有限的候选；精确匹配 JSON 字符串，大小写不混用。
+func (s *Service) VisibleTags(ctx context.Context, tags []string) ([]string, error) {
+	available := []string{}
+	if len(tags) == 0 {
+		return available, nil
+	}
+	raw, err := json.Marshal(tags)
+	if err != nil {
+		return nil, err
+	}
+	const q = `SELECT candidate.name FROM
+		JSON_TABLE(?, '$[*]' COLUMNS (pos FOR ORDINALITY, name VARCHAR(80) PATH '$')) AS candidate
+		WHERE EXISTS(SELECT 1 FROM posts p WHERE p.deleted_at IS NULL AND p.hidden_at IS NULL
+			AND p.visibility='public' AND JSON_CONTAINS(p.tags,JSON_QUOTE(candidate.name)))
+		ORDER BY candidate.pos`
+	if err := s.db.SelectContext(ctx, &available, q, string(raw)); err != nil {
+		return nil, fmt.Errorf("recheck public tags: %w", err)
+	}
+	return available, nil
 }
 
 // FavoritePost 包含收藏列表用的笔记和收藏时间。

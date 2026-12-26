@@ -1,0 +1,20 @@
+{
+  "stage": "enqueue",
+  "at": "2026-12-26T08:44:51.680Z",
+  "key": "Lab25c45556b6",
+  "pending": 12,
+  "moderatorsAfter": 0,
+  "visible": [
+    "01a2b186-2868-7661-abd0-4c6e6e457b8a",
+    "01a2b186-28f1-7a6d-9cf1-6b6bb4df4cc2",
+    "01a2b186-2979-778f-b3c6-a2f38c36c0d1",
+    "01a2b186-2a04-7d44-9fd9-2db742baa338",
+    "01a2b186-2a8e-7a72-94cb-9bfa3391ede1",
+    "01a2b186-2b17-7f06-82ed-ea90373bbd2b"
+  ],
+  "excluded": [
+    "01a2b186-263d-7752-b8e0-8efbf62ed1b8",
+    "01a2b186-26f8-7d6d-849e-0dcc2b165b18",
+    "01a2b186-27af-728b-81a8-45681d3615d5"
+  ]
+}

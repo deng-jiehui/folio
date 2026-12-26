@@ -11,11 +11,12 @@ import (
 	"github.com/elastic/go-elasticsearch/v8/esapi"
 
 	"folio/internal/esutil"
+	"folio/internal/semantic"
 )
 
 // indexName 是笔记索引的名字。
 const (
-	indexName = "folio_posts_v2"
+	indexName = "folio_posts_v3"
 	readIndex = "folio_posts_read"
 )
 
@@ -32,6 +33,9 @@ var mapping = map[string]any{
 		"properties": map[string]any{
 			"post_id":       map[string]any{"type": "keyword"},
 			"revision":      map[string]any{"type": "long"},
+			"visible":       map[string]any{"type": "boolean"},
+			"blocks":        map[string]any{"type": "object", "enabled": false},
+			"embedding":     map[string]any{"type": "dense_vector", "dims": semantic.Dims, "index": true, "similarity": "cosine"},
 			"author_id":     map[string]any{"type": "long"},
 			"title":         map[string]any{"type": "text", "analyzer": "ik_max_word", "search_analyzer": "ik_smart"},
 			"description":   map[string]any{"type": "text", "analyzer": "ik_max_word", "search_analyzer": "ik_smart"},
@@ -48,7 +52,7 @@ func EnsureIndex(ctx context.Context, es *elasticsearch.Client) (bool, error) {
 	return esutil.EnsureIndex(ctx, es, indexName, mapping)
 }
 
-// PrepareIndex 回灌尚未启用的索引。若回灌中断，从头重建未发布的索引。
+// PrepareIndex 重试时通过版本控制重复写入，避免删除其他 worker 正在回填的索引。
 func (ix *Indexer) PrepareIndex(ctx context.Context) error {
 	res, err := (esapi.IndicesExistsAliasRequest{Index: []string{indexName}, Name: []string{readIndex}}).Do(ctx, ix.es)
 	if err != nil {
@@ -61,14 +65,6 @@ func (ix *Indexer) PrepareIndex(ctx context.Context) error {
 	case http.StatusNotFound:
 	default:
 		return fmt.Errorf("check Folio search alias: %s", res.Status())
-	}
-	res, err = (esapi.IndicesDeleteRequest{Index: []string{indexName}}).Do(ctx, ix.es)
-	if err != nil {
-		return fmt.Errorf("remove unfinished Folio search index: %w", err)
-	}
-	_ = res.Body.Close()
-	if res.IsError() && res.StatusCode != http.StatusNotFound {
-		return fmt.Errorf("remove unfinished Folio search index: %s", res.Status())
 	}
 	if _, err := EnsureIndex(ctx, ix.es); err != nil {
 		return err
@@ -83,5 +79,13 @@ func activateIndex(ctx context.Context, es *elasticsearch.Client) error {
 	if err := esutil.Do(ctx, es, esapi.IndicesRefreshRequest{Index: []string{indexName}}, nil); err != nil {
 		return err
 	}
-	return esutil.Do(ctx, es, esapi.IndicesPutAliasRequest{Index: []string{indexName}, Name: readIndex}, nil)
+	// 原子切换读别名，旧物理索引留给回滚；撤回标记无正文，也不参加公开检索。
+	body, err := esutil.JSONBody(map[string]any{"actions": []any{
+		map[string]any{"remove": map[string]any{"index": "folio_posts_v*", "alias": readIndex, "must_exist": false}},
+		map[string]any{"add": map[string]any{"index": indexName, "alias": readIndex, "filter": map[string]any{"term": map[string]bool{"visible": true}}}},
+	}})
+	if err != nil {
+		return err
+	}
+	return esutil.Do(ctx, es, esapi.IndicesUpdateAliasesRequest{Body: body}, nil)
 }

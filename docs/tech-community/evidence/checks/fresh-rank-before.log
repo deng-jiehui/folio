@@ -1,0 +1,6 @@
+=== RUN   TestReadOnlyRank
+    measurement_lab_test.go:62: 题集名无效
+--- FAIL: TestReadOnlyRank (0.00s)
+FAIL
+FAIL	folio/internal/answer	0.248s
+FAIL

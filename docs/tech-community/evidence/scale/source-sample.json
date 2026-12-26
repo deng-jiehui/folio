@@ -1,0 +1,159 @@
+{
+  "totals": {
+    "questions": 2500,
+    "answers": 2953,
+    "text_bytes": 6689485
+  },
+  "samples": [
+    {
+      "shard": 1,
+      "questions": 100,
+      "answers": 141,
+      "text_bytes": 204587
+    },
+    {
+      "shard": 2,
+      "questions": 100,
+      "answers": 126,
+      "text_bytes": 200560
+    },
+    {
+      "shard": 3,
+      "questions": 100,
+      "answers": 163,
+      "text_bytes": 224977
+    },
+    {
+      "shard": 4,
+      "questions": 100,
+      "answers": 171,
+      "text_bytes": 279693
+    },
+    {
+      "shard": 5,
+      "questions": 100,
+      "answers": 129,
+      "text_bytes": 250454
+    },
+    {
+      "shard": 6,
+      "questions": 100,
+      "answers": 182,
+      "text_bytes": 713229
+    },
+    {
+      "shard": 7,
+      "questions": 100,
+      "answers": 147,
+      "text_bytes": 233039
+    },
+    {
+      "shard": 8,
+      "questions": 100,
+      "answers": 64,
+      "text_bytes": 213693
+    },
+    {
+      "shard": 9,
+      "questions": 100,
+      "answers": 71,
+      "text_bytes": 226054
+    },
+    {
+      "shard": 10,
+      "questions": 100,
+      "answers": 50,
+      "text_bytes": 211956
+    },
+    {
+      "shard": 11,
+      "questions": 100,
+      "answers": 245,
+      "text_bytes": 411341
+    },
+    {
+      "shard": 12,
+      "questions": 100,
+      "answers": 139,
+      "text_bytes": 192195
+    },
+    {
+      "shard": 13,
+      "questions": 100,
+      "answers": 124,
+      "text_bytes": 204223
+    },
+    {
+      "shard": 14,
+      "questions": 100,
+      "answers": 160,
+      "text_bytes": 248591
+    },
+    {
+      "shard": 15,
+      "questions": 100,
+      "answers": 58,
+      "text_bytes": 260813
+    },
+    {
+      "shard": 16,
+      "questions": 100,
+      "answers": 152,
+      "text_bytes": 220154
+    },
+    {
+      "shard": 17,
+      "questions": 100,
+      "answers": 209,
+      "text_bytes": 236707
+    },
+    {
+      "shard": 18,
+      "questions": 100,
+      "answers": 73,
+      "text_bytes": 279993
+    },
+    {
+      "shard": 19,
+      "questions": 100,
+      "answers": 80,
+      "text_bytes": 384966
+    },
+    {
+      "shard": 20,
+      "questions": 100,
+      "answers": 80,
+      "text_bytes": 299998
+    },
+    {
+      "shard": 21,
+      "questions": 100,
+      "answers": 72,
+      "text_bytes": 210623
+    },
+    {
+      "shard": 22,
+      "questions": 100,
+      "answers": 67,
+      "text_bytes": 232605
+    },
+    {
+      "shard": 23,
+      "questions": 100,
+      "answers": 106,
+      "text_bytes": 225553
+    },
+    {
+      "shard": 24,
+      "questions": 100,
+      "answers": 70,
+      "text_bytes": 246397
+    },
+    {
+      "shard": 25,
+      "questions": 100,
+      "answers": 74,
+      "text_bytes": 277084
+    }
+  ]
+}

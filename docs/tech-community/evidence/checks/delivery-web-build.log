@@ -1,0 +1,26 @@
+added 72 packages in 7s
+npm warn allow-scripts 1 package has install scripts not yet covered by allowScripts:
+npm warn allow-scripts   esbuild@0.28.2 (postinstall: node install.js)
+npm warn allow-scripts
+npm warn allow-scripts Run `npm approve-scripts --allow-scripts-pending` to review, or `npm approve-scripts <pkg>` to allow.
+
+> xiaonianshu@1.0.0 build
+> vue-tsc --noEmit && vite build
+
+vite v7.3.8 building client environment for production...
+transforming...
+✓ 1879 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                                             0.74 kB │ gzip:  0.48 kB
+dist/assets/index-DGRqF6VP.css                                             34.06 kB │ gzip:  9.28 kB
+dist/assets/shield-off-CeVhzqzr.js                                          0.40 kB │ gzip:  0.28 kB
+dist/assets/FollowButton.vue_vue_type_script_setup_true_lang-Bv5_jD6l.js    1.05 kB │ gzip:  0.66 kB
+dist/assets/PromptDialog.vue_vue_type_script_setup_true_lang-DUJljxcW.js    1.47 kB │ gzip:  0.89 kB
+dist/assets/AdminView-B-ewR-c1.js                                           2.93 kB │ gzip:  1.62 kB
+dist/assets/ProfileView-DGBxmGpY.js                                         5.65 kB │ gzip:  2.74 kB
+dist/assets/PostView-CYh0kuTL.js                                           10.81 kB │ gzip:  4.93 kB
+dist/assets/EditorView-Bhe5uPBc.js                                         13.52 kB │ gzip:  6.10 kB
+dist/assets/index-DKzrAy4q.js                                             149.69 kB │ gzip: 58.05 kB
+dist/assets/MarkdownText.vue_vue_type_script_setup_true_lang-DSo7xssw.js  221.06 kB │ gzip: 86.32 kB
+✓ built in 2.75s

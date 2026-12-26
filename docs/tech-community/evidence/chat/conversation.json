@@ -1,0 +1,246 @@
+{
+  "at": "2026-12-26T12:00:30.554Z",
+  "browser": "159.0.8154.113",
+  "cases": [
+    {
+      "width": 1440,
+      "questions": [
+        {
+          "question": "go语言有什么特点",
+          "follow_up": "",
+          "tag": "",
+          "prior": false
+        },
+        {
+          "question": "go语言有什么特点",
+          "follow_up": "针对你刚才说的并发，给一个最小可运行的 Go 例子，代码里用 channel。",
+          "tag": "",
+          "prior": true
+        },
+        {
+          "question": "go语言有什么特点",
+          "follow_up": "把上面的例子改成带超时的版本，解释改了哪里。",
+          "tag": "",
+          "prior": true
+        }
+      ],
+      "problems": [],
+      "turns": [
+        {
+          "prompt": "go语言有什么特点",
+          "visibleMS": 909,
+          "elapsedMS": 4138,
+          "response": {
+            "n": 16,
+            "code": "ok",
+            "mode": "chat",
+            "timings": {
+              "retrieval_ms": 84.876,
+              "rerank_ms": 0.551,
+              "verification_ms": 200.069,
+              "model_ms": 3782.071,
+              "total_ms": 4069.636,
+              "first_ms": 808.186,
+              "shared_candidates": true,
+              "vector": true,
+              "searches": 1,
+              "model_calls": 1,
+              "prompt_tokens": 293,
+              "completion_tokens": 364
+            },
+            "continued": true
+          },
+          "text": "Go 是一种由 Google 开发的静态类型、编译型语言，强调简洁性和可维护性。它适合构建网络服务、微服务、命令行工具和需要高并发处理的系统。其设计目标是让开发者快速上手，同时支持大规模项目的长期维护。\n\n语法与类型：Go 语法简洁，变量声明和类型推断清晰，支持基本类型如 int、string 和 bool，也提供 slice、map 等内置集合类型。例如，声明一个整型变量 age := 25 会自动推断类型。\n\n并发：通过 goroutine 和 channel 实现轻量级并发，goroutine 可以像函数一样被启动，channel 用于安全地传递数据。例如，多个 goroutine 可以同时读取数据库记录，通过 channel 通知主程序完成。\n\n标准库：内置丰富的网络、文件、加密和 JSON 处理功能，如 net/http 用于 HTTP 服务，encoding/json 用于序列化数据，无需额外依赖。\n\n工具链：提供 go build、go run、go mod 等命令行工具，支持模块化管理依赖，编译速度快，且能自动处理版本冲突。\n\n日常开发中，比如写一个天气查询服务，可使用 net/http 获取天气数据，用 goroutine 并发请求多个城市，通过 channel 收集结果，再用 encoding/json 返回给前端。整个流程无需外部库，依赖清晰，易于调试和扩展。\n\nGo 并发任务使用无缓冲通道时，接收方若提前退出，发送者可能一直在等。让发送操作和 ctx.Done() 一起进入 select，调用方取消后，发送者可以从取消分支退出。[1]",
+          "links": [
+            "/post/01a2b125-7dce-7cde-a6ce-a75817639e9d?revision=1#L3"
+          ]
+        },
+        {
+          "prompt": "针对你刚才说的并发，给一个最小可运行的 Go 例子，代码里用 channel。",
+          "visibleMS": 945,
+          "elapsedMS": 1653,
+          "response": {
+            "n": 8,
+            "code": "ok",
+            "mode": "chat",
+            "timings": {
+              "retrieval_ms": 72.61,
+              "rerank_ms": 1.049,
+              "verification_ms": 70.64000000000001,
+              "model_ms": 1453.2230000000002,
+              "total_ms": 1598.094,
+              "first_ms": 873.858,
+              "shared_candidates": false,
+              "vector": true,
+              "searches": 2,
+              "model_calls": 1,
+              "prompt_tokens": 644,
+              "completion_tokens": 133
+            },
+            "continued": true
+          },
+          "text": "针对你刚才说的并发，给一个最小可运行的 Go 例子，代码里用 channel。\ngo\n复制\npackage main\n\nimport \"fmt\"\n\nfunc main() {\n    ch := make(chan string, 1)\n    go func() {\n        fmt.Println(\"后台任务开始执行...\")\n        ch <- \"任务完成\"\n    }()\n    result := <-ch\n    fmt.Println(\"主程序收到结果:\", result)\n}\n\n\n关键步骤是使用 make(chan string, 1) 创建一个容量为 1 的通道，启动一个 goroutine 将结果通过通道发送，主程序通过 <-ch 接收并打印。输出为：\n后台任务开始执行...\n主程序收到结果: 任务完成",
+          "links": [],
+          "code": [
+            "package main\n\nimport \"fmt\"\n\nfunc main() {\n    ch := make(chan string, 1)\n    go func() {\n        fmt.Println(\"后台任务开始执行...\")\n        ch <- \"任务完成\"\n    }()\n    result := <-ch\n    fmt.Println(\"主程序收到结果:\", result)\n}\n"
+          ]
+        },
+        {
+          "prompt": "把上面的例子改成带超时的版本，解释改了哪里。",
+          "visibleMS": 1535,
+          "elapsedMS": 2166,
+          "response": {
+            "n": 6,
+            "code": "ok",
+            "mode": "chat",
+            "timings": {
+              "retrieval_ms": 151.658,
+              "rerank_ms": 2.033,
+              "verification_ms": 40.307,
+              "model_ms": 1908.9360000000001,
+              "total_ms": 2104.081,
+              "first_ms": 1468.446,
+              "shared_candidates": false,
+              "vector": true,
+              "searches": 2,
+              "model_calls": 1,
+              "prompt_tokens": 624,
+              "completion_tokens": 173
+            },
+            "continued": true
+          },
+          "text": "把上面的例子改成带超时的版本，解释改了哪里。\ngo\n复制\npackage main\n\nimport (\n    \"fmt\"\n    \"time\"\n)\n\nfunc main() {\n    ch := make(chan string, 1)\n    timeout := time.After(2 * time.Second)\n\n    go func() {\n        time.Sleep(3 * time.Second)\n        ch <- \"任务完成\"\n    }()\n\n    select {\n    case result := <-ch:\n        fmt.Println(\"主程序收到结果:\", result)\n    case <-timeout:\n        fmt.Println(\"任务超时，未在 2 秒内完成\")\n    }\n}\n\n\n改了 select 语句，将通道接收和超时定时器并列竞争，当任务在 2 秒内完成时接收结果，否则进入超时分支。延迟超过等待时长会触发超时提示，主程序不会阻塞等待。",
+          "links": [],
+          "code": [
+            "package main\n\nimport (\n    \"fmt\"\n    \"time\"\n)\n\nfunc main() {\n    ch := make(chan string, 1)\n    timeout := time.After(2 * time.Second)\n\n    go func() {\n        time.Sleep(3 * time.Second)\n        ch <- \"任务完成\"\n    }()\n\n    select {\n    case result := <-ch:\n        fmt.Println(\"主程序收到结果:\", result)\n    case <-timeout:\n        fmt.Println(\"任务超时，未在 2 秒内完成\")\n    }\n}\n"
+          ]
+        }
+      ],
+      "source": {
+        "title": "Go 并发里，接收方提前退出怎么办？",
+        "anchor": "#L3",
+        "passage": "Go 并发任务使用无缓冲通道时，接收方若提前退出，发送者可能一直在等。让发送操作和 ctx.Done() 一起进入 select，调用方取消后，发送者可以从取消分支退出。"
+      }
+    },
+    {
+      "width": 390,
+      "questions": [
+        {
+          "question": "go语言有什么特点",
+          "follow_up": "",
+          "tag": "",
+          "prior": false
+        },
+        {
+          "question": "go语言有什么特点",
+          "follow_up": "针对你刚才说的并发，给一个最小可运行的 Go 例子，代码里用 channel。",
+          "tag": "",
+          "prior": true
+        },
+        {
+          "question": "go语言有什么特点",
+          "follow_up": "把上面的例子改成带超时的版本，解释改了哪里。",
+          "tag": "",
+          "prior": true
+        }
+      ],
+      "problems": [],
+      "turns": [
+        {
+          "prompt": "go语言有什么特点",
+          "visibleMS": 816,
+          "elapsedMS": 4046,
+          "response": {
+            "n": 16,
+            "code": "ok",
+            "mode": "chat",
+            "timings": {
+              "retrieval_ms": 39.135,
+              "rerank_ms": 0.528,
+              "verification_ms": 86.32600000000001,
+              "model_ms": 3879.059,
+              "total_ms": 4007.109,
+              "first_ms": 739.758,
+              "shared_candidates": true,
+              "vector": true,
+              "searches": 1,
+              "model_calls": 1,
+              "prompt_tokens": 293,
+              "completion_tokens": 364
+            },
+            "continued": true
+          },
+          "text": "Go 是一种由 Google 开发的静态类型、编译型语言，强调简洁性和可维护性。它适合构建网络服务、微服务、命令行工具和需要高并发处理的系统。其设计目标是让开发者快速上手，同时支持大规模项目的长期维护。\n\n语法与类型：Go 语法简洁，变量声明和类型推断清晰，支持基本类型如 int、string 和 bool，也提供 slice、map 等内置集合类型。例如，声明一个整型变量 age := 25 会自动推断类型。\n\n并发：通过 goroutine 和 channel 实现轻量级并发，goroutine 可以像函数一样被启动，channel 用于安全地传递数据。例如，多个 goroutine 可以同时读取数据库记录，通过 channel 通知主程序完成。\n\n标准库：内置丰富的网络、文件、加密和 JSON 处理功能，如 net/http 用于 HTTP 服务，encoding/json 用于序列化数据，无需额外依赖。\n\n工具链：提供 go build、go run、go mod 等命令行工具，支持模块化管理依赖，编译速度快，且能自动处理版本冲突。\n\n日常开发中，比如写一个天气查询服务，可使用 net/http 获取天气数据，用 goroutine 并发请求多个城市，通过 channel 收集结果，再用 encoding/json 返回给前端。整个流程无需外部库，依赖清晰，易于调试和扩展。\n\nGo 并发任务使用无缓冲通道时，接收方若提前退出，发送者可能一直在等。让发送操作和 ctx.Done() 一起进入 select，调用方取消后，发送者可以从取消分支退出。[1]",
+          "links": [
+            "/post/01a2b125-7dce-7cde-a6ce-a75817639e9d?revision=1#L3"
+          ]
+        },
+        {
+          "prompt": "针对你刚才说的并发，给一个最小可运行的 Go 例子，代码里用 channel。",
+          "visibleMS": 924,
+          "elapsedMS": 1620,
+          "response": {
+            "n": 8,
+            "code": "ok",
+            "mode": "chat",
+            "timings": {
+              "retrieval_ms": 68.758,
+              "rerank_ms": 0.507,
+              "verification_ms": 31.165,
+              "model_ms": 1481.547,
+              "total_ms": 1583.116,
+              "first_ms": 870.024,
+              "shared_candidates": false,
+              "vector": true,
+              "searches": 2,
+              "model_calls": 1,
+              "prompt_tokens": 644,
+              "completion_tokens": 133
+            },
+            "continued": true
+          },
+          "text": "针对你刚才说的并发，给一个最小可运行的 Go 例子，代码里用 channel。\ngo\n复制\npackage main\n\nimport \"fmt\"\n\nfunc main() {\n    ch := make(chan string, 1)\n    go func() {\n        fmt.Println(\"后台任务开始执行...\")\n        ch <- \"任务完成\"\n    }()\n    result := <-ch\n    fmt.Println(\"主程序收到结果:\", result)\n}\n\n\n关键步骤是使用 make(chan string, 1) 创建一个容量为 1 的通道，启动一个 goroutine 将结果通过通道发送，主程序通过 <-ch 接收并打印。输出为：\n后台任务开始执行...\n主程序收到结果: 任务完成",
+          "links": [],
+          "code": [
+            "package main\n\nimport \"fmt\"\n\nfunc main() {\n    ch := make(chan string, 1)\n    go func() {\n        fmt.Println(\"后台任务开始执行...\")\n        ch <- \"任务完成\"\n    }()\n    result := <-ch\n    fmt.Println(\"主程序收到结果:\", result)\n}\n"
+          ]
+        },
+        {
+          "prompt": "把上面的例子改成带超时的版本，解释改了哪里。",
+          "visibleMS": 1418,
+          "elapsedMS": 2056,
+          "response": {
+            "n": 6,
+            "code": "ok",
+            "mode": "chat",
+            "timings": {
+              "retrieval_ms": 58.76,
+              "rerank_ms": 0.578,
+              "verification_ms": 32.83,
+              "model_ms": 1932.098,
+              "total_ms": 2024.762,
+              "first_ms": 1382.573,
+              "shared_candidates": false,
+              "vector": true,
+              "searches": 2,
+              "model_calls": 1,
+              "prompt_tokens": 624,
+              "completion_tokens": 173
+            },
+            "continued": true
+          },
+          "text": "把上面的例子改成带超时的版本，解释改了哪里。\ngo\n复制\npackage main\n\nimport (\n    \"fmt\"\n    \"time\"\n)\n\nfunc main() {\n    ch := make(chan string, 1)\n    timeout := time.After(2 * time.Second)\n\n    go func() {\n        time.Sleep(3 * time.Second)\n        ch <- \"任务完成\"\n    }()\n\n    select {\n    case result := <-ch:\n        fmt.Println(\"主程序收到结果:\", result)\n    case <-timeout:\n        fmt.Println(\"任务超时，未在 2 秒内完成\")\n    }\n}\n\n\n改了 select 语句，将通道接收和超时定时器并列竞争，当任务在 2 秒内完成时接收结果，否则进入超时分支。延迟超过等待时长会触发超时提示，主程序不会阻塞等待。",
+          "links": [],
+          "code": [
+            "package main\n\nimport (\n    \"fmt\"\n    \"time\"\n)\n\nfunc main() {\n    ch := make(chan string, 1)\n    timeout := time.After(2 * time.Second)\n\n    go func() {\n        time.Sleep(3 * time.Second)\n        ch <- \"任务完成\"\n    }()\n\n    select {\n    case result := <-ch:\n        fmt.Println(\"主程序收到结果:\", result)\n    case <-timeout:\n        fmt.Println(\"任务超时，未在 2 秒内完成\")\n    }\n}\n"
+          ]
+        }
+      ],
+      "source": {
+        "title": "Go 并发里，接收方提前退出怎么办？",
+        "anchor": "#L3",
+        "passage": "Go 并发任务使用无缓冲通道时，接收方若提前退出，发送者可能一直在等。让发送操作和 ctx.Done() 一起进入 select，调用方取消后，发送者可以从取消分支退出。"
+      }
+    }
+  ]
+}

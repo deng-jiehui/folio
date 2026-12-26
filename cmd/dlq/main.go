@@ -7,6 +7,7 @@ import (
 	"errors"
 	"flag"
 	"fmt"
+	"folio/internal/safelog"
 	"log/slog"
 	"os"
 	"time"
@@ -20,6 +21,7 @@ import (
 )
 
 func main() {
+	slog.SetDefault(safelog.New(os.Stdout))
 	path := flag.String("config", "configs/folio.yaml", "配置文件路径")
 	partition := flag.Int64("partition", 0, "死信分区")
 	offset := flag.Int64("offset", -1, "死信位点")
@@ -48,7 +50,12 @@ func run(path string, partition int32, offset int64, apply bool, file string) er
 		return err
 	}
 	if !apply && file == "" {
-		return json.NewEncoder(os.Stdout).Encode(d)
+		// 死信和原始载荷留在受限主题中。终端只显示诊断所需的定位字段。
+		_, decodeErr := messaging.Decode(d.Value)
+		return json.NewEncoder(os.Stdout).Encode(map[string]any{
+			"group": d.Group, "topic": d.Topic, "partition": d.Partition, "offset": d.Offset,
+			"failed_at": d.FailedAt, "bytes": len(d.Value), "decodable": decodeErr == nil,
+		})
 	}
 	msg, err := messaging.Decode(d.Value)
 	if file != "" {
@@ -73,7 +80,9 @@ func run(path string, partition int32, offset int64, apply bool, file string) er
 		return fmt.Errorf("unsupported message type %q", msg.Type)
 	}
 	if !apply {
-		return json.NewEncoder(os.Stdout).Encode(msg)
+		return json.NewEncoder(os.Stdout).Encode(map[string]any{
+			"id": msg.ID, "type": msg.Type, "aggregate_id": msg.AggregateID,
+		})
 	}
 	deps, err := infra.Open(cfg)
 	if err != nil {

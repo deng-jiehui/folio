@@ -1,7 +1,9 @@
 package post
 
 import (
+	"context"
 	"errors"
+	"sync/atomic"
 	"testing"
 	"testing/synctest"
 
@@ -27,8 +29,15 @@ func TestDetailWaiters(t *testing.T) {
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			synctest.Test(t, func(t *testing.T) {
-				// 先登记一个未完成的调用。等待者没有数据库连接，必须在查笔记之前加入。
-				h := &Handler{}
+				// 并发等待者复用详情，但必须独立确认公开状态。用只读校验器代替真实主库。
+				var checks atomic.Int32
+				h := &Handler{verifyPublic: func(_ context.Context, d *DetailSnapshot) (bool, error) {
+					if d != public {
+						t.Errorf("校验了错误的快照")
+					}
+					checks.Add(1)
+					return true, nil
+				}}
 				_, err, shared := h.flight.Do(DetailCacheKey(id), func() (any, error) {
 					for _, viewer := range []uint64{0, 2} {
 						go func() {
@@ -45,6 +54,14 @@ func TestDetailWaiters(t *testing.T) {
 					synctest.Wait()
 					return tc.read, tc.err
 				})
+				synctest.Wait()
+				var want int32
+				if tc.read.public != nil {
+					want = 2
+				}
+				if checks.Load() != want {
+					t.Errorf("公开版本校验 %d 次，期望 %d 次", checks.Load(), want)
+				}
 				if !errors.Is(err, tc.err) || !shared {
 					t.Fatalf("未合并并发请求：%v", err)
 				}

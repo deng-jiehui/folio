@@ -1,0 +1,12 @@
+{
+  "measured": "2026-12-26T09:37:36.8365515Z",
+  "application": "e7f10271353427b4529e73dae5d9f5caa5acc213664105fde1d71e7437d8a4ad",
+  "api": "34c22c2597af9fa73fadfcba3349697a9835dbbd3c23db72806fb46c491091f4",
+  "webIndex": "0c318b56a03e5e4797a5d630e3452908c55cdcc0e169e55574f4ff8a44b0488a",
+  "browser": "159.0.8154.113",
+  "viewport": {
+    "width": 1440,
+    "height": 1000
+  },
+  "method": "对复验树运行 release.py verify。对该树的 tmp/xnseval12/measure-api.exe 和 web/dist/index.html 逐文件取 SHA-256，并与 x02-off-1-cold.json 比对。summary.mjs 对每个交付版分组核对相同摘要和视口。"
+}

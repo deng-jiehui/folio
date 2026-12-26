@@ -1,0 +1,85 @@
+go version go1.26.8 windows/amd64
+v24.19.0
+go vet ./... 通过
+✔ 本地演练账号显式返回注册标识，避免误授权 (55.5381ms)
+✔ 演示和评测输出默认在临时目录，交付证据须显式指定 (1.8229ms)
+✔ 演示记录不能覆盖下次启动所需的帖子编号 (0.3952ms)
+✔ 演练账号只在下架时获权，审核失败也立即撤销 (1.3833ms)
+✔ 不保存日志、文件位置和动态子用例名，区分无测试文件的包 (6.5272ms)
+✔ 有用例跳过时不得当作全量通过 (1.0293ms)
+✔ 拒绝无结果、截断、缺开始、重复执行和异常文本 (1.7978ms)
+✔ 不能把缺失的第二条必要证据计为正确答案 (1.5532ms)
+✔ 错版本、错来源和额外断言必须扣分 (1.1004ms)
+✔ 故障和空响应不能计为正确拒答 (0.2459ms)
+✔ 重复同一条判断和重复编号不能增加有据判断数 (1.1443ms)
+✔ 编号必须是从一开始的正整数，故障行不能获得正确或拒答分 (0.6041ms)
+✔ 前五至少命中一篇、所需全命中和平均倒数排名分别统计 (3.3858ms)
+✔ 汇总不能跳过丢题或使用重复题补足样本 (3.3422ms)
+✔ 达标判定包含失败与缺失计时，禁止仅报告幸存样本 (1.0736ms)
+✔ 不同问法使用独立题集，不接受任意文件路径 (4.2411ms)
+✔ 复核停用和超时的返回路径时拒绝遗失提示、额外请求和错误段落 (21.5429ms)
+✔ 检查题集、发布记录和索引数量一致性，拒绝复用帖子编号或漏向量 (3.9551ms)
+✔ 离线复核逐字节比对，任何模式都不覆盖旧报告 (6.2382ms)
+✔ 第 3 套合成问题与此前题集和演示不重合，逐条核对行号和必需原文 (4.5568ms)
+✔ 第 4 套合成问题与此前题集和演示不重合，逐条核对行号和必需原文 (3.9849ms)
+✔ 第 5 套合成问题与此前题集和演示不重合，逐条核对行号和必需原文 (5.1027ms)
+✔ 复核页对照原句而非复述，展示失分和版本，剔除本机状态 (75.2195ms)
+✔ 原文中包含结束标签也无法改变独立复核页的结构 (3.1212ms)
+✔ 方案对比沿用归档报告的分位数、样本数和实际判定 (45.2658ms)
+✔ 第五套复核提示绑定原题摘要，不进入评分与技术帖 (78.8175ms)
+✔ 离线对照页保留 C20 这次检索回退和服务总耗时 (41.5051ms)
+✔ 组间只取最差一组，关闭组参加列表和命中比较，忽略空的生成项 (3.6726ms)
+✔ 汇总拒绝漏组、重组、题集错配及不一致的计数 (4.7292ms)
+✔ 核对每组应用、浏览器、API 和前端摘要 (3.939ms)
+✔ 将真实重排超时和请求失败分开，保留题号、口径和原始耗时 (76.9161ms)
+ℹ tests 31
+ℹ suites 0
+ℹ pass 31
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1008.0161
+
+> xiaonianshu@1.0.0 test
+> node --experimental-strip-types --test tests/*.test.ts
+
+✔ 搜索高亮只保留标记边界，其他内容作为纯文本 (1.8147ms)
+✔ SSE 接收分片中文、回车换行和注释，丢弃其他请求 (7.119ms)
+✔ 返回搜索时能还原停用、回退和中断提示，不携带模型或帖子原文 (0.4095ms)
+✔ 等待登录状态更新期间切换账号，不能让新账号提交旧账号的操作 (112.2733ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 470.0466
+test_package_excludes_local_state (test_release.ReleaseTests.test_package_excludes_local_state) ... ok
+test_package_rejects_missing_or_filtered_evidence (test_release.ReleaseTests.test_package_rejects_missing_or_filtered_evidence) ... ok
+test_prior_checksum_prevents_partial_delivery (test_release.ReleaseTests.test_prior_checksum_prevents_partial_delivery) ... ok
+test_snapshot_excludes_raw_service_files (test_release.ReleaseTests.test_snapshot_excludes_raw_service_files) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.049s
+
+OK
+手册相对链接核对 0 处
+手册相对链接核对 2 处
+test_only_registered_app_logs (test_log_audit.LogAuditTests.test_only_registered_app_logs) ... ok
+test_patterns_and_body (test_log_audit.LogAuditTests.test_patterns_and_body) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.006s
+
+OK
+test_reject_invalid_input (__main__.EncoderTests) ... ok
+test_shape_and_similarity (__main__.EncoderTests) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.232s
+
+OK
+通过。错误项目、缺失备份、错误摘要、错配对象和非预期路径均在容器启动前终止。
+环境变量和工作目录保持不变，支持独立评测项目

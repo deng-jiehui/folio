@@ -1,0 +1,16 @@
+{
+  "compared_bodies": 2086416,
+  "compared_bytes": 6545715813,
+  "pack_sha256_checked": 8346,
+  "seconds": 634.8140262,
+  "verified": {
+    "mysql_posts": 2086416,
+    "origins": 2086416,
+    "search_posts": 2086416,
+    "indexed_posts": 2086416,
+    "answers": 2406494,
+    "text_bytes": 5368709825,
+    "stored_bytes": 6545715813,
+    "packs": 8346
+  }
+}

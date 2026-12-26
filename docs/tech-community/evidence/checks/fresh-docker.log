@@ -1,0 +1,15 @@
+Docker 服务端 29.2.1
+通过 compose config --images
+通过 history --no-trunc
+通过 ps --filter label
+通过 top
+通过 logs --timestamps
+通过 wait，退出码为 7
+第五套样例
+通过 compose config --services
+通过 image ls --digests
+通过 inspect --type container 与 --read-only、--init
+通过独立 tmpfs 读写
+通过 ps -q
+通过 ps -q --no-trunc 和 ancestor
+通过 port 空映射检查

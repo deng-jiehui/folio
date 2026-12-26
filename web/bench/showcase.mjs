@@ -1,0 +1,196 @@
+// 截取运行中的演示界面。所有图片都由浏览器直接捕获，不注入答案或改写接口。
+import assert from 'node:assert/strict'
+import { randomUUID } from 'node:crypto'
+import { existsSync, mkdirSync, readFileSync } from 'node:fs'
+import { chromium, expect } from '@playwright/test'
+import { demo, account, base, save } from '../../scripts/tech-community/client.mjs'
+
+const project=process.env.XNS_PROJECT||'xnsfinal'
+const root=process.env.XNS_WEB||'http://127.0.0.1:5173'
+assert(/^xnsfinal[0-9]*$/.test(project))
+assert.equal(base,'http://127.0.0.1:18080')
+assert.equal(root,'http://127.0.0.1:5173')
+const source='tmp/'+project
+const output=process.env.XNS_SHOTS||source+'/screens'
+assert(!existsSync(output+'/showcase.json'),'请另选一个截图目录，不覆盖上次完整结果')
+mkdirSync(output,{recursive:true})
+const gallery=JSON.parse(readFileSync(source+'/gallery.json'))
+const examples=JSON.parse(readFileSync(source+'/demo-18080.json'))
+const expected=new Set([...gallery,...examples].map(item=>item.id))
+assert.equal(expected.size,11)
+const browser=await chromium.launch({channel:process.env.XNS_BROWSER||'chrome',headless:true})
+const viewport={width:1440,height:1000}
+const evidence={browser:browser.version(),started:new Date().toISOString(),screens:[],checks:[]}
+const problems=[]
+function watch(page){
+  page.on('pageerror',e=>problems.push(e.name))
+  page.on('request',req=>{
+    const u=new URL(req.url())
+    if(u.protocol.startsWith('http')&&u.hostname!=='127.0.0.1')problems.push('发现站外请求')
+  })
+}
+async function snap(page,filename,locator=page){
+  await page.evaluate(async()=>{
+    await document.fonts.ready
+    await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(()=>resolve())))
+  })
+  const width=await page.evaluate(()=>Math.max(document.body.scrollWidth,document.documentElement.scrollWidth))
+  assert(width<=page.viewportSize().width,filename+' 页面横向溢出')
+  const details={path:output+'/'+filename+'.png',animations:'disabled',caret:'hide'}
+  await locator.screenshot(details)
+  evidence.screens.push({filename,viewport:page.viewportSize(),contentWidth:width})
+  console.log(filename,page.viewportSize().width)
+}
+const choose=(page,name)=>page.getByRole('button',{name,exact:true})
+async function open(page){
+  await page.goto(root+'/')
+  const cards=page.getByTestId('post-card')
+  await expect(cards).toHaveCount(expected.size)
+  assert.deepEqual(new Set(await cards.evaluateAll(nodes=>nodes.map(node=>node.dataset.id))),expected)
+  await expect(page.locator('img.cover')).toHaveCount(3)
+  await page.waitForLoadState('networkidle')
+}
+async function trySearch(p,q){
+  const box=p.locator('input[type=search]:visible').first()
+  await box.fill(q)
+  await box.press('Enter')
+  await expect(p.getByTestId('initial-result')).toHaveAttribute('data-code','ok')
+  await expect(p.getByTestId('initial-result')).toHaveAttribute('data-mode',/^(chat|model)$/)
+}
+try{
+  const page=await browser.newPage({viewport,locale:'zh-CN'})
+  watch(page)
+  let calls=0
+  page.on('request',r=>{if(r.url().endsWith('/search/answer'))calls++})
+  await open(page)
+  await snap(page,'home')
+  await choose(page,'热门').click()
+  await expect(page).toHaveURL(/sort=hot/)
+  await expect(page.getByTestId('post-card').first()).toBeVisible()
+  await page.waitForLoadState('networkidle')
+  await snap(page,'hot')
+  await choose(page,'最新').click()
+  await expect(page.getByTestId('post-card')).toHaveCount(expected.size)
+  await choose(page,'筛选标签 Git').click()
+  await expect(page).toHaveURL(/tag=Git/)
+  await expect(page.getByTestId('post-card').first()).toContainText('Git')
+  await choose(page,'全部标签').click()
+  await expect(page.getByTestId('post-card')).toHaveCount(11)
+  const box=page.locator('.hero input[type=search]')
+  await box.fill('项目')
+  await expect(page.locator('.suggestions')).toContainText('项目里的忽略规则')
+  await snap(page,'suggest')
+  assert.equal(calls,0)
+  evidence.checks.push('浏览热门、标签和联想共 0 次问答')
+  await trySearch(page,demo.question)
+  const lines=page.getByTestId('paragraph')
+  await expect(lines).toHaveCount(2)
+  await expect(lines.nth(0)).toContainText(/\.gitignore.*node_modules\/.*\[1\]/)
+  await expect(lines.nth(1)).toContainText(/fd --no-ignore.*\[2\]/)
+  await expect(page.getByTestId('post-card').first()).toBeVisible()
+  await page.waitForLoadState('networkidle')
+  await snap(page,'answer')
+  await choose(page,'展开来源').click()
+  await expect(page.getByTestId('source')).toHaveCount(2)
+  await snap(page,'sources',page.getByTestId('answer'))
+  await page.evaluate(()=>window.scrollTo(0,155))
+  const y=await page.evaluate(()=>window.scrollY)
+  const link=lines.first().getByRole('link')
+  await expect(link).toHaveAttribute('href','/post/'+examples[0].id+'?revision='+examples[0].revision+'#L3')
+  await link.click()
+  await expect(page.locator('#L3.current')).toContainText('.gitignore')
+  await expect(page.locator('#L3.current')).toBeInViewport()
+  await snap(page,'citation')
+  await snap(page,'article',page.locator('.article'))
+  await page.goBack()
+  await expect(lines).toHaveCount(2)
+  await expect.poll(()=>page.evaluate(()=>window.scrollY)).toBeCloseTo(y,0)
+  assert.equal(calls,1)
+  evidence.checks.push('按发布修订打开第 3 行，返回恢复 '+y+' px，未重发问答')
+  await choose(page,'收起来源').click()
+  await choose(page,'继续追问').click()
+  const follow=page.getByLabel('追问内容')
+  await follow.fill('具体验证步骤是什么？')
+  await follow.press('Enter')
+  await expect(page.getByTestId('follow-result')).toHaveAttribute('data-code','ok')
+  await expect(page.getByTestId('follow-result').getByTestId('paragraph').first()).toContainText('fd --no-ignore')
+  await snap(page,'follow',page.getByTestId('answer'))
+  assert.equal(calls,2)
+  await choose(page,'筛选标签 数据库').first().click()
+  await expect(page.getByTestId('initial-result')).toHaveAttribute('data-code','insufficient')
+  await expect(lines).toHaveCount(0)
+  await expect(page.getByText(/社区暂未找到可靠答案/)).toBeVisible()
+  await page.waitForLoadState('networkidle')
+  await snap(page,'insufficient')
+  await snap(page,'insufficient-detail',page.getByTestId('answer'))
+  evidence.checks.push('追问重新查证，切换数据库标签后无结论和引用')
+  await open(page)
+  for(const width of [768,320,390]){
+    await page.setViewportSize({width,height:width===768?1024:844})
+    await snap(page,'home-'+width)
+  }
+  await trySearch(page,demo.question)
+  await expect(lines).toHaveCount(2)
+  await expect(lines.first().getByRole('link')).toBeInViewport()
+  await snap(page,'mobile-answer')
+  await page.setViewportSize(viewport)
+  await open(page)
+  for(const [q,k] of [['Git 分支','branch'],['Go 并发','cancel']]){
+    const post=gallery.find(item=>item.key===k)
+    await trySearch(page,q)
+    const card=page.locator('[data-id="'+post.id+'"]')
+    await expect(card).toBeVisible()
+    await expect(lines.first().locator('a')).toHaveAttribute('href',new RegExp(post.id))
+    evidence.checks.push(q+' 实搜跳转到 '+post.title)
+  }
+  await page.locator('[data-id="'+gallery.find(item=>item.key==='cancel').id+'"] .card-content').click()
+  await expect(page.locator('.article pre code')).toContainText('ctx.Done()')
+  await expect(page.locator('.thread .reply')).toContainText('接收者')
+  await page.waitForLoadState('networkidle')
+  const copy=choose(page,'复制代码')
+  await copy.click()
+  await expect(copy).toHaveText('已复制')
+  await snap(page,'code',page.locator('.article .code-card'))
+  await snap(page,'comments',page.locator('#comments'))
+  await open(page)
+  await choose(page,'登录').click()
+  const dialog=page.getByRole('dialog')
+  await choose(dialog,'注册').click()
+  await snap(page,'register',dialog)
+  await page.keyboard.press('Escape')
+  assert.equal(problems.length,0)
+  // 新读者只保存私密草稿，不影响首页和验收数据。
+  const actor=await account('author-'+randomUUID().slice(0,15),'向晚')
+  await page.evaluate(state=>sessionStorage.setItem('xns.session.v1',JSON.stringify(state)),actor.auth)
+  await page.goto(root+'/write')
+  await choose(page,'教程').click()
+  const body=page.getByLabel('Markdown 正文')
+  await expect(body).toHaveValue(/系统与版本/)
+  await page.getByLabel('帖子标题').fill('在任意子目录确认 Git 仓库的根目录')
+  await page.getByLabel('帖子摘要').fill('通过两条只读命令，对照当前目录与工作树根目录。')
+  for(const tag of ['Git','命令行']){
+    await page.getByLabel('添加标签').fill(tag)
+    await page.getByLabel('添加标签').press('Enter')
+  }
+  await page.getByLabel('发布范围').selectOption('private')
+  await body.fill('## 适用环境\n\nGit 2.x，已进入非裸仓库的子目录。\n\n## 操作步骤\n\n```bash\npwd\ngit rev-parse --show-toplevel\n```\n\n## 验证结果\n\n第一行是当前目录，第二行是工作树根目录。')
+  await choose(page,'保存草稿').click()
+  await expect(page.locator('.editor-page .utility')).toContainText('草稿已保存')
+  await expect(page.locator('.reading .code-card')).toBeVisible()
+  await expect(page.locator('.toast')).toHaveCount(0)
+  await snap(page,'editor')
+  await page.setViewportSize({width:390,height:844})
+  await choose(page,'预览').click()
+  await expect(page.locator('.reading .prose')).toBeVisible()
+  await snap(page,'mobile-preview')
+  await page.setViewportSize(viewport)
+  await page.goto(root+'/me/drafts')
+  await expect(page.locator('.record').first()).toContainText('仓库的根目录')
+  await snap(page,'drafts',page.locator('.profile-page'))
+  assert.deepEqual(problems,[])
+  evidence.checks.push('有图与无图卡片、代码复制、两级讨论、注册界面、编辑预览与草稿箱可用')
+  evidence.answerRequests=calls
+  evidence.pageErrors=problems.length
+  evidence.ended=new Date().toISOString()
+  save(output+'/showcase.json',evidence)
+}finally{await browser.close()}

@@ -1,0 +1,24 @@
+# 只在已拉取 MySQL、MinIO 并本地构建其余镜像时合并此覆盖配置。
+services:
+  mysql:
+    image: docker.m.daocloud.io/library/mysql:8.4.10
+  redis:
+    image: xns-local-redis:8.2.4
+    # 自编译版只供本机隔离实验，通过基文件的 127.0.0.1 端口访问。
+    command: ["redis-server", "--protected-mode", "no", "--appendonly", "yes", "--appendfsync", "everysec"]
+  minio:
+    image: docker.m.daocloud.io/milvusdb/minio:RELEASE.2024-12-18T13-15-44Z
+  kafka:
+    image: xns-local-tools:8.19.25-4.3.1
+    command: ["/opt/start-kafka.sh"]
+    healthcheck:
+      interval: 8s
+      timeout: 15s
+  elasticsearch:
+    build: !reset null
+    image: xns-local-tools:8.19.25-4.3.1
+    healthcheck:
+      test: ["CMD", "bash", "-ec", "exec 3<>/dev/tcp/127.0.0.1/9200; printf 'GET /_cluster/health?wait_for_status=yellow&timeout=2s HTTP/1.0\\r\\nHost: localhost\\r\\n\\r\\n' >&3; grep -q '200 OK' <&3"]
+      interval: 5s
+      timeout: 6s
+      retries: 50

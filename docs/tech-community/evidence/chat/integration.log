@@ -1,0 +1,27 @@
+2026-12-26 独立项目 xnscheck73，全新卷，应用 0f513e4c055a
+./scripts/community.ps1 test -Project xnscheck73 -Offset 0 -Offline
+FOLIO_INTEGRATION=1   go test -buildvcs=false -race -p 1 -count=1 ./...
+?   	folio/cmd/api	[no test files]
+?   	folio/cmd/dlq	[no test files]
+?   	folio/cmd/seed-notes	[no test files]
+?   	folio/cmd/worker	[no test files]
+ok  	folio/internal/answer	5.028s
+ok  	folio/internal/auth	5.298s
+?   	folio/internal/config	[no test files]
+?   	folio/internal/counter	[no test files]
+?   	folio/internal/esutil	[no test files]
+ok  	folio/internal/feed	6.188s
+ok  	folio/internal/httpx	1.223s
+ok  	folio/internal/idgen	1.190s
+ok  	folio/internal/infra	1.207s
+ok  	folio/internal/interaction	1.855s
+ok  	folio/internal/messaging	4.596s
+ok  	folio/internal/passage	1.542s
+ok  	folio/internal/post	9.074s
+ok  	folio/internal/ratelimit	1.813s
+ok  	folio/internal/relation	1.513s
+ok  	folio/internal/safelog	1.184s
+ok  	folio/internal/search	8.657s
+ok  	folio/internal/semantic	1.226s
+ok  	folio/internal/user	19.054s
+ok  	folio/scripts/tech-community	1.203s

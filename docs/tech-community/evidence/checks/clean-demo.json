@@ -1,0 +1,225 @@
+{
+  "at": "2026-12-26T06:56:56.819Z",
+  "question": "为什么 find 找到了 node_modules 里的日志，fd 却没找到？",
+  "ready": 1566,
+  "posts": [
+    {
+      "key": "ignore",
+      "id": "01a2b123-5c39-7572-a267-523399c8ee97",
+      "revision": 1,
+      "title": "项目里的忽略规则，为什么 fd 会跳过 node_modules",
+      "edit_version": 3
+    },
+    {
+      "key": "compare",
+      "id": "01a2b123-5d3d-77e0-8e04-d491a1ea8861",
+      "revision": 1,
+      "title": "一次文件查找实验，比较 find、fd 和 --no-ignore",
+      "edit_version": 3
+    }
+  ],
+  "result": {
+    "tag": "",
+    "follow_up": "",
+    "results": [
+      "01a2b123-5c39-7572-a267-523399c8ee97",
+      "01a2b123-5d3d-77e0-8e04-d491a1ea8861"
+    ],
+    "events": [
+      {
+        "event": "status",
+        "request_id": "eb8107dc-99d8-4468-bcbf-7aac206d869d",
+        "text": "正在查找相关帖子"
+      },
+      {
+        "event": "sources",
+        "request_id": "eb8107dc-99d8-4468-bcbf-7aac206d869d",
+        "sources": [
+          {
+            "number": 1,
+            "post_id": "01a2b123-5c39-7572-a267-523399c8ee97",
+            "revision": 1,
+            "title": "项目里的忽略规则，为什么 fd 会跳过 node_modules",
+            "anchor": "L3",
+            "heading": "仓库配置",
+            "quote": "这个仓库的 .gitignore 中有一条 node_modules/ 规则，fd 默认遵守它并忽略 node_modules 目录，所以漏掉了其中的日志，find 仍会遍历该目录。",
+            "url": "/post/01a2b123-5c39-7572-a267-523399c8ee97?revision=1#L3"
+          }
+        ]
+      },
+      {
+        "event": "paragraph",
+        "request_id": "eb8107dc-99d8-4468-bcbf-7aac206d869d",
+        "text": "这个仓库的 .gitignore 中有一条 node_modules/ 规则，fd 默认遵守它并忽略 node_modules 目录，所以漏掉了其中的日志，find 仍会遍历该目录。",
+        "mode": "model",
+        "citations": [
+          1
+        ]
+      },
+      {
+        "event": "sources",
+        "request_id": "eb8107dc-99d8-4468-bcbf-7aac206d869d",
+        "sources": [
+          {
+            "number": 2,
+            "post_id": "01a2b123-5d3d-77e0-8e04-d491a1ea8861",
+            "revision": 1,
+            "title": "一次文件查找实验，比较 find、fd 和 --no-ignore",
+            "anchor": "L3",
+            "heading": "现场验证",
+            "quote": "在仓库根目录依次运行 find . -name '*.log'、fd -e log 和 fd --no-ignore -e log 对照。第一条与第三条都列出 node_modules/app.log，第二条没有输出。",
+            "url": "/post/01a2b123-5d3d-77e0-8e04-d491a1ea8861?revision=1#L3"
+          }
+        ]
+      },
+      {
+        "event": "paragraph",
+        "request_id": "eb8107dc-99d8-4468-bcbf-7aac206d869d",
+        "text": "在仓库根目录依次运行 find . -name '*.log'、fd -e log 和 fd --no-ignore -e log 对照。第一条与第三条都列出 node_modules/app.log，第二条没有输出。",
+        "mode": "model",
+        "citations": [
+          2
+        ]
+      },
+      {
+        "event": "done",
+        "request_id": "eb8107dc-99d8-4468-bcbf-7aac206d869d",
+        "code": "ok",
+        "mode": "model",
+        "timings": {
+          "retrieval_ms": 67.321,
+          "rerank_ms": 0.504,
+          "verification_ms": 13.818999999999997,
+          "model_ms": 280.269,
+          "total_ms": 361.413,
+          "first_ms": 358.282,
+          "shared_candidates": true,
+          "vector": true,
+          "searches": 1,
+          "model_calls": 1,
+          "prompt_tokens": 385,
+          "completion_tokens": 9
+        }
+      }
+    ]
+  },
+  "empty": {
+    "tag": "数据库",
+    "follow_up": "",
+    "results": [],
+    "events": [
+      {
+        "event": "status",
+        "request_id": "7221059a-c635-48fc-8a01-d92be7b7040d",
+        "text": "正在查找相关帖子"
+      },
+      {
+        "event": "done",
+        "request_id": "7221059a-c635-48fc-8a01-d92be7b7040d",
+        "text": "社区暂未找到可靠答案。当前范围内证据不足。",
+        "code": "insufficient",
+        "mode": "extract",
+        "timings": {
+          "retrieval_ms": 22.776,
+          "rerank_ms": 0,
+          "ranking_fallback": "vector_unavailable",
+          "verification_ms": 0,
+          "model_ms": 0,
+          "total_ms": 22.776,
+          "first_ms": 0,
+          "shared_candidates": true,
+          "vector": false,
+          "searches": 2,
+          "model_calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        }
+      }
+    ]
+  },
+  "follow": {
+    "tag": "Linux",
+    "follow_up": "具体验证步骤是什么？",
+    "results": [
+      "01a2b123-5c39-7572-a267-523399c8ee97",
+      "01a2b123-5d3d-77e0-8e04-d491a1ea8861"
+    ],
+    "events": [
+      {
+        "event": "status",
+        "request_id": "49d8f2a4-fa8b-4f1c-9ec4-491a1714273c",
+        "text": "正在查找相关帖子"
+      },
+      {
+        "event": "sources",
+        "request_id": "49d8f2a4-fa8b-4f1c-9ec4-491a1714273c",
+        "sources": [
+          {
+            "number": 1,
+            "post_id": "01a2b123-5d3d-77e0-8e04-d491a1ea8861",
+            "revision": 1,
+            "title": "一次文件查找实验，比较 find、fd 和 --no-ignore",
+            "anchor": "L3",
+            "heading": "现场验证",
+            "quote": "在仓库根目录依次运行 find . -name '*.log'、fd -e log 和 fd --no-ignore -e log 对照。第一条与第三条都列出 node_modules/app.log，第二条没有输出。",
+            "url": "/post/01a2b123-5d3d-77e0-8e04-d491a1ea8861?revision=1#L3"
+          }
+        ]
+      },
+      {
+        "event": "paragraph",
+        "request_id": "49d8f2a4-fa8b-4f1c-9ec4-491a1714273c",
+        "text": "在仓库根目录依次运行 find . -name '*.log'、fd -e log 和 fd --no-ignore -e log 对照。第一条与第三条都列出 node_modules/app.log，第二条没有输出。",
+        "mode": "model",
+        "citations": [
+          1
+        ]
+      },
+      {
+        "event": "sources",
+        "request_id": "49d8f2a4-fa8b-4f1c-9ec4-491a1714273c",
+        "sources": [
+          {
+            "number": 2,
+            "post_id": "01a2b123-5c39-7572-a267-523399c8ee97",
+            "revision": 1,
+            "title": "项目里的忽略规则，为什么 fd 会跳过 node_modules",
+            "anchor": "L3",
+            "heading": "仓库配置",
+            "quote": "这个仓库的 .gitignore 中有一条 node_modules/ 规则，fd 默认遵守它并忽略 node_modules 目录，所以漏掉了其中的日志，find 仍会遍历该目录。",
+            "url": "/post/01a2b123-5c39-7572-a267-523399c8ee97?revision=1#L3"
+          }
+        ]
+      },
+      {
+        "event": "paragraph",
+        "request_id": "49d8f2a4-fa8b-4f1c-9ec4-491a1714273c",
+        "text": "这个仓库的 .gitignore 中有一条 node_modules/ 规则，fd 默认遵守它并忽略 node_modules 目录，所以漏掉了其中的日志，find 仍会遍历该目录。",
+        "mode": "model",
+        "citations": [
+          2
+        ]
+      },
+      {
+        "event": "done",
+        "request_id": "49d8f2a4-fa8b-4f1c-9ec4-491a1714273c",
+        "code": "ok",
+        "mode": "model",
+        "timings": {
+          "retrieval_ms": 28.336,
+          "rerank_ms": 0,
+          "verification_ms": 13.274,
+          "model_ms": 63.647,
+          "total_ms": 105.26,
+          "first_ms": 101.035,
+          "shared_candidates": false,
+          "vector": true,
+          "searches": 1,
+          "model_calls": 1,
+          "prompt_tokens": 392,
+          "completion_tokens": 9
+        }
+      }
+    ]
+  }
+}

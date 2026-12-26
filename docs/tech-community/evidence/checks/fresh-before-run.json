@@ -1,0 +1,44 @@
+{
+  "app": "a2ddf68c0412ea0c226e4cd221c8377bff0e99c564461cb7dd529878a71c328a",
+  "corpus": "bench/community/corpus-v5.json",
+  "digest": "22bc68de554aad56faecda67664dac0712ee62221acc3fe869624c97ec6a761e",
+  "time": "2026-12-26T08:51:28.6882520Z",
+  "description": "应用修订固定后，另编合成帖与问题。已核对原句、标题、提问与此前四套没有逐字重复。未由独立评审者复核。首次测量只用新库。",
+  "topics": [
+    {
+      "name": "Linux",
+      "answerable": 16,
+      "missing": 4,
+      "multiple": 2
+    },
+    {
+      "name": "Git",
+      "answerable": 16,
+      "missing": 4,
+      "multiple": 2
+    },
+    {
+      "name": "Go",
+      "answerable": 16,
+      "missing": 4,
+      "multiple": 2
+    },
+    {
+      "name": "容器",
+      "answerable": 16,
+      "missing": 4,
+      "multiple": 2
+    },
+    {
+      "name": "数据库",
+      "answerable": 16,
+      "missing": 4,
+      "multiple": 2
+    }
+  ],
+  "anchors": {
+    "L3": 25,
+    "L5": 22,
+    "L7": 43
+  }
+}

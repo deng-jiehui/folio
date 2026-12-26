@@ -1,0 +1,27 @@
+{
+  "docs": {
+    "count": 2086416
+  },
+  "store": {
+    "size_in_bytes": 9214730372
+  },
+  "indexing": {
+    "index_total": 2086416
+  },
+  "merges": {
+    "current": 0,
+    "current_docs": 0,
+    "current_size_in_bytes": 0,
+    "total": 52,
+    "total_time_in_millis": 2571025,
+    "total_docs": 3384697,
+    "total_size_in_bytes": 15097431179,
+    "total_stopped_time_in_millis": 0,
+    "total_throttled_time_in_millis": 2244852,
+    "total_auto_throttle_in_bytes": 5242880
+  },
+  "segments": {
+    "count": 26
+  },
+  "timestamp": "2026-12-26T14:14:00.8250276Z"
+}

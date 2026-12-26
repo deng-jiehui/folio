@@ -53,7 +53,7 @@ func RunHotRanking(ctx context.Context, db *sqlx.DB, rdb *redis.Client) error {
 func refreshHot(ctx context.Context, db *sqlx.DB, rdb *redis.Client, now time.Time) error {
 	ids := make([]idgen.ID, 0, hotLimit)
 	err := db.SelectContext(ctx, &ids, `SELECT p.id FROM posts p
-  WHERE p.deleted_at IS NULL AND p.visibility = 'public' AND p.published_at >= ? AND p.published_at <= ?
+  WHERE p.deleted_at IS NULL AND p.hidden_at IS NULL AND p.visibility = 'public' AND p.published_at >= ? AND p.published_at <= ?
   ORDER BY ((SELECT COUNT(*) FROM post_likes l WHERE l.post_id = p.id) +
         2 * (SELECT COUNT(*) FROM post_favorites f WHERE f.post_id = p.id)) DESC,
         p.published_at DESC, p.id DESC LIMIT ?`, now.Add(-hotWindow), now, hotLimit)

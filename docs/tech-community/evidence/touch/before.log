@@ -1,0 +1,5 @@
+ExpectError: expect(locator).toBeInViewport() failed
+Locator:  getByRole('button', { name: '注册并登录', exact: true }).first()
+Expected: in viewport
+Received: viewport ratio 0.07604166865348816
+Timeout:  1400ms

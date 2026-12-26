@@ -1,0 +1,10 @@
+# 基于已验证摘要的 Redis 8.2.4 源码构建。二进制文件仅复制到运行阶段。
+FROM quay.io/pypa/manylinux2014_x86_64:2024.06.08.2 AS builder
+ADD redis.tgz /tmp/
+RUN cd /tmp/redis-8.2.4 && make -j4 MALLOC=libc BUILD_TLS=no OPTIMIZATION="-O2" redis-server redis-cli
+FROM debian:bookworm-20261123-slim
+COPY --from=builder /tmp/redis-8.2.4/src/redis-server /tmp/redis-8.2.4/src/redis-cli /usr/local/bin/
+RUN mkdir /data && chown 1000:0 /data
+WORKDIR /data
+USER 1000:0
+CMD ["redis-server"]

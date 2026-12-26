@@ -18,7 +18,7 @@ func (s *Service) Edit(ctx context.Context, author uint64, id idgen.ID) (*Post, 
 		COALESCE(e.title,p.title) title, COALESCE(e.description,p.description) description,
 		COALESCE(e.tags,p.tags) tags, COALESCE(e.cover_url,p.cover_url) cover_url,
 		COALESCE(e.content_key,p.content_key) content_key, COALESCE(e.content_size,p.content_size) content_size,
-		p.created_at,p.published_at,p.edit_version,p.revision
+		p.created_at,p.published_at,p.edit_version,p.revision,p.hidden_at IS NOT NULL AS hidden
 		FROM posts p LEFT JOIN post_drafts e ON e.post_id=p.id WHERE p.id=? UNION ALL `+initialDraft, id, id)
 	if err != nil {
 		return nil, err

@@ -1,0 +1,25 @@
+# 只供 xnsscale* 本地批量检索实验，不改变默认开发栈的数据卷和资源配置。
+services:
+  elasticsearch:
+    mem_limit: 4096m
+    memswap_limit: 4096m
+    environment:
+      ES_JAVA_OPTS: -Xms1536m -Xmx1536m
+  minio:
+    mem_limit: 768m
+    memswap_limit: 768m
+  kafka:
+    mem_limit: 896m
+    memswap_limit: 896m
+  redis:
+    mem_limit: 256m
+    memswap_limit: 256m
+  mysql:
+    mem_limit: 1536m
+    memswap_limit: 1536m
+    command:
+      - --default-time-zone=+00:00
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_0900_ai_ci
+      - --innodb-buffer-pool-size=512M
+      - --innodb-redo-log-capacity=512M

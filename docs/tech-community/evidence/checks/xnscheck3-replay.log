@@ -1,0 +1,27 @@
+=== RUN   TestProcessRetriesTransientFailures
+2026/12/26 14:54:51 WARN handle message failed, will retry group=test message_id=01a2b121-7c27-7de6-b761-b2cfbc5e4211 type=test.happened attempt=1 err="dependency unavailable"
+2026/12/26 14:54:51 WARN handle message failed, will retry group=test message_id=01a2b121-7c27-7de6-b761-b2cfbc5e4211 type=test.happened attempt=2 err="dependency unavailable"
+--- PASS: TestProcessRetriesTransientFailures (0.61s)
+=== RUN   TestLabDLQ
+2026/12/26 14:54:53 ERROR message quarantined source=lab-1798268092038628200:folio.events:0:5 dlq_partition=0 dlq_offset=0 err="decode message: invalid character 'l' looking for beginning of object key string"
+2026/12/26 14:54:53 ERROR message quarantined source=lab-1798268092038628200:folio.events:0:5 dlq_partition=0 dlq_offset=1 err="decode message: invalid character 'l' looking for beginning of object key string"
+--- PASS: TestLabDLQ (1.76s)
+=== RUN   TestPublisherPreservesContractAndResendsUnconfirmed
+--- PASS: TestPublisherPreservesContractAndResendsUnconfirmed (0.24s)
+=== RUN   TestPublisherSkipsLockedMessagesAndReclaimsExpiredBatch
+--- PASS: TestPublisherSkipsLockedMessagesAndReclaimsExpiredBatch (0.32s)
+PASS
+ok  	folio/internal/messaging	4.080s
+=== RUN   TestLabReplay
+{"bytes":191,"decodable":true,"failed_at":"2026-12-26T14:54:58.7546854+08:00","group":"search-index","offset":0,"partition":0,"topic":"folio.events"}
+2026/12/26 14:54:58 INFO dead letter replayed group=search-index message_id=01a2b121-98bd-7e53-9185-15f1c28c49f2 post_id=01a2b121-98bd-7e53-9185-15f1c28c49f2 partition=0 offset=2
+{"bytes":191,"decodable":true,"failed_at":"2026-12-26T14:54:58.8225885+08:00","group":"feed-cache","offset":0,"partition":0,"topic":"folio.events"}
+2026/12/26 14:54:59 INFO dead letter replayed group=feed-cache message_id=01a2b121-98bd-7e53-9185-15f1c28c49f2 post_id=01a2b121-98bd-7e53-9185-15f1c28c49f2 partition=0 offset=3
+--- PASS: TestLabReplay (1.10s)
+=== RUN   TestLabReplayCleanup
+{"bytes":264,"decodable":true,"failed_at":"2026-12-26T14:54:59.9016324+08:00","group":"post-cleanup","offset":0,"partition":0,"topic":"folio.cleanup"}
+2026/12/26 14:54:59 INFO dead letter replayed group=post-cleanup message_id=01a2b121-9d0a-7f17-94d8-26af21823eba post_id=01a2b121-9d0a-7f17-94d8-26af21823eba partition=0 offset=6
+2026/12/26 14:54:59 INFO dead letter replayed group=post-cleanup message_id=01a2b121-9d0a-7f17-94d8-26af21823eba post_id=01a2b121-9d0a-7f17-94d8-26af21823eba partition=0 offset=6
+--- PASS: TestLabReplayCleanup (0.11s)
+PASS
+ok  	folio/cmd/dlq	2.408s

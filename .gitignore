@@ -14,3 +14,29 @@ deploy/keys/
 .DS_Store
 .idea/
 .vscode/
+
+# 小年书本机依赖、构建和实验
+web/node_modules/
+web/dist/
+web/.vite/
+web/test-results/
+web/playwright-report/
+**/__pycache__/
+*.tsbuildinfo
+delivery/
+.ruff_cache/
+.env.local
+.env.*.local
+configs/*.local.yaml
+*.pem
+*.gguf
+*.onnx
+
+# 只保留筛选后的评测记录，排除运行时状态和服务日志
+docs/tech-community/evidence/**/session.json
+docs/tech-community/evidence/**/api.json
+docs/tech-community/evidence/**/worker.json
+docs/tech-community/evidence/**/web.json
+docs/tech-community/evidence/**/api-*.log
+docs/tech-community/evidence/**/worker-*.log
+docs/tech-community/evidence/**/web-*.log

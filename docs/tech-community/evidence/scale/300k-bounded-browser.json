@@ -1,0 +1,127 @@
+{
+  "at": "2026-12-26T13:03:38.985Z",
+  "browser": "159.0.8154.113",
+  "cases": [
+    {
+      "width": 1440,
+      "q": "linux kernel",
+      "count": 20,
+      "render_ms": 268
+    },
+    {
+      "width": 1440,
+      "q": "git merge",
+      "count": 20,
+      "render_ms": 76
+    },
+    {
+      "width": 1440,
+      "q": "mysql index",
+      "count": 20,
+      "render_ms": 60
+    },
+    {
+      "width": 1440,
+      "q": "docker compose",
+      "count": 20,
+      "render_ms": 77
+    },
+    {
+      "width": 1440,
+      "q": "python pandas",
+      "count": 20,
+      "render_ms": 55
+    },
+    {
+      "width": 1440,
+      "q": "permission denied",
+      "count": 20,
+      "render_ms": 79
+    },
+    {
+      "width": 1440,
+      "q": "http request",
+      "count": 20,
+      "render_ms": 59
+    },
+    {
+      "width": 1440,
+      "q": "bash",
+      "count": 20,
+      "render_ms": 60
+    },
+    {
+      "width": 1440,
+      "q": "go语言有什么特点",
+      "count": 20,
+      "render_ms": 57
+    },
+    {
+      "width": 1440,
+      "q": "postgresql",
+      "count": 20,
+      "render_ms": 56
+    },
+    {
+      "width": 390,
+      "q": "linux kernel",
+      "count": 20,
+      "render_ms": 87
+    },
+    {
+      "width": 390,
+      "q": "git merge",
+      "count": 20,
+      "render_ms": 66
+    },
+    {
+      "width": 390,
+      "q": "mysql index",
+      "count": 20,
+      "render_ms": 79
+    },
+    {
+      "width": 390,
+      "q": "docker compose",
+      "count": 20,
+      "render_ms": 77
+    },
+    {
+      "width": 390,
+      "q": "python pandas",
+      "count": 20,
+      "render_ms": 66
+    },
+    {
+      "width": 390,
+      "q": "permission denied",
+      "count": 20,
+      "render_ms": 102
+    },
+    {
+      "width": 390,
+      "q": "http request",
+      "count": 20,
+      "render_ms": 64
+    },
+    {
+      "width": 390,
+      "q": "bash",
+      "count": 20,
+      "render_ms": 56
+    },
+    {
+      "width": 390,
+      "q": "go语言有什么特点",
+      "count": 20,
+      "render_ms": 66
+    },
+    {
+      "width": 390,
+      "q": "postgresql",
+      "count": 20,
+      "render_ms": 50
+    }
+  ],
+  "issues": []
+}

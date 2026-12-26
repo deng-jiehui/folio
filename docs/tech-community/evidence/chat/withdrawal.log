@@ -1,0 +1,25 @@
+=== RUN   TestWithdrawWithBothStoresDelayed
+2026/12/26 20:05:36 INFO search index backfilled posts=0
+=== RUN   TestWithdrawWithBothStoresDelayed/retrieved
+    withdrawal_integration_test.go:242: 延迟 ES + Redis，撤回前原句 0，正文 0，探针调用 0，撤回后泄露 0，复检及追问 insufficient
+=== RUN   TestWithdrawWithBothStoresDelayed/generating
+    withdrawal_integration_test.go:242: 延迟 ES + Redis，撤回前原句 0，正文 0，探针调用 1，撤回后泄露 0，复检及追问 insufficient
+=== RUN   TestWithdrawWithBothStoresDelayed/sources
+    withdrawal_integration_test.go:242: 延迟 ES + Redis，撤回前原句 0，正文 0，探针调用 1，撤回后泄露 0，复检及追问 insufficient
+=== RUN   TestWithdrawWithBothStoresDelayed/paragraph
+    withdrawal_integration_test.go:242: 延迟 ES + Redis，撤回前原句 1，正文 0，探针调用 1，撤回后泄露 0，复检及追问 insufficient
+=== RUN   TestWithdrawWithBothStoresDelayed/prose
+    withdrawal_integration_test.go:242: 延迟 ES + Redis，撤回前原句 1，正文 1，探针调用 1，撤回后泄露 0，复检及追问 insufficient
+=== RUN   TestWithdrawWithBothStoresDelayed/history
+    withdrawal_integration_test.go:242: 延迟 ES + Redis，撤回前原句 1，正文 2，探针调用 1，撤回后泄露 0，复检及追问 insufficient
+--- PASS: TestWithdrawWithBothStoresDelayed (3.66s)
+    --- PASS: TestWithdrawWithBothStoresDelayed/retrieved (0.76s)
+    --- PASS: TestWithdrawWithBothStoresDelayed/generating (0.46s)
+    --- PASS: TestWithdrawWithBothStoresDelayed/sources (0.43s)
+    --- PASS: TestWithdrawWithBothStoresDelayed/paragraph (0.46s)
+    --- PASS: TestWithdrawWithBothStoresDelayed/prose (0.43s)
+    --- PASS: TestWithdrawWithBothStoresDelayed/history (0.43s)
+=== RUN   TestBudgetRateAndConcurrency
+--- PASS: TestBudgetRateAndConcurrency (0.08s)
+PASS
+ok  	folio/internal/answer	5.055s

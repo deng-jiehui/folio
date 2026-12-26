@@ -1,0 +1,58 @@
+{
+  "at": "2026-12-26T13:24:31.7084708Z",
+  "os": "Microsoft Windows 11 专业版",
+  "host_bytes": 33157443584,
+  "cpu": "AMD Ryzen 7 9700X 8-Core Processor",
+  "threads": 16,
+  "docker": {
+    "version": "29.2.1",
+    "cpus": 16,
+    "memory": 16175525888
+  },
+  "limits": [
+    {
+      "service": "elasticsearch",
+      "image": "xns-local-tools:8.19.25-4.3.1",
+      "memory": 4294967296,
+      "memory_swap": 4294967296
+    },
+    {
+      "service": "mysql",
+      "image": "docker.m.daocloud.io/library/mysql:8.4.10",
+      "memory": 1610612736,
+      "memory_swap": 1610612736
+    },
+    {
+      "service": "minio",
+      "image": "docker.m.daocloud.io/milvusdb/minio:RELEASE.2024-12-18T13-15-44Z",
+      "memory": 805306368,
+      "memory_swap": 805306368
+    },
+    {
+      "service": "redis",
+      "image": "xns-local-redis:8.2.4",
+      "memory": 268435456,
+      "memory_swap": 268435456
+    },
+    {
+      "service": "kafka",
+      "image": "xns-local-tools:8.19.25-4.3.1",
+      "memory": 939524096,
+      "memory_swap": 939524096
+    }
+  ],
+  "es": {
+    "version": "8.19.25",
+    "heap": 1610612736,
+    "index": {
+      "number_of_shards": "1",
+      "number_of_replicas": "0"
+    }
+  },
+  "go": "go version go1.26.8 windows/amd64",
+  "node": "v24.19.0",
+  "python": "Python 3.12.14",
+  "source_threads": 2,
+  "batch": 250,
+  "early_limits": "30 万篇第一次测量结束后设置容器内存上限。ES 堆大小保持不变。"
+}

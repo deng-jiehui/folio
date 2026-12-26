@@ -6,7 +6,6 @@ import (
 	"crypto/rand"
 	"errors"
 	"fmt"
-	"log/slog"
 	"math/big"
 
 	"github.com/jmoiron/sqlx"
@@ -31,24 +30,25 @@ func NewService(db *sqlx.DB, rdb *redis.Client) *Service {
 	return &Service{db: db, rdb: rdb}
 }
 
-// SendCode 生成邮箱注册验证码，开发环境只写日志。
+// SendCode 保存验证码，供已有的内部调用方使用。对外注册需要在回包前完成投递。
 func (s *Service) SendCode(ctx context.Context, rawAccount string) error {
+	_, _, err := s.issueCode(ctx, rawAccount)
+	return err
+}
+
+func (s *Service) issueCode(ctx context.Context, rawAccount string) (string, string, error) {
 	email, err := normalizeEmail(rawAccount)
 	if err != nil {
-		return err
+		return "", "", err
 	}
-
 	code, err := randomCode()
 	if err != nil {
-		return err
+		return "", "", err
 	}
-	if err := saveCode(ctx, s.rdb, email, code); err != nil {
-		return err
+	if err = saveCode(ctx, s.rdb, email, code); err != nil {
+		return "", "", err
 	}
-
-	slog.InfoContext(ctx, "verification code sent (dev only: printed instead of delivered)",
-		"account", email, "code", code)
-	return nil
+	return email, code, nil
 }
 
 // RegisterInput 是注册所需的信息。

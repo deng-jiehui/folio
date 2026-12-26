@@ -6,6 +6,7 @@ import (
 
 	"github.com/gin-gonic/gin"
 
+	"folio/internal/answer"
 	"folio/internal/auth"
 	"folio/internal/counter"
 	"folio/internal/feed"
@@ -28,6 +29,7 @@ type services struct {
 	relation    *relation.Service
 	feed        *feed.Service
 	search      *search.Service
+	answer      *answer.Service
 }
 
 // newRouter 注册全部路由。
@@ -60,6 +62,9 @@ func newRouter(deps *infra.Deps, svc services) *gin.Engine {
 	feedHandler := feed.NewHandler(svc.feed)
 	feedHandler.RegisterRoutes(api, requireAuth, optionalAuth)
 	search.NewHandler(svc.search).RegisterRoutes(api, optionalAuth)
+	if svc.answer != nil {
+		svc.answer.RegisterRoutes(api, optionalAuth)
+	}
 
 	// 只供内部服务调用的接口：部署时网关不转发 /internal 前缀，只有内网的服务能访问
 	internal := r.Group("/internal/v1")
@@ -95,7 +100,7 @@ func writeDeps(c *gin.Context, results []infra.CheckResult) {
 		if r.Err == nil {
 			resp.Deps[r.Name] = "ok"
 		} else {
-			resp.Deps[r.Name] = r.Err.Error()
+			resp.Deps[r.Name] = "unavailable"
 			resp.Status = "degraded"
 		}
 	}

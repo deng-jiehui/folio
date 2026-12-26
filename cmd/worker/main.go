@@ -18,6 +18,7 @@ import (
 	"folio/internal/infra"
 	"folio/internal/messaging"
 	"folio/internal/post"
+	"folio/internal/safelog"
 	"folio/internal/search"
 )
 
@@ -25,7 +26,7 @@ func main() {
 	configPath := flag.String("config", "configs/folio.yaml", "配置文件路径")
 	flag.Parse()
 
-	slog.SetDefault(slog.New(slog.NewTextHandler(os.Stdout, nil)))
+	slog.SetDefault(safelog.New(os.Stdout))
 
 	if err := run(*configPath); err != nil {
 		slog.Error("worker exited", "err", err)
@@ -53,6 +54,10 @@ func run(configPath string) error {
 	defer stop()
 	if err := infra.FirstError(deps.Check(ctx, infra.DepMySQL, infra.DepRedis, infra.DepKafka, infra.DepElasticsearch, infra.DepMinIO)); err != nil {
 		return fmt.Errorf("dependency unavailable: %w", err)
+	}
+	if err := infra.CheckCommunitySchema(ctx, deps.MySQL); err != nil {
+		slog.Error("无法核验社区表结构，请确认数据库权限及 deploy/mysql/migrate-community.sql 执行记录")
+		return err
 	}
 
 	kafka := messaging.ConsumerConfig{Brokers: cfg.Kafka.Brokers}

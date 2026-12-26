@@ -299,14 +299,14 @@ func TestKeywordSearchReusesOnlyMatchingDetails(t *testing.T) {
 		}
 	}
 
-	// 用标签页回填旧版。发布后索引和缓存都没更新，只有作者跳过旧缓存。
+	// 用标签页回填旧版。发布后索引和缓存都没更新，所有人都必须跳过旧片段。
 	if _, err := env.svc.Search(ctx, 0, "", tag, ""); err != nil {
 		t.Fatal(err)
 	}
 	if _, err := env.db.ExecContext(ctx, "UPDATE posts SET title='新标题', revision=revision+1 WHERE id=?", id); err != nil {
 		t.Fatal(err)
 	}
-	check(0, "旧标题")
+	check(0, "")
 	check(env.author, "")
 
 	// 索引先更新，回源后可以展示新版，但不能覆盖原缓存或续期。
@@ -451,7 +451,7 @@ func TestTagBrowsePagination(t *testing.T) {
 	}
 }
 
-func TestSuggestCacheHitSkipsMySQL(t *testing.T) {
+func TestSuggestFailsClosedWithoutMySQL(t *testing.T) {
 	env := integrationEnv(t)
 	ctx := t.Context()
 	prefix, tag := secretWord(), secretWord()
@@ -461,17 +461,17 @@ func TestSuggestCacheHitSkipsMySQL(t *testing.T) {
 	if _, err := env.svc.Search(ctx, 0, "", tag, ""); err != nil {
 		t.Fatal(err)
 	}
-	// 关闭本测试的连接池，确保缓存命中时完全不访问主库。
+	// 主库不可达时，即使缓存命中也不泄露未核验的标题。
 	if err := env.db.Close(); err != nil {
 		t.Fatal(err)
 	}
 	titles, err := env.svc.Suggest(ctx, prefix)
-	if err != nil || !slices.Equal(titles, []string{title}) {
-		t.Fatalf("suggest with cached title: %v, %v", titles, err)
+	if err == nil || len(titles) != 0 {
+		t.Fatalf("suggest without authority: %v, %v", titles, err)
 	}
 }
 
-func TestSuggestReusesCachedTitlesAndRechecksMismatches(t *testing.T) {
+func TestSuggestRechecksAllCandidatesAgainstPrimary(t *testing.T) {
 	env := integrationEnv(t)
 	ctx := t.Context()
 	prefix, tag := secretWord(), secretWord()
@@ -498,7 +498,7 @@ func TestSuggestReusesCachedTitlesAndRechecksMismatches(t *testing.T) {
 	}
 	refresh(t, env)
 	titles, err := env.svc.Suggest(ctx, prefix)
-	if err != nil || len(titles) != 3 || !slices.Contains(titles, hitTitle) ||
+	if err != nil || len(titles) != 2 || slices.Contains(titles, hitTitle) ||
 		!slices.Contains(titles, newTitle) || !slices.Contains(titles, coldTitle) {
 		t.Fatalf("mixed suggestions: %v, %v", titles, err)
 	}
@@ -507,7 +507,7 @@ func TestSuggestReusesCachedTitlesAndRechecksMismatches(t *testing.T) {
 		t.Fatalf("unexpected cache after suggestion: %v, %v", details, err)
 	}
 
-	// 旧公开详情失效后，主库排除第一篇，其余标题保留 ES 的顺序。
+	// 缓存失效不应再次改变已核验的联想顺序。
 	if err := env.svc.rdb.Del(ctx, post.DetailCacheKey(hit)).Err(); err != nil {
 		t.Fatal(err)
 	}
@@ -544,6 +544,27 @@ func TestSuggest(t *testing.T) {
 	titles, err = env.svc.Suggest(ctx, w[:5])
 	if err != nil || slices.Contains(titles, title) {
 		t.Fatalf("suggest %q after post became private = %v, %v", w[:5], titles, err)
+	}
+}
+
+func TestSuggestLongTitleAndStalePrefix(t *testing.T) {
+	env := integrationEnv(t)
+	ctx := t.Context()
+	prefix := secretWord()
+	common := prefix + " " + strings.Repeat("a", 50)
+	title := common + " 数据库连接超时"
+	id := addPost(t, env, title, "正文", nil)
+	refresh(t, env)
+	titles, err := env.svc.Suggest(ctx, prefix)
+	if err != nil || !slices.Equal(titles, []string{title}) {
+		t.Fatalf("长标题联想 %v，错误 %v", titles, err)
+	}
+	// 索引尚未更新。新旧名称共享相同的联想前缀，二者都不能从旧候选返回。
+	if _, err := env.db.ExecContext(ctx, "UPDATE posts SET title=?, revision=revision+1 WHERE id=?", common+" 新标题", id); err != nil {
+		t.Fatal(err)
+	}
+	if titles, err := env.svc.Suggest(ctx, prefix); err != nil || len(titles) != 0 {
+		t.Fatalf("索引滞后时错误返回 %v，错误 %v", titles, err)
 	}
 }
 
@@ -634,6 +655,7 @@ func TestActiveTags(t *testing.T) {
 	if err := refreshActiveTags(ctx, env.es, env.svc.rdb, index, now); err != nil {
 		t.Fatal(err)
 	}
+	addPost(t, env, "公开标签", "当前仍可浏览", []string{"redis", "go", "mysql"})
 	if ttl := env.svc.rdb.TTL(ctx, activeTagsKey).Val(); ttl < 3*time.Hour-time.Minute || ttl > 3*time.Hour {
 		t.Fatalf("active tags TTL = %v, want 3h", ttl)
 	}
@@ -656,5 +678,27 @@ func TestActiveTags(t *testing.T) {
 	}
 	if tags, err := env.svc.ActiveTags(ctx); err != nil || tags == nil || len(tags) != 0 {
 		t.Fatalf("active tags after window elapsed = %v, err %v", tags, err)
+	}
+}
+
+func TestOnlyCurrentPublicTags(t *testing.T) {
+	env := integrationEnv(t)
+	ctx := t.Context()
+	one, two, three := secretWord(), secretWord(), secretWord()
+	first := addPost(t, env, "公开记录", "第一个标签", []string{one})
+	second := addPost(t, env, "治理记录", "第二个标签", []string{two})
+	addPost(t, env, "另一篇", "第三个标签", []string{three})
+	cached, _ := json.Marshal([]string{three, two, one})
+	if err := env.svc.rdb.Set(ctx, activeTagsKey, cached, time.Hour).Err(); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := env.db.ExecContext(ctx, "UPDATE posts SET visibility='private' WHERE id=?", first); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := env.db.ExecContext(ctx, "UPDATE posts SET hidden_at=NOW(3) WHERE id=?", second); err != nil {
+		t.Fatal(err)
+	}
+	if got, err := env.svc.ActiveTags(ctx); err != nil || !slices.Equal(got, []string{three}) {
+		t.Fatal("旧聚合包含不再公开的独有标签", got, err)
 	}
 }

@@ -1,0 +1,43 @@
+git version 2.51.0.windows.1
+通过 cherry main topic
+通过 describe --tags --exact-match HEAD
+通过 shortlog -sn HEAD
+通过 log --merges --format=%s
+通过 log --first-parent --format=%s
+通过 config --show-origin --get core.autocrlf
+通过 config --local --show-scope --get core.autocrlf
+通过 check-attr eol -- notes.txt
+通过 ls-files --eol -- notes.txt
+通过 grep --cached first
+通过 range-diff HEAD^1..topic HEAD^1..topic
+通过 rev-list --count HEAD
+通过 rev-list --count --merges HEAD
+通过 branch --contains HEAD
+通过 diff --stat HEAD^1 HEAD
+通过 diff --numstat HEAD^1 HEAD
+通过 show-ref --verify refs/heads/main
+通过 rev-parse --is-inside-work-tree
+通过 -C empty.git rev-parse --is-inside-work-tree
+第五套样例
+通过 cat-file -t HEAD
+通过 cat-file -s HEAD:notes.txt
+通过 symbolic-ref -q HEAD
+通过 log --no-merges --topo-order --format=%s
+通过 ls-tree -r --name-only HEAD
+通过 tag --points-at HEAD
+通过 check-ref-format --branch work/log
+通过 merge-base --is-ancestor topic main
+通过 branch --merged main
+通过 show -s --format=%s HEAD
+通过 diff --quiet
+通过 rev-parse --show-toplevel
+通过 rev-parse --is-shallow-repository
+通过 for-each-ref --sort=refname --format=%(refname:short) refs/heads/
+通过 diff --name-only HEAD^1 HEAD
+通过 diff --name-status HEAD^1 HEAD
+通过 tag --sort=-version:refname --list v*
+通过 check-ref-format --branch work..log，预期退出码 128
+通过 merge-base --is-ancestor main topic，预期退出码 1
+通过 diff --quiet HEAD^1 HEAD，预期退出码 1
+通过 config --local --get xns.missing，预期退出码 1
+通过 symbolic-ref -q HEAD，预期退出码 1

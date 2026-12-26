@@ -1,0 +1,185 @@
+{
+  "at": "2026-12-26T05:44:08.973Z",
+  "question": "为什么 find 找到了 node_modules 里的日志，fd 却没找到？",
+  "ready": 1009,
+  "posts": [
+    {
+      "key": "ignore",
+      "id": "01a2b0e0-a8d0-780e-9ca9-a042986857db",
+      "revision": 1,
+      "title": "项目里的忽略规则，为什么 fd 会跳过 node_modules",
+      "edit_version": 3
+    },
+    {
+      "key": "compare",
+      "id": "01a2b0e0-a9c4-7775-9333-9c205e24beb2",
+      "revision": 1,
+      "title": "一次文件查找实验，比较 find、fd 和 --no-ignore",
+      "edit_version": 3
+    }
+  ],
+  "result": {
+    "tag": "",
+    "follow_up": "",
+    "results": [
+      "01a2b0e0-a8d0-780e-9ca9-a042986857db",
+      "01a2b0e0-a9c4-7775-9333-9c205e24beb2"
+    ],
+    "events": [
+      {
+        "event": "status",
+        "request_id": "37c6df0f-57f9-44a1-a390-6ff535ebc1a3",
+        "text": "正在查找相关帖子"
+      },
+      {
+        "event": "status",
+        "request_id": "37c6df0f-57f9-44a1-a390-6ff535ebc1a3",
+        "text": "模型暂不可用或引用校验未通过，以下为已核验原文。",
+        "code": "model_timeout"
+      },
+      {
+        "event": "sources",
+        "request_id": "37c6df0f-57f9-44a1-a390-6ff535ebc1a3",
+        "sources": [
+          {
+            "number": 1,
+            "post_id": "01a2b0e0-a9c4-7775-9333-9c205e24beb2",
+            "revision": 1,
+            "title": "一次文件查找实验，比较 find、fd 和 --no-ignore",
+            "anchor": "L3",
+            "heading": "现场验证",
+            "quote": "在仓库根目录依次运行 find . -name '*.log'、fd -e log 和 fd --no-ignore -e log 对照。第一条与第三条都列出 node_modules/app.log，第二条没有输出。",
+            "url": "/post/01a2b0e0-a9c4-7775-9333-9c205e24beb2?revision=1#L3"
+          }
+        ]
+      },
+      {
+        "event": "paragraph",
+        "request_id": "37c6df0f-57f9-44a1-a390-6ff535ebc1a3",
+        "text": "在仓库根目录依次运行 find . -name '*.log'、fd -e log 和 fd --no-ignore -e log 对照。第一条与第三条都列出 node_modules/app.log，第二条没有输出。",
+        "mode": "extract",
+        "citations": [
+          1
+        ]
+      },
+      {
+        "event": "done",
+        "request_id": "37c6df0f-57f9-44a1-a390-6ff535ebc1a3",
+        "code": "ok",
+        "mode": "extract",
+        "timings": {
+          "retrieval_ms": 62.839,
+          "verification_ms": 8.389,
+          "model_ms": 2200.261,
+          "total_ms": 2272.143,
+          "first_ms": 2271.096,
+          "shared_candidates": true,
+          "vector": true,
+          "searches": 1,
+          "model_calls": 1,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "fallback": "model_timeout"
+        }
+      }
+    ]
+  },
+  "empty": {
+    "tag": "数据库",
+    "follow_up": "",
+    "results": [],
+    "events": [
+      {
+        "event": "status",
+        "request_id": "e29df294-94d8-4d39-a9e8-f68cb4020027",
+        "text": "正在查找相关帖子"
+      },
+      {
+        "event": "done",
+        "request_id": "e29df294-94d8-4d39-a9e8-f68cb4020027",
+        "text": "社区暂未找到可靠答案。当前范围内证据不足。",
+        "code": "insufficient",
+        "mode": "extract",
+        "timings": {
+          "retrieval_ms": 21.746000000000002,
+          "verification_ms": 0,
+          "model_ms": 0,
+          "total_ms": 21.747,
+          "first_ms": 0,
+          "shared_candidates": true,
+          "vector": false,
+          "searches": 2,
+          "model_calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0
+        }
+      }
+    ]
+  },
+  "follow": {
+    "tag": "Linux",
+    "follow_up": "具体验证步骤是什么？",
+    "results": [
+      "01a2b0e0-a8d0-780e-9ca9-a042986857db",
+      "01a2b0e0-a9c4-7775-9333-9c205e24beb2"
+    ],
+    "events": [
+      {
+        "event": "status",
+        "request_id": "94dd56a3-9346-4dbc-97c7-ab65d58e1cb2",
+        "text": "正在查找相关帖子"
+      },
+      {
+        "event": "status",
+        "request_id": "94dd56a3-9346-4dbc-97c7-ab65d58e1cb2",
+        "text": "模型暂不可用或引用校验未通过，以下为已核验原文。",
+        "code": "model_timeout"
+      },
+      {
+        "event": "sources",
+        "request_id": "94dd56a3-9346-4dbc-97c7-ab65d58e1cb2",
+        "sources": [
+          {
+            "number": 1,
+            "post_id": "01a2b0e0-a9c4-7775-9333-9c205e24beb2",
+            "revision": 1,
+            "title": "一次文件查找实验，比较 find、fd 和 --no-ignore",
+            "anchor": "L3",
+            "heading": "现场验证",
+            "quote": "在仓库根目录依次运行 find . -name '*.log'、fd -e log 和 fd --no-ignore -e log 对照。第一条与第三条都列出 node_modules/app.log，第二条没有输出。",
+            "url": "/post/01a2b0e0-a9c4-7775-9333-9c205e24beb2?revision=1#L3"
+          }
+        ]
+      },
+      {
+        "event": "paragraph",
+        "request_id": "94dd56a3-9346-4dbc-97c7-ab65d58e1cb2",
+        "text": "在仓库根目录依次运行 find . -name '*.log'、fd -e log 和 fd --no-ignore -e log 对照。第一条与第三条都列出 node_modules/app.log，第二条没有输出。",
+        "mode": "extract",
+        "citations": [
+          1
+        ]
+      },
+      {
+        "event": "done",
+        "request_id": "94dd56a3-9346-4dbc-97c7-ab65d58e1cb2",
+        "code": "ok",
+        "mode": "extract",
+        "timings": {
+          "retrieval_ms": 26.015,
+          "verification_ms": 7.213,
+          "model_ms": 2200.108,
+          "total_ms": 2233.339,
+          "first_ms": 2232.288,
+          "shared_candidates": false,
+          "vector": true,
+          "searches": 1,
+          "model_calls": 1,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "fallback": "model_timeout"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+git version 2.51.0.windows.1
+通过 cherry main topic
+通过 describe --tags --exact-match HEAD
+通过 shortlog -sn HEAD
+通过 log --merges --format=%s
+通过 log --first-parent --format=%s
+通过 config --show-origin --get core.autocrlf
+通过 config --local --show-scope --get core.autocrlf
+通过 check-attr eol -- notes.txt
+通过 ls-files --eol -- notes.txt
+通过 grep --cached first
+通过 range-diff HEAD^1..topic HEAD^1..topic
+通过 rev-list --count HEAD
+通过 rev-list --count --merges HEAD
+通过 branch --contains HEAD
+通过 diff --stat HEAD^1 HEAD
+通过 diff --numstat HEAD^1 HEAD
+通过 show-ref --verify refs/heads/main
+通过 rev-parse --is-inside-work-tree
+通过 -C empty.git rev-parse --is-inside-work-tree

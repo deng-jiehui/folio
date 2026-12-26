@@ -1,0 +1,67 @@
+go version go1.26.8 windows/amd64
+v24.19.0
+go vet ./... 通过
+✔ 本地演练账号显式返回注册标识，避免误授权 (27.3567ms)
+✔ 演示和评测输出默认在临时目录，交付证据须显式指定 (0.7867ms)
+✔ 演示记录不能覆盖下次启动所需的帖子编号 (0.2838ms)
+✔ 演练账号只在下架时获权，审核失败也立即撤销 (1.5587ms)
+✔ 不能把缺失的第二条必要证据计为正确答案 (1.0452ms)
+✔ 错版本、错来源和额外断言必须扣分 (1.0206ms)
+✔ 故障和空响应不能计为正确拒答 (0.3112ms)
+✔ 重复同一条判断和重复编号不能增加有据判断数 (1.4482ms)
+✔ 编号必须是从一开始的正整数，故障行不能获得正确或拒答分 (0.7397ms)
+✔ 前五至少命中一篇、所需全命中和平均倒数排名分别统计 (3.5213ms)
+✔ 汇总不能跳过丢题或使用重复题补足样本 (3.8438ms)
+✔ 达标判定包含失败与缺失计时，禁止仅报告幸存样本 (1.047ms)
+✔ 不同问法使用独立题集，不接受任意文件路径 (3.7409ms)
+✔ 离线复核逐字节比对，任何模式都不覆盖旧报告 (4.6238ms)
+✔ 第 3 套合成问题与此前题集和演示不重合，逐条核对行号和必需原文 (5.3093ms)
+✔ 第 4 套合成问题与此前题集和演示不重合，逐条核对行号和必需原文 (4.0092ms)
+✔ 复核页对照原句而非复述，展示失分和版本，剔除本机状态 (64.673ms)
+✔ 原文中包含结束标签也无法改变独立复核页的结构 (1.326ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 683.5639
+
+> xiaonianshu@1.0.0 test
+> node --experimental-strip-types --test tests/*.test.ts
+
+✔ 搜索高亮只保留标记边界，其他内容作为纯文本 (1.266ms)
+✔ SSE 接收分片中文、回车换行和注释，丢弃其他请求 (5.6956ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 275.579
+test_package_excludes_local_state (test_release.ReleaseTests.test_package_excludes_local_state) ... ok
+test_prior_checksum_prevents_partial_delivery (test_release.ReleaseTests.test_prior_checksum_prevents_partial_delivery) ... ok
+test_snapshot_excludes_raw_service_files (test_release.ReleaseTests.test_snapshot_excludes_raw_service_files) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.034s
+
+OK
+test_only_registered_app_logs (test_log_audit.LogAuditTests.test_only_registered_app_logs) ... ok
+test_patterns_and_body (test_log_audit.LogAuditTests.test_patterns_and_body) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.006s
+
+OK
+test_reject_invalid_input (__main__.EncoderTests) ... ok
+test_shape_and_similarity (__main__.EncoderTests) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.178s
+
+OK
+通过。错误项目、缺失备份、错误摘要、错配对象和非预期路径均在容器启动前终止。
+环境变量和工作目录保持不变，支持独立评测项目

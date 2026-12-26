@@ -1,0 +1,177 @@
+{
+  "browser": "159.0.8154.113",
+  "started": "2026-12-26T08:20:25.830Z",
+  "screens": [
+    {
+      "filename": "home",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "contentWidth": 1440
+    },
+    {
+      "filename": "hot",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "contentWidth": 1440
+    },
+    {
+      "filename": "suggest",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "contentWidth": 1440
+    },
+    {
+      "filename": "answer",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "contentWidth": 1440
+    },
+    {
+      "filename": "sources",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "contentWidth": 1440
+    },
+    {
+      "filename": "citation",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "contentWidth": 1440
+    },
+    {
+      "filename": "article",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "contentWidth": 1440
+    },
+    {
+      "filename": "follow",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "contentWidth": 1440
+    },
+    {
+      "filename": "insufficient",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "contentWidth": 1440
+    },
+    {
+      "filename": "insufficient-detail",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "contentWidth": 1440
+    },
+    {
+      "filename": "home-768",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "contentWidth": 768
+    },
+    {
+      "filename": "home-320",
+      "viewport": {
+        "width": 320,
+        "height": 844
+      },
+      "contentWidth": 320
+    },
+    {
+      "filename": "home-390",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "contentWidth": 390
+    },
+    {
+      "filename": "mobile-answer",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "contentWidth": 390
+    },
+    {
+      "filename": "code",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "contentWidth": 1440
+    },
+    {
+      "filename": "comments",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "contentWidth": 1440
+    },
+    {
+      "filename": "register",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "contentWidth": 1440
+    },
+    {
+      "filename": "editor",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "contentWidth": 1440
+    },
+    {
+      "filename": "mobile-preview",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "contentWidth": 390
+    },
+    {
+      "filename": "drafts",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "contentWidth": 1440
+    }
+  ],
+  "checks": [
+    "浏览热门、标签和联想共 0 次问答",
+    "按发布修订打开第 3 行，返回恢复 155 px，未重发问答",
+    "追问重新查证，切换数据库标签后无结论和引用",
+    "Git 分支 实搜跳转到 Git 分支各自多了几次提交？",
+    "Go 并发 实搜跳转到 Go 并发里，接收方提前退出怎么办？",
+    "有图与无图卡片、代码复制、两级讨论、注册界面、编辑预览与草稿箱可用"
+  ],
+  "answerRequests": 6,
+  "pageErrors": 0,
+  "ended": "2026-12-26T08:20:41.036Z"
+}

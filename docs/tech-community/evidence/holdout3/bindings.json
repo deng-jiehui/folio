@@ -1,0 +1,635 @@
+{
+  "sha256": "3549dd8f31acf6eed04ffe89be7b5c838d538225e6c8d5fc90440f615bb420bc",
+  "posts": [
+    {
+      "key": "SH01",
+      "id": "01a2b1e8-519c-7307-94e1-dfef29220139",
+      "revision": 1,
+      "title": "反馈匹配结果时别漏掉行号",
+      "edit_version": 3
+    },
+    {
+      "key": "SH02",
+      "id": "01a2b1e8-52d0-7976-981d-bf32544b3626",
+      "revision": 1,
+      "title": "整份日志只想看头两条警告",
+      "edit_version": 3
+    },
+    {
+      "key": "SH03",
+      "id": "01a2b1e8-5408-7b3a-bf68-81188abd1346",
+      "revision": 1,
+      "title": "名单不齐，最后一个人的部门在哪一列",
+      "edit_version": 3
+    },
+    {
+      "key": "SH04",
+      "id": "01a2b1e8-555a-71f9-a05d-212bbe24dc12",
+      "revision": 1,
+      "title": "从路径取最后一段名称",
+      "edit_version": 3
+    },
+    {
+      "key": "SH04b",
+      "id": "01a2b1e8-56ad-713f-8bd5-271f66957bde",
+      "revision": 1,
+      "title": "批量检查路径前先获得父目录",
+      "edit_version": 3
+    },
+    {
+      "key": "SH05",
+      "id": "01a2b1e8-57eb-769a-b1f2-f0dae7483d29",
+      "revision": 1,
+      "title": "快捷入口里保存的不是绝对路径",
+      "edit_version": 3
+    },
+    {
+      "key": "SH06",
+      "id": "01a2b1e8-591c-7491-ac36-b435b87e2825",
+      "revision": 1,
+      "title": "只给一次日期命令换语言环境",
+      "edit_version": 3
+    },
+    {
+      "key": "SH07",
+      "id": "01a2b1e8-5a6d-7b4e-8bc4-7bd1e81efda1",
+      "revision": 1,
+      "title": "对比两段看起来一样的字节",
+      "edit_version": 3
+    },
+    {
+      "key": "SH08",
+      "id": "01a2b1e8-5bae-7a25-aa34-d6a4f0b0e89b",
+      "revision": 1,
+      "title": "编号从一到十二，按文件名排时顺序乱了",
+      "edit_version": 3
+    },
+    {
+      "key": "SH09",
+      "id": "01a2b1e8-5d1d-7301-be7e-495e73b52d88",
+      "revision": 1,
+      "title": "把日志的末尾放在最前面",
+      "edit_version": 3
+    },
+    {
+      "key": "SH10",
+      "id": "01a2b1e8-5de5-7305-9427-84c21fcc5301",
+      "revision": 1,
+      "title": "检查清单但不重新排列",
+      "edit_version": 3
+    },
+    {
+      "key": "SH10b",
+      "id": "01a2b1e8-5f38-7c17-bedb-ae1d84bb35e6",
+      "revision": 1,
+      "title": "脚本把无序和读失败当成一回事",
+      "edit_version": 3
+    },
+    {
+      "key": "SH11",
+      "id": "01a2b1e8-5feb-77ca-bc4f-32cd36f62065",
+      "revision": 1,
+      "title": "对齐纯文本报告的列",
+      "edit_version": 3
+    },
+    {
+      "key": "SH12",
+      "id": "01a2b1e8-60a2-7179-b929-db01e59129d4",
+      "revision": 1,
+      "title": "自动任务里看到的用户名与登录名不同",
+      "edit_version": 3
+    },
+    {
+      "key": "SH13",
+      "id": "01a2b1e8-615a-791c-9310-68508beec882",
+      "revision": 1,
+      "title": "交接前留存的日期栏格式",
+      "edit_version": 3
+    },
+    {
+      "key": "SH14",
+      "id": "01a2b1e8-6213-78d5-9a9d-2791a69413df",
+      "revision": 1,
+      "title": "迁移后日期栏保留八个数字",
+      "edit_version": 3
+    },
+    {
+      "key": "SH15",
+      "id": "01a2b1e8-62cb-763f-9571-ea4f173d169b",
+      "revision": 1,
+      "title": "相同退出状态的两个来源",
+      "edit_version": 3
+    },
+    {
+      "key": "SH16",
+      "id": "01a2b1e8-6373-792e-ae77-4f679278fbff",
+      "revision": 1,
+      "title": "窄终端里长英文单词被分开了",
+      "edit_version": 3
+    },
+    {
+      "key": "VC01",
+      "id": "01a2b1e8-6413-7800-ade8-a544cc55f155",
+      "revision": 1,
+      "title": "版本周报的贡献者统计",
+      "edit_version": 3
+    },
+    {
+      "key": "VC02",
+      "id": "01a2b1e8-64d4-76d2-b72a-424260c91b92",
+      "revision": 1,
+      "title": "有标签却没有生成版本描述",
+      "edit_version": 3
+    },
+    {
+      "key": "VC03",
+      "id": "01a2b1e8-659b-7b1a-8b1a-d5916e9257e6",
+      "revision": 1,
+      "title": "审查历史上的合并节点",
+      "edit_version": 3
+    },
+    {
+      "key": "VC04",
+      "id": "01a2b1e8-6652-7ca5-8ee1-2397276e0cdd",
+      "revision": 1,
+      "title": "从主线回看每次合并",
+      "edit_version": 3
+    },
+    {
+      "key": "VC05",
+      "id": "01a2b1e8-66fb-7a64-8e57-2a0e029918e7",
+      "revision": 1,
+      "title": "用户配置盖住了系统设置吗",
+      "edit_version": 3
+    },
+    {
+      "key": "VC05b",
+      "id": "01a2b1e8-67b2-7ed7-b455-70d153ed7bb5",
+      "revision": 1,
+      "title": "同一个配置项可能来自多个层级",
+      "edit_version": 3
+    },
+    {
+      "key": "VC06",
+      "id": "01a2b1e8-684c-7b89-a9cd-30143ac76e6f",
+      "revision": 1,
+      "title": "文件的换行规则从属性表里查",
+      "edit_version": 3
+    },
+    {
+      "key": "VC07",
+      "id": "01a2b1e8-6901-7996-9c80-0feb9e613e15",
+      "revision": 1,
+      "title": "暂存区与磁盘的行尾不一样",
+      "edit_version": 3
+    },
+    {
+      "key": "VC08",
+      "id": "01a2b1e8-69bb-747a-87c6-6588b1e9085a",
+      "revision": 1,
+      "title": "只从下一次提交的快照中搜词",
+      "edit_version": 3
+    },
+    {
+      "key": "VC09",
+      "id": "01a2b1e8-6a66-7515-8f8c-1df420fc30c7",
+      "revision": 1,
+      "title": "新旧两轮评审意见如何对照",
+      "edit_version": 3
+    },
+    {
+      "key": "VC10",
+      "id": "01a2b1e8-6b30-7675-b3f2-e89ca0bd4da9",
+      "revision": 1,
+      "title": "当前历史有多少个提交对象",
+      "edit_version": 3
+    },
+    {
+      "key": "VC10b",
+      "id": "01a2b1e8-6bd5-7b72-8226-a6cc1d6f3cbb",
+      "revision": 1,
+      "title": "把合并节点单独计数",
+      "edit_version": 3
+    },
+    {
+      "key": "VC11",
+      "id": "01a2b1e8-6cac-75a3-98a3-34dab3afb674",
+      "revision": 1,
+      "title": "修复已经进入了哪些分支",
+      "edit_version": 3
+    },
+    {
+      "key": "VC12",
+      "id": "01a2b1e8-6d74-7ebb-8a6d-8aa5b01d727e",
+      "revision": 1,
+      "title": "上游换了提交编号，还能对照补丁吗",
+      "edit_version": 3
+    },
+    {
+      "key": "VC13",
+      "id": "01a2b1e8-6e23-785d-9675-18076805811c",
+      "revision": 1,
+      "title": "终端报告保留简单的增删图",
+      "edit_version": 3
+    },
+    {
+      "key": "VC14",
+      "id": "01a2b1e8-6ed8-73b5-ade8-7340d66d7cbd",
+      "revision": 1,
+      "title": "采集脚本需要能分列的增删计数",
+      "edit_version": 3
+    },
+    {
+      "key": "VC15",
+      "id": "01a2b1e8-6f9d-7c10-853a-de92674f20ee",
+      "revision": 1,
+      "title": "工作树检测和是否存在仓库是两回事",
+      "edit_version": 3
+    },
+    {
+      "key": "VC16",
+      "id": "01a2b1e8-703e-7d3f-8bab-a950ddd2a8f9",
+      "revision": 1,
+      "title": "分支与标签重名时的完整引用名",
+      "edit_version": 3
+    },
+    {
+      "key": "RS01",
+      "id": "01a2b1e8-70fe-7330-8e11-e291032da41f",
+      "revision": 1,
+      "title": "为什么延迟调用看到的是旧值",
+      "edit_version": 3
+    },
+    {
+      "key": "RS02",
+      "id": "01a2b1e8-71d4-7bb0-bf84-a9daa4dc1649",
+      "revision": 1,
+      "title": "多项清理工作的执行顺序",
+      "edit_version": 3
+    },
+    {
+      "key": "RS03",
+      "id": "01a2b1e8-728c-7cbe-9b68-c03e885e3842",
+      "revision": 1,
+      "title": "列数不固定的文件读到中间就报错",
+      "edit_version": 3
+    },
+    {
+      "key": "RS04",
+      "id": "01a2b1e8-7504-7c58-8edb-d821161e4354",
+      "revision": 1,
+      "title": "一行中文的长度比想象中大",
+      "edit_version": 3
+    },
+    {
+      "key": "RS04b",
+      "id": "01a2b1e8-75cd-7208-8a76-ccb800673ad2",
+      "revision": 1,
+      "title": "给文本检查加一个码点计数",
+      "edit_version": 3
+    },
+    {
+      "key": "RS05",
+      "id": "01a2b1e8-7674-7e0e-b3bb-a8dfb523f5ff",
+      "revision": 1,
+      "title": "空的环境值也可能是有效配置",
+      "edit_version": 3
+    },
+    {
+      "key": "RS06",
+      "id": "01a2b1e8-772c-74e2-ac28-d9154c38e478",
+      "revision": 1,
+      "title": "一个输入框兼容多种整数写法",
+      "edit_version": 3
+    },
+    {
+      "key": "RS07",
+      "id": "01a2b1e8-77d4-7d2c-9495-ef3f29e5e350",
+      "revision": 1,
+      "title": "空格、换行混用时切出来的字段",
+      "edit_version": 3
+    },
+    {
+      "key": "RS08",
+      "id": "01a2b1e8-785d-7b90-b4bd-02f9b3b08aa8",
+      "revision": 1,
+      "title": "缓存的响应内容跟着缓冲区变了",
+      "edit_version": 3
+    },
+    {
+      "key": "RS09",
+      "id": "01a2b1e8-78f6-76e9-be8c-de97b5ed4246",
+      "revision": 1,
+      "title": "迁移前保留原映射对象",
+      "edit_version": 3
+    },
+    {
+      "key": "RS10",
+      "id": "01a2b1e8-79b0-717a-8e2d-f6a3b00f6a53",
+      "revision": 1,
+      "title": "新模块消掉循环后还有映射吗",
+      "edit_version": 3
+    },
+    {
+      "key": "RS11",
+      "id": "01a2b1e8-7a45-7908-91b7-ca2442b70f8b",
+      "revision": 1,
+      "title": "测量一段操作用了多久",
+      "edit_version": 3
+    },
+    {
+      "key": "RS11b",
+      "id": "01a2b1e8-7ad3-7bd0-825e-e086e26b0d1a",
+      "revision": 1,
+      "title": "跨进程传一个开始时间的限制",
+      "edit_version": 3
+    },
+    {
+      "key": "RS12",
+      "id": "01a2b1e8-7b6c-7681-bb25-db73bc1793de",
+      "revision": 1,
+      "title": "多个任务都成功时如何汇总",
+      "edit_version": 3
+    },
+    {
+      "key": "RS13",
+      "id": "01a2b1e8-7bf5-722e-b75e-7e140dc02099",
+      "revision": 1,
+      "title": "复制结束后检查不到读取结束错误",
+      "edit_version": 3
+    },
+    {
+      "key": "RS14",
+      "id": "01a2b1e8-7c8e-71d5-812d-0413fdbdfc26",
+      "revision": 1,
+      "title": "克隆后改子对象仍会影响原切片",
+      "edit_version": 3
+    },
+    {
+      "key": "RS15",
+      "id": "01a2b1e8-7d27-7485-90ec-1e211078d03b",
+      "revision": 1,
+      "title": "双后缀归档名只拆出最后一段",
+      "edit_version": 3
+    },
+    {
+      "key": "RS16",
+      "id": "01a2b1e8-7dcd-7ea0-b52f-429342af28b8",
+      "revision": 1,
+      "title": "不能把临时对象池用作固定队列",
+      "edit_version": 3
+    },
+    {
+      "key": "IM01",
+      "id": "01a2b1e8-7e66-70a1-b8ab-f3468f4ee5a9",
+      "revision": 1,
+      "title": "精简镜像里找不到进程查看命令",
+      "edit_version": 3
+    },
+    {
+      "key": "IM02",
+      "id": "01a2b1e8-7eea-7325-a023-7a2191304085",
+      "revision": 1,
+      "title": "批处理脚本为什么一直等不到输出",
+      "edit_version": 3
+    },
+    {
+      "key": "IM03",
+      "id": "01a2b1e8-7f69-77ae-bac6-53147ab904a3",
+      "revision": 1,
+      "title": "检查本地卷的路径字段",
+      "edit_version": 3
+    },
+    {
+      "key": "IM04",
+      "id": "01a2b1e8-7ff3-73d7-b0a2-f4a952a2d860",
+      "revision": 1,
+      "title": "先区分镜像和容器的占用",
+      "edit_version": 3
+    },
+    {
+      "key": "IM04b",
+      "id": "01a2b1e8-808b-75fa-8e90-fe2700ae68b6",
+      "revision": 1,
+      "title": "镜像列表中的大小不能直接相加",
+      "edit_version": 3
+    },
+    {
+      "key": "IM05",
+      "id": "01a2b1e8-8124-7b3c-9917-56d721795a89",
+      "revision": 1,
+      "title": "镜像创建命令的尾部变成了省略号",
+      "edit_version": 3
+    },
+    {
+      "key": "IM06",
+      "id": "01a2b1e8-81bc-7a83-a73a-f6157657c23b",
+      "revision": 1,
+      "title": "同一网络里的服务名解析",
+      "edit_version": 3
+    },
+    {
+      "key": "IM07",
+      "id": "01a2b1e8-8257-72f0-8044-a3621e20ef4e",
+      "revision": 1,
+      "title": "网络清单里查成员",
+      "edit_version": 3
+    },
+    {
+      "key": "IM08",
+      "id": "01a2b1e8-82ed-7b04-b0ee-368067e3b52a",
+      "revision": 1,
+      "title": "跨服务核对消息的先后顺序",
+      "edit_version": 3
+    },
+    {
+      "key": "IM09",
+      "id": "01a2b1e8-8387-7b31-a8af-322de2b8c117",
+      "revision": 1,
+      "title": "在一个阶段里写了两条默认命令",
+      "edit_version": 3
+    },
+    {
+      "key": "IM10",
+      "id": "01a2b1e8-8430-79c7-a01c-5b413bdbd48b",
+      "revision": 1,
+      "title": "客户端和引擎可能不在同一台主机",
+      "edit_version": 3
+    },
+    {
+      "key": "IM10b",
+      "id": "01a2b1e8-84e7-7854-b962-2408c519a10b",
+      "revision": 1,
+      "title": "把引擎版本读到检查脚本里",
+      "edit_version": 3
+    },
+    {
+      "key": "IM11",
+      "id": "01a2b1e8-85bb-759a-9416-6a1d2d86349a",
+      "revision": 1,
+      "title": "项目实际启动了哪些镜像",
+      "edit_version": 3
+    },
+    {
+      "key": "IM12",
+      "id": "01a2b1e8-86af-75a2-b726-7a018c7dea0d",
+      "revision": 1,
+      "title": "预先列出项目所需的镜像",
+      "edit_version": 3
+    },
+    {
+      "key": "IM13",
+      "id": "01a2b1e8-8757-75b7-824d-19477b9cdd3d",
+      "revision": 1,
+      "title": "旧任务按角色选择容器",
+      "edit_version": 3
+    },
+    {
+      "key": "IM14",
+      "id": "01a2b1e8-87fd-7e5f-a01c-a7a462647201",
+      "revision": 1,
+      "title": "新任务只关注未通过健康检查的服务",
+      "edit_version": 3
+    },
+    {
+      "key": "IM15",
+      "id": "01a2b1e8-88a7-79e5-9635-98c71c0e110d",
+      "revision": 1,
+      "title": "调试时只关心停止消息",
+      "edit_version": 3
+    },
+    {
+      "key": "IM16",
+      "id": "01a2b1e8-8940-76a6-b2e3-1db307d6b28e",
+      "revision": 1,
+      "title": "两条构建命令之间目录变了",
+      "edit_version": 3
+    },
+    {
+      "key": "QR01",
+      "id": "01a2b1e8-89f9-7a94-83e8-e205a88c49d9",
+      "revision": 1,
+      "title": "两段文字之间多了一个空值",
+      "edit_version": 3
+    },
+    {
+      "key": "QR02",
+      "id": "01a2b1e8-8aa1-7506-b31c-18a6ee149c25",
+      "revision": 1,
+      "title": "地址第二行没有填写，分隔符要怎么处理",
+      "edit_version": 3
+    },
+    {
+      "key": "QR03",
+      "id": "01a2b1e8-8b2b-7757-8d77-ade4290d3a07",
+      "revision": 1,
+      "title": "还不到一小时怎么就差了一天",
+      "edit_version": 3
+    },
+    {
+      "key": "QR04",
+      "id": "01a2b1e8-8bb3-7e21-9d08-c4b3f2e73edf",
+      "revision": 1,
+      "title": "外层数组长度和明细条数对不上",
+      "edit_version": 3
+    },
+    {
+      "key": "QR05",
+      "id": "01a2b1e8-8c8c-7172-9f71-2545f6e30a20",
+      "revision": 1,
+      "title": "给可空数量字段准备一个后备值",
+      "edit_version": 3
+    },
+    {
+      "key": "QR05b",
+      "id": "01a2b1e8-8dae-76cc-b966-f73a6d35fd01",
+      "revision": 1,
+      "title": "库存为零时为什么没有显示默认数量",
+      "edit_version": 3
+    },
+    {
+      "key": "QR06",
+      "id": "01a2b1e8-8e90-7ee2-a160-b25897c7c119",
+      "revision": 1,
+      "title": "外连接之后客户变少了",
+      "edit_version": 3
+    },
+    {
+      "key": "QR07",
+      "id": "01a2b1e8-8f39-7a11-ba88-592a3dc9e91c",
+      "revision": 1,
+      "title": "同一张表给出总数和通过数",
+      "edit_version": 3
+    },
+    {
+      "key": "QR08",
+      "id": "01a2b1e8-8fe2-7001-963b-135fcb51a13a",
+      "revision": 1,
+      "title": "每位客户的最新一笔订单",
+      "edit_version": 3
+    },
+    {
+      "key": "QR09",
+      "id": "01a2b1e8-9087-7a32-9bc6-0819b7ae764d",
+      "revision": 1,
+      "title": "分数相同的两行怎么还有不同的序号",
+      "edit_version": 3
+    },
+    {
+      "key": "QR10",
+      "id": "01a2b1e8-9143-7685-aa5a-50d17b67d816",
+      "revision": 1,
+      "title": "先筛原始记录再计算总额",
+      "edit_version": 3
+    },
+    {
+      "key": "QR10b",
+      "id": "01a2b1e8-920a-73f7-9afb-a3d4c5d8934d",
+      "revision": 1,
+      "title": "按每组的合计金额筛选结果",
+      "edit_version": 3
+    },
+    {
+      "key": "QR11",
+      "id": "01a2b1e8-92c4-72c5-a216-81360b63cae8",
+      "revision": 1,
+      "title": "不提前计算长度也能取得末尾几位",
+      "edit_version": 3
+    },
+    {
+      "key": "QR12",
+      "id": "01a2b1e8-935d-7e7b-a088-c75d47cf859f",
+      "revision": 1,
+      "title": "查找分隔符时有两种异常结果",
+      "edit_version": 3
+    },
+    {
+      "key": "QR13",
+      "id": "01a2b1e8-93e7-7ca0-bed7-6d1164021135",
+      "revision": 1,
+      "title": "旧采集卡记录运行库版本",
+      "edit_version": 3
+    },
+    {
+      "key": "QR14",
+      "id": "01a2b1e8-94bf-75a7-81cc-7b23188ae56b",
+      "revision": 1,
+      "title": "只看版本号不能区分具体构建来源",
+      "edit_version": 3
+    },
+    {
+      "key": "QR15",
+      "id": "01a2b1e8-95c3-7ac2-a60d-e2d95ddd73c1",
+      "revision": 1,
+      "title": "同一组值拼接后顺序变化",
+      "edit_version": 3
+    },
+    {
+      "key": "QR16",
+      "id": "01a2b1e8-9683-7abf-8511-d9a7c38b52c5",
+      "revision": 1,
+      "title": "时间戳传给日期函数后看不到结果",
+      "edit_version": 3
+    }
+  ]
+}

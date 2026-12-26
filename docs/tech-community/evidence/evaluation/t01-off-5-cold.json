@@ -1,0 +1,92 @@
+{
+  "webIndex": "a1a70a89d07b93a17e67a77fd3c65dca5a5123639a646de051bf4f7e6a9ef65a",
+  "api": "400766a1547763eb9bff5c2bc3c11a0db9e278c64a49cbf0b5d4cee5c5f86506",
+  "protocol": "Chrome 可见帧",
+  "started": "2026-12-26T06:24:11.116Z",
+  "groupStart": "2026-12-26T06:24:14.983Z",
+  "browser": "159.0.8154.113",
+  "viewport": {
+    "width": 1440,
+    "height": 1000
+  },
+  "method": "off",
+  "concurrency": 5,
+  "phase": "cold",
+  "definition": "cold 每题新浏览器上下文首提，warm 同页面立即再次提交。服务、依赖和模型常驻。",
+  "completed": "2026-12-26T06:24:16.621Z",
+  "digest": "12d1f7bb3a1199bcd48a5571c2147ef694b6688dd5a1cf7788a615b33e00c8bc",
+  "stats": {
+    "n": 5,
+    "answerable": 5,
+    "negative": 0,
+    "hit5": 0,
+    "correct": 0,
+    "refused": 0,
+    "supported": 0,
+    "judgments": 0,
+    "longest": 0,
+    "refusedTotal": 0,
+    "noAnswer": 5,
+    "errors": 5,
+    "listErrors": 5,
+    "model": 0,
+    "modelCalls": 0,
+    "timeouts": 0,
+    "fallbacks": 0,
+    "vectors": 0,
+    "shared": 0,
+    "supplements": 0,
+    "inputTokens": 0,
+    "outputTokens": 0,
+    "list": {
+      "n": 0,
+      "p50": null,
+      "p95": null
+    },
+    "first": {
+      "n": 0,
+      "p50": null,
+      "p95": null
+    },
+    "complete": {
+      "n": 0,
+      "p50": null,
+      "p95": null
+    },
+    "rejected": {
+      "n": 0,
+      "p50": null,
+      "p95": null
+    },
+    "emptyList": {
+      "n": 0,
+      "p50": null,
+      "p95": null
+    },
+    "transport": {
+      "n": 0,
+      "p50": null,
+      "p95": null
+    },
+    "retrieve": {
+      "n": 0,
+      "p50": null,
+      "p95": null
+    },
+    "verify": {
+      "n": 0,
+      "p50": null,
+      "p95": null
+    },
+    "inference": {
+      "n": 0,
+      "p50": null,
+      "p95": null
+    },
+    "total": {
+      "n": 0,
+      "p50": null,
+      "p95": null
+    }
+  }
+}

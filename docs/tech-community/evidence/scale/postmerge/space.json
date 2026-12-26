@@ -1,0 +1,33 @@
+{
+  "timestamp": "2026-12-26T14:13:32.1354337Z",
+  "docker_kib": {
+    "mysql": 5493756,
+    "elasticsearch": 8999404,
+    "minio": 6510724,
+    "redis": 69332,
+    "kafka": 1624
+  },
+  "host_bytes": {
+    "tmp/scale-01": 15345444779,
+    "tmp/xnsscale01": 216167905
+  },
+  "primary_index_bytes": 9214730372,
+  "index": {
+    "docs": {
+      "count": 2086416
+    },
+    "store": {
+      "size_in_bytes": 9214730372
+    },
+    "indexing": {
+      "index_total": 2086416
+    },
+    "merges": {
+      "current": 0
+    }
+  },
+  "docker_gib": 20.099,
+  "host_gib": 14.493,
+  "total_gib": 34.592,
+  "description": "容器挂载的数据目录按 du -sk 计量，工作目录按文件字节长度合计，含采集与中间文件、依赖及本次解压复验。此估算不含交付 ZIP、容器镜像、模型和虚拟盘预留，也不表示系统盘剩余空间变化。"
+}

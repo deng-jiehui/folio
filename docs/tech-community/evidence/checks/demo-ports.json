@@ -1,0 +1,55 @@
+{
+  "checked": "2026-12-26T09:45:50.2652693Z",
+  "project": "xnsfinal",
+  "area": "Windows 主机已登记的网页、API、两个模型及五种依赖的端口",
+  "web": 200,
+  "ready": {
+    "status": "ok",
+    "deps": {
+      "mysql": "ok",
+      "redis": "ok"
+    }
+  },
+  "ports": [
+    {
+      "LocalAddress": "127.0.0.1",
+      "LocalPort": 5173
+    },
+    {
+      "LocalAddress": "127.0.0.1",
+      "LocalPort": 13306
+    },
+    {
+      "LocalAddress": "127.0.0.1",
+      "LocalPort": 16379
+    },
+    {
+      "LocalAddress": "127.0.0.1",
+      "LocalPort": 18080
+    },
+    {
+      "LocalAddress": "127.0.0.1",
+      "LocalPort": 18450
+    },
+    {
+      "LocalAddress": "127.0.0.1",
+      "LocalPort": 18451
+    },
+    {
+      "LocalAddress": "127.0.0.1",
+      "LocalPort": 19000
+    },
+    {
+      "LocalAddress": "127.0.0.1",
+      "LocalPort": 19001
+    },
+    {
+      "LocalAddress": "127.0.0.1",
+      "LocalPort": 19092
+    },
+    {
+      "LocalAddress": "127.0.0.1",
+      "LocalPort": 19200
+    }
+  ]
+}

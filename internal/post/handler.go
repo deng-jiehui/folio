@@ -20,21 +20,31 @@ import (
 
 // Handler 把笔记模块的业务暴露为 HTTP 接口。
 type Handler struct {
-	svc    *Service
-	users  *user.Service
-	rdb    *redis.Client
-	flight singleflight.Group
+	svc          *Service
+	users        *user.Service
+	rdb          *redis.Client
+	flight       singleflight.Group
+	imageSlots   chan struct{}
+	verifyPublic func(context.Context, *DetailSnapshot) (bool, error)
 }
 
 // NewHandler 创建笔记模块的 HTTP handler。users 用于在详情中带上作者资料。
 func NewHandler(svc *Service, users *user.Service, rdb *redis.Client) *Handler {
-	return &Handler{svc: svc, users: users, rdb: rdb}
+	return &Handler{svc: svc, users: users, rdb: rdb, verifyPublic: svc.matchesPublicSnapshot, imageSlots: make(chan struct{}, 8)}
 }
 
 // RegisterRoutes 在 api 路由组下注册笔记接口。
 // requireAuth 挂在只有作者能调用的接口上；optionalAuth 挂在详情上（作者能看到自己的草稿）。
 func (h *Handler) RegisterRoutes(api *gin.RouterGroup, requireAuth, optionalAuth gin.HandlerFunc) {
 	api.POST("/posts", requireAuth, h.createDraft)
+	api.GET("/posts/:id/content", optionalAuth, h.content)
+	api.GET("/posts/:id/passages", optionalAuth, h.passages)
+	api.GET("/posts/:id/comments", optionalAuth, h.comments)
+	api.POST("/posts/:id/comments", requireAuth, h.comment)
+	api.POST("/posts/:id/reports", requireAuth, h.report)
+	api.POST("/posts/:id/moderation", requireAuth, h.moderate)
+	api.GET("/admin/reports", requireAuth, h.reports)
+	api.GET("/users/me/moderator", requireAuth, h.moderator)
 	api.POST("/posts/:id/uploads", requireAuth, h.presignUpload)
 	api.PUT("/posts/:id/images", requireAuth, h.confirmImage)
 	api.GET("/posts/:id/images/:name", optionalAuth, h.image)
@@ -62,34 +72,31 @@ type postFields struct {
 	PublishedAt *time.Time   `json:"published_at"`
 }
 
-// PostResponse 在笔记信息之外按请求附上临时下载地址，编辑版本只返回给作者。
+// PostResponse 在笔记信息之外附上按版本核验的站内读取地址，编辑版本只返回给作者。
 type PostResponse struct {
 	postFields
 	ContentURL  string `json:"content_url"`
+	Revision    uint64 `json:"revision"`
+	Hidden      bool   `json:"hidden,omitempty"`
 	EditVersion uint64 `json:"edit_version,omitempty"`
 	*Counts
 }
 
 // respond 写出笔记，并带上作者的公开资料。
-func (h *Handler) respond(c *gin.Context, status int, p *Post) {
-	detail, err := h.buildResponse(c.Request.Context(), p)
+func (h *Handler) respond(c *gin.Context, p *Post, editing bool) {
+	author, err := h.users.Get(c.Request.Context(), p.AuthorID)
 	if err != nil {
 		httpx.WriteError(c, err)
 		return
 	}
-	detail.EditVersion = p.EditVersion
-	c.Header("Cache-Control", "private, no-store")
-	c.JSON(status, detail)
-}
-
-func (h *Handler) buildResponse(ctx context.Context, p *Post) (*PostResponse, error) {
-	author, err := h.users.Get(ctx, p.AuthorID)
-	if err != nil {
-		return nil, err
+	detail := &PostResponse{postFields: fieldsFromPost(p, user.ToProfile(author)), Revision: p.Revision, Hidden: p.Hidden, EditVersion: p.EditVersion}
+	var editVersion uint64
+	if editing {
+		editVersion = p.EditVersion
 	}
-	detail := &PostResponse{postFields: fieldsFromPost(p, user.ToProfile(author))}
-	detail.ContentURL, err = h.svc.storage.presignGet(ctx, p.ContentKey)
-	return detail, err
+	detail.ContentURL = h.svc.storage.contentURL(p.ID, p.ContentKey, p.Revision, editVersion)
+	c.Header("Cache-Control", "private, no-store")
+	c.JSON(http.StatusOK, detail)
 }
 
 func fieldsFromPost(p *Post, author user.Profile) postFields {
@@ -214,7 +221,7 @@ func (h *Handler) update(c *gin.Context) {
 		httpx.WriteError(c, toHTTPError(err))
 		return
 	}
-	h.respond(c, http.StatusOK, p)
+	h.respond(c, p, req.Visibility == nil)
 }
 
 func (h *Handler) edit(c *gin.Context) {
@@ -227,7 +234,7 @@ func (h *Handler) edit(c *gin.Context) {
 		httpx.WriteError(c, toHTTPError(err))
 		return
 	}
-	h.respond(c, http.StatusOK, p)
+	h.respond(c, p, true)
 }
 
 func (h *Handler) publishEdit(c *gin.Context) {
@@ -247,7 +254,7 @@ func (h *Handler) publishEdit(c *gin.Context) {
 		httpx.WriteError(c, toHTTPError(err))
 		return
 	}
-	h.respond(c, http.StatusOK, p)
+	h.respond(c, p, false)
 }
 
 func (h *Handler) discardEdit(c *gin.Context) {
@@ -296,44 +303,6 @@ func (h *Handler) confirmImage(c *gin.Context) {
 	c.Status(http.StatusNoContent)
 }
 
-func (h *Handler) image(c *gin.Context) {
-	id, ok := ParsePathID(c)
-	if !ok {
-		return
-	}
-	name := c.Param("name")
-	key := "posts/" + id.String() + "/" + name
-	if !validKey(key, id, kindImage) {
-		httpx.WriteError(c, toHTTPError(ErrPostNotFound))
-		return
-	}
-	ctx, viewer := c.Request.Context(), httpx.OptionalUserID(c)
-	if err := h.checkImage(ctx, viewer, id, name); err != nil {
-		httpx.WriteError(c, toHTTPError(err))
-		return
-	}
-	u, err := h.svc.storage.presignGet(ctx, key)
-	if err != nil {
-		httpx.WriteError(c, err)
-		return
-	}
-	c.Header("Cache-Control", "private, no-store")
-	c.Redirect(http.StatusTemporaryRedirect, u)
-}
-
-// checkImage 检查当前读者能否查看这篇笔记的图片，作者还可以预览自己的图片。
-func (h *Handler) checkImage(ctx context.Context, viewer uint64, id idgen.ID, name string) error {
-	d, err := h.cachedPublic(ctx, viewer, id)
-	if err != nil {
-		return err
-	}
-	if d != nil {
-		return nil
-	}
-	_, err = h.svc.Get(ctx, viewer, id)
-	return err
-}
-
 // publish 发布草稿。
 func (h *Handler) publish(c *gin.Context) {
 	postID, ok := ParsePathID(c)
@@ -353,7 +322,7 @@ func (h *Handler) publish(c *gin.Context) {
 		httpx.WriteError(c, toHTTPError(err))
 		return
 	}
-	h.respond(c, http.StatusOK, p)
+	h.respond(c, p, false)
 }
 
 func (h *Handler) trashAction(c *gin.Context) {
@@ -441,11 +410,7 @@ func (h *Handler) getSource(c *gin.Context) {
 		httpx.WriteError(c, toHTTPError(ErrPostNotFound))
 		return
 	}
-	u, err := h.svc.storage.presignGet(c.Request.Context(), p.ContentKey)
-	if err != nil {
-		httpx.WriteError(c, err)
-		return
-	}
+	u := h.svc.storage.contentURL(p.ID, p.ContentKey, p.Revision, 0)
 	c.Header("Cache-Control", "private, no-store")
 	c.JSON(http.StatusOK, sourceResponse{ID: p.ID, Title: p.Title, ContentURL: u})
 }

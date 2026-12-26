@@ -1,0 +1,42 @@
+增加 2 万个不同查询的验证后，再次运行
+
+go test -count=1 ./... | go vet ./... | gofmt -l
+ok  	folio/internal/answer	0.695s
+ok  	folio/internal/auth	1.617s
+ok  	folio/internal/feed	0.244s
+ok  	folio/internal/httpx	0.307s
+ok  	folio/internal/idgen	0.256s
+ok  	folio/internal/infra	0.246s
+ok  	folio/internal/interaction	0.204s
+ok  	folio/internal/messaging	2.353s
+ok  	folio/internal/passage	0.176s
+ok  	folio/internal/post	0.250s
+ok  	folio/internal/postpack	0.282s
+ok  	folio/internal/ratelimit	0.278s
+ok  	folio/internal/relation	0.883s
+ok  	folio/internal/safelog	0.975s
+ok  	folio/internal/search	0.550s
+ok  	folio/internal/semantic	0.398s
+ok  	folio/internal/user	0.434s
+ok  	folio/scripts/scale/bench	0.172s
+ok  	folio/scripts/scale/loader	0.326s
+ok  	folio/scripts/tech-community	0.182s
+Go 单元测试、vet、格式检查通过
+
+go test -race -p 1 -count=1 ./internal/postpack ./internal/post ./internal/search ./scripts/scale/...
+ok  	folio/internal/postpack	1.219s
+ok  	folio/internal/post	1.289s
+ok  	folio/internal/search	1.246s
+ok  	folio/scripts/scale/bench	1.190s
+ok  	folio/scripts/scale/loader	1.279s
+
+Python 单元测试与 Ruff 检查
+All checks passed!
+15 files already formatted
+Ran 19 tests in 0.062s
+OK
+Ran 5 tests in 0.046s
+OK
+
+交互报告 Chrome 检查
+图表复验通过，4 种宽度，交互组合 48 无外部请求、横向溢出或脚本错误

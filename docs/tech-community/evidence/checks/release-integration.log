@@ -1,0 +1,24 @@
+?   	folio/cmd/api	[no test files]
+?   	folio/cmd/dlq	[no test files]
+?   	folio/cmd/seed-notes	[no test files]
+?   	folio/cmd/worker	[no test files]
+ok  	folio/internal/answer	6.205s
+ok  	folio/internal/auth	5.716s
+?   	folio/internal/config	[no test files]
+?   	folio/internal/counter	[no test files]
+?   	folio/internal/esutil	[no test files]
+ok  	folio/internal/feed	6.455s
+ok  	folio/internal/httpx	1.219s
+ok  	folio/internal/idgen	1.188s
+ok  	folio/internal/infra	1.222s
+ok  	folio/internal/interaction	1.738s
+ok  	folio/internal/messaging	4.577s
+ok  	folio/internal/passage	1.185s
+ok  	folio/internal/post	9.754s
+ok  	folio/internal/ratelimit	2.381s
+ok  	folio/internal/relation	1.861s
+ok  	folio/internal/safelog	1.197s
+ok  	folio/internal/search	11.054s
+ok  	folio/internal/semantic	1.216s
+ok  	folio/internal/user	20.561s
+ok  	folio/scripts/tech-community	1.189s

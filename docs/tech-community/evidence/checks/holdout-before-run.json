@@ -1,0 +1,44 @@
+{
+  "app": "48ae9bec237dd13e54991f25ef5831256497cdc3ed8f51ffc02b1a5d4ded795d",
+  "corpus": "bench/community/corpus-v4.json",
+  "digest": "3549dd8f31acf6eed04ffe89be7b5c838d538225e6c8d5fc90440f615bb420bc",
+  "time": "2026-12-26T08:19:40.206Z",
+  "description": "应用构建后另写的合成技术帖和问题。已核对与此前样例不重合、判断及原文锚点。未由独立评审者人工复核。",
+  "topics": [
+    {
+      "name": "Linux",
+      "answerable": 16,
+      "missing": 4,
+      "multiple": 2
+    },
+    {
+      "name": "Git",
+      "answerable": 16,
+      "missing": 4,
+      "multiple": 2
+    },
+    {
+      "name": "Go",
+      "answerable": 16,
+      "missing": 4,
+      "multiple": 2
+    },
+    {
+      "name": "容器",
+      "answerable": 16,
+      "missing": 4,
+      "multiple": 2
+    },
+    {
+      "name": "数据库",
+      "answerable": 16,
+      "missing": 4,
+      "multiple": 2
+    }
+  ],
+  "anchors": {
+    "L7": 41,
+    "L3": 25,
+    "L5": 24
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "browser": "159.0.8154.113",
+  "started": "2026-12-26T09:26:17.738Z",
+  "touchEmulation": true,
+  "runs": [
+    {
+      "viewport": {
+        "width": 320,
+        "height": 568
+      },
+      "screens": [
+        {
+          "name": "320-account.png",
+          "viewport": 320,
+          "content": 320
+        },
+        {
+          "name": "320-source.png",
+          "viewport": 320,
+          "content": 320
+        },
+        {
+          "name": "320-follow.png",
+          "viewport": 320,
+          "content": 320
+        },
+        {
+          "name": "320-insufficient.png",
+          "viewport": 320,
+          "content": 320
+        }
+      ],
+      "requests": 3,
+      "errors": []
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "screens": [
+        {
+          "name": "390-account.png",
+          "viewport": 390,
+          "content": 390
+        },
+        {
+          "name": "390-source.png",
+          "viewport": 390,
+          "content": 390
+        },
+        {
+          "name": "390-follow.png",
+          "viewport": 390,
+          "content": 390
+        },
+        {
+          "name": "390-insufficient.png",
+          "viewport": 390,
+          "content": 390
+        }
+      ],
+      "requests": 3,
+      "errors": []
+    },
+    {
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "screens": [
+        {
+          "name": "768-account.png",
+          "viewport": 768,
+          "content": 768
+        },
+        {
+          "name": "768-source.png",
+          "viewport": 768,
+          "content": 768
+        },
+        {
+          "name": "768-follow.png",
+          "viewport": 768,
+          "content": 768
+        },
+        {
+          "name": "768-insufficient.png",
+          "viewport": 768,
+          "content": 768
+        }
+      ],
+      "requests": 3,
+      "errors": []
+    }
+  ],
+  "ended": "2026-12-26T09:26:29.507Z"
+}

@@ -39,6 +39,7 @@ type Post struct {
 	ContentSize int64      `db:"content_size"`
 	EditVersion uint64     `db:"edit_version"`
 	Revision    uint64     `db:"revision"`
+	Hidden      bool       `db:"hidden"`
 	CreatedAt   time.Time  `db:"created_at"`
 	PublishedAt *time.Time `db:"published_at"`
 }
@@ -71,9 +72,9 @@ func (t *Tags) Scan(src any) error {
 
 const postColumns = `posts.id, posts.author_id, IF(posts.deleted_at IS NULL,'published','deleted') AS status, posts.visibility, posts.title,
 	posts.description, posts.tags, posts.cover_url, posts.content_key, posts.content_size,
-	posts.created_at, posts.published_at, posts.edit_version, posts.revision`
+	posts.created_at, posts.published_at, posts.edit_version, posts.revision, posts.hidden_at IS NOT NULL AS hidden`
 
-const interactionVisibility = "posts.deleted_at IS NULL AND (posts.visibility = 'public' OR posts.author_id = ?)"
+const interactionVisibility = "posts.deleted_at IS NULL AND posts.hidden_at IS NULL AND (posts.visibility = 'public' OR posts.author_id = ?)"
 
 const firstDraftVersion = 1
 
@@ -91,7 +92,7 @@ func insertDraft(ctx context.Context, db *sqlx.DB, id idgen.ID, authorID uint64)
 // 首发前只有新稿。已发布笔记的修改稿不能出现在普通详情中。
 const initialDraft = `SELECT post_id AS id, author_id, 'draft' AS status,
 	'' AS visibility, title, description, tags, cover_url, content_key, content_size,
-	created_at, NULL AS published_at, draft_version AS edit_version, 1 AS revision
+	created_at, NULL AS published_at, draft_version AS edit_version, 1 AS revision, 0 AS hidden
 	FROM post_drafts WHERE post_id=? AND draft_version IS NOT NULL`
 
 func findPost(ctx context.Context, db *sqlx.DB, id idgen.ID) (*Post, error) {
@@ -151,7 +152,7 @@ func markPublished(ctx context.Context, tx *sqlx.Tx, p *Post) error {
 
 // markDeleted 软删除笔记。
 func markDeleted(ctx context.Context, db sqlx.ExecerContext, id idgen.ID) error {
-	_, err := db.ExecContext(ctx, "UPDATE posts SET deleted_at=NOW(3), edit_version=edit_version+1 WHERE id=?", id)
+	_, err := db.ExecContext(ctx, "UPDATE posts SET deleted_at=NOW(3), revision=revision+1, edit_version=edit_version+1 WHERE id=?", id)
 	if err != nil {
 		return fmt.Errorf("delete post %s: %w", id, err)
 	}

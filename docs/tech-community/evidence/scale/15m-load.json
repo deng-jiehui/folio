@@ -1,0 +1,34 @@
+{
+  "input": {
+    "posts": 1500000,
+    "answers": 1999522,
+    "text_bytes": 3929475045,
+    "stored_bytes": 4829938402,
+    "duplicate_id": 6275,
+    "duplicate_text": 72,
+    "batches": 6000,
+    "by_site": {
+      "askubuntu.com": 125135,
+      "codereview.stackexchange.com": 35878,
+      "datascience.stackexchange.com": 31051,
+      "dba.stackexchange.com": 96894,
+      "devops.stackexchange.com": 5158,
+      "softwareengineering.stackexchange.com": 61239,
+      "stackoverflow.com": 1033832,
+      "unix.stackexchange.com": 110813
+    }
+  },
+  "seconds": 501.242627,
+  "target_bytes": 5368709120,
+  "target_reached": false,
+  "verified": {
+    "mysql_posts": 1500000,
+    "origins": 1500000,
+    "search_posts": 1500000,
+    "indexed_posts": 1500000,
+    "answers": 1999522,
+    "text_bytes": 3929475045,
+    "stored_bytes": 4829938402,
+    "packs": 6000
+  }
+}

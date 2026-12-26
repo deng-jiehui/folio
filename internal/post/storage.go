@@ -7,7 +7,6 @@ import (
 	"fmt"
 	"io"
 	"net/http"
-	"net/url"
 	"path"
 	"regexp"
 	"strings"
@@ -23,7 +22,6 @@ const (
 	presignTTL     = 10 * time.Minute // 预签名上传 URL 的有效期
 	maxContentSize = 1 << 20          // 正文最大 1 MiB
 	maxImageSize   = 8 << 20
-	readTTL        = 2 * time.Minute
 	confirmTimeout = time.Minute // 短于清理消息的十分钟延迟。
 )
 
@@ -106,17 +104,6 @@ func (s *storage) validImageURL(id idgen.ID, ref string) bool {
 	return ref == s.imageURL(id, name) && validKey("posts/"+id.String()+"/"+name, id, kindImage)
 }
 
-func (s *storage) presignGet(ctx context.Context, key string) (string, error) {
-	if key == "" {
-		return "", nil
-	}
-	u, err := s.upload.PresignedGetObject(ctx, s.bucket, key, readTTL, url.Values{"response-cache-control": {"private, no-store"}})
-	if err != nil {
-		return "", fmt.Errorf("presign read %s: %w", key, err)
-	}
-	return u.String(), nil
-}
-
 // confirmImage 只有图片需要稳定地址，重复确认同一张图时复用原文件。
 func (s *storage) confirmImage(ctx context.Context, key string) error {
 	_, err := s.mc.StatObject(ctx, s.bucket, key, minio.StatObjectOptions{})
@@ -126,7 +113,7 @@ func (s *storage) confirmImage(ctx context.Context, key string) error {
 	if minio.ToErrorResponse(err).Code != minio.NoSuchKey {
 		return fmt.Errorf("stat image %s: %w", key, err)
 	}
-	data, err := s.readUpload(ctx, "uploads/"+key, maxImageSize)
+	data, err := s.readBounded(ctx, "uploads/"+key, maxImageSize)
 	if err != nil {
 		return err
 	}
@@ -140,10 +127,10 @@ func (s *storage) confirmImage(ctx context.Context, key string) error {
 	return nil
 }
 
-func (s *storage) readUpload(ctx context.Context, key string, limit int64) ([]byte, error) {
+func (s *storage) readBounded(ctx context.Context, key string, limit int64) ([]byte, error) {
 	obj, err := s.mc.GetObject(ctx, s.bucket, key, minio.GetObjectOptions{})
 	if err != nil {
-		return nil, fmt.Errorf("get upload %s: %w", key, err)
+		return nil, fmt.Errorf("读取对象失败: %w", err)
 	}
 	defer func() { _ = obj.Close() }()
 	data, err := io.ReadAll(io.LimitReader(obj, limit+1))
@@ -151,7 +138,7 @@ func (s *storage) readUpload(ctx context.Context, key string, limit int64) ([]by
 		if minio.ToErrorResponse(err).Code == minio.NoSuchKey {
 			return nil, ErrContentNotUploaded
 		}
-		return nil, fmt.Errorf("read upload %s: %w", key, err)
+		return nil, fmt.Errorf("获取对象数据失败: %w", err)
 	}
 	return data, nil
 }

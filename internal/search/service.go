@@ -9,6 +9,7 @@ import (
 	"math"
 	"strconv"
 	"strings"
+	"unicode"
 
 	"github.com/elastic/go-elasticsearch/v8"
 	"github.com/elastic/go-elasticsearch/v8/esapi"
@@ -17,6 +18,7 @@ import (
 	"folio/internal/esutil"
 	"folio/internal/feed"
 	"folio/internal/idgen"
+	"folio/internal/passage"
 	"folio/internal/post"
 )
 
@@ -34,6 +36,7 @@ type Service struct {
 	rdb   *redis.Client
 	feed  *feed.Service
 	posts *post.Service
+	pairs pairedQueries
 }
 
 // NewService 创建搜索服务。
@@ -75,28 +78,30 @@ type searchResponse struct {
 
 // Search 有关键词时按相关性搜索，否则按首次发布时间浏览。两种查询都可以限定标签。
 func (s *Service) Search(ctx context.Context, viewerID uint64, q, tag, cursor string) (Page, error) {
+	return s.searchPage(ctx, viewerID, q, tag, cursor, "")
+}
+
+func (s *Service) searchPage(ctx context.Context, viewerID uint64, q, tag, cursor, requestID string) (Page, error) {
 	byTime := q == ""
 	after, err := decodeCursor(cursor, byTime, tag)
 	if err != nil {
 		return Page{}, err
 	}
-	var query map[string]any
-	if byTime {
-		query = latestQuery(tag)
+	var resp searchResponse
+	if !byTime && after == nil {
+		resp, _, err = s.keyword(ctx, q, tag, requestID)
 	} else {
-		query = searchQuery(q, tag)
+		query := latestQuery(tag)
+		if !byTime {
+			query = searchQuery(q, tag)
+		}
+		if after != nil {
+			query["search_after"] = after
+		}
+		resp, err = s.execute(ctx, query)
 	}
-	if after != nil {
-		query["search_after"] = after
-	}
-	body, err := esutil.JSONBody(query)
 	if err != nil {
 		return Page{}, err
-	}
-
-	var resp searchResponse
-	if err := esutil.Do(ctx, s.es, esapi.SearchRequest{Index: []string{readIndex}, Body: body, AllowPartialSearchResults: new(false)}, &resp); err != nil {
-		return Page{}, fmt.Errorf("search q=%q tag=%q: %w", q, tag, err)
 	}
 
 	hits := resp.Hits.Hits
@@ -142,19 +147,40 @@ func (s *Service) Search(ctx context.Context, viewerID uint64, q, tag, cursor st
 	return page, nil
 }
 
+// 仅在中文和技术标识符混排时补充相关性信号。纯数字、纯中文和纯命令沿用原查询。
+func focusTerms(q string) string {
+	if strings.IndexFunc(q, func(r rune) bool { return unicode.Is(unicode.Han, r) }) < 0 {
+		return ""
+	}
+	tokens := passage.TechnicalTokens(q)
+	for _, t := range tokens {
+		if strings.IndexFunc(t, unicode.IsLetter) >= 0 {
+			return strings.Join(tokens, " ")
+		}
+	}
+	return ""
+}
+
 // searchQuery 构造搜索的查询 DSL：
 //
 //   - 召回：multi_match 在标题、摘要、正文中匹配，权重 3 : 2 : 1，标题命中最重要。
 //   - 过滤：标签放在 bool.filter 中，只筛选、不参与打分，结果还可以被 ES 缓存。
 //   - 排序：按内容相关性得分倒序，同分时按笔记 ID 倒序，让 search_after 能定位到唯一的位置。
 func searchQuery(q, tag string) map[string]any {
+	fields := []string{"title^3", "description^2", "body"}
 	boolQuery := map[string]any{
 		"must": []any{
 			map[string]any{"multi_match": map[string]any{
 				"query":  q,
-				"fields": []string{"title^3", "description^2", "body"},
+				"fields": fields,
 			}},
 		},
+	}
+	// 同一字段同时提到命令及其参数、错误码的文章优先，仍允许不同文章各回答一部分。
+	if focus := focusTerms(q); focus != "" {
+		boolQuery["should"] = []any{map[string]any{"multi_match": map[string]any{
+			"query": focus, "fields": fields, "operator": "and",
+		}}}
 	}
 	if tag != "" {
 		boolQuery["filter"] = []any{map[string]any{"term": map[string]any{"tags": tag}}}
@@ -199,10 +225,30 @@ func latestQuery(tag string) map[string]any {
 	return query
 }
 
+type suggestion struct {
+	ID     string `json:"_id"`
+	Text   string `json:"text"`
+	Source struct {
+		Title    string `json:"title"`
+		Revision uint64 `json:"revision"`
+		Visible  bool   `json:"visible"`
+	} `json:"_source"`
+}
+
+// 联想字段可能只保存标题前段。只展示索引完整标题、版本和主库公开记录都一致的标题。
+func (o suggestion) currentTitle(p *post.Post) string {
+	if p == nil || !o.Source.Visible || o.Source.Revision == 0 || o.Source.Revision != p.Revision ||
+		o.Source.Title != p.Title || o.Text == "" || !strings.HasPrefix(p.Title, o.Text) {
+		return ""
+	}
+	return p.Title
+}
+
 // Suggest 返回标题以 prefix 开头的笔记标题，用于输入框联想。
 func (s *Service) Suggest(ctx context.Context, prefix string) ([]string, error) {
 	body, err := esutil.JSONBody(map[string]any{
-		"_source": false,
+		"size":    0,
+		"_source": []string{"title", "revision", "visible"},
 		"suggest": map[string]any{"titles": map[string]any{
 			"prefix": prefix,
 			"completion": map[string]any{
@@ -219,19 +265,16 @@ func (s *Service) Suggest(ctx context.Context, prefix string) ([]string, error) 
 	var resp struct {
 		Suggest struct {
 			Titles []struct {
-				Options []struct {
-					ID   string `json:"_id"`
-					Text string `json:"text"`
-				} `json:"options"`
+				Options []suggestion `json:"options"`
 			} `json:"titles"`
 		} `json:"suggest"`
 	}
 	if err := esutil.Do(ctx, s.es, esapi.SearchRequest{Index: []string{readIndex}, Body: body, AllowPartialSearchResults: new(false)}, &resp); err != nil {
-		return nil, fmt.Errorf("suggest %q: %w", prefix, err)
+		return nil, fmt.Errorf("suggest: %w", err)
 	}
 
 	ids := make([]idgen.ID, 0, suggestSize)
-	candidates := make(map[idgen.ID]string, suggestSize)
+	candidates := make(map[idgen.ID]suggestion, suggestSize)
 	for _, t := range resp.Suggest.Titles {
 		for _, o := range t.Options {
 			id, err := idgen.Parse(o.ID)
@@ -239,32 +282,17 @@ func (s *Service) Suggest(ctx context.Context, prefix string) ([]string, error) 
 				return nil, fmt.Errorf("bad suggestion id %q: %w", o.ID, err)
 			}
 			ids = append(ids, id)
-			candidates[id] = o.Text
+			candidates[id] = o
 		}
 	}
-	// 联想只展示公开标题，正文改版不影响标题匹配。
-	cached, err := post.CachedDetails(ctx, s.rdb, 0, ids)
+	// 联想同样可能命中已撤下的标题，整批查询当前公开版。
+	visible, err := s.posts.PublicPosts(ctx, ids)
 	if err != nil {
 		return nil, err
-	}
-	var recheck []idgen.ID
-	for _, id := range ids {
-		if d := cached[id]; d == nil || d.Title != candidates[id] {
-			recheck = append(recheck, id)
-		}
-	}
-	visible, err := s.posts.PublicPosts(ctx, recheck)
-	if err != nil {
-		return nil, err
-	}
-	for _, id := range recheck {
-		if p := visible[id]; p == nil || p.Title != candidates[id] {
-			delete(candidates, id)
-		}
 	}
 	titles := make([]string, 0, len(ids))
 	for _, id := range ids {
-		if title, ok := candidates[id]; ok {
+		if title := candidates[id].currentTitle(visible[id]); title != "" {
 			titles = append(titles, title)
 		}
 	}

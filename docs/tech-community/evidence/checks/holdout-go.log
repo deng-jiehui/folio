@@ -1,0 +1,29 @@
+go version go1.26.8 windows/amd64
+=== RUN   TestGoExamples
+=== RUN   TestGoExamples/defer
+=== RUN   TestGoExamples/fields-per-record
+=== RUN   TestGoExamples/utf8
+=== RUN   TestGoExamples/environment
+=== RUN   TestGoExamples/parse
+=== RUN   TestGoExamples/buffer
+=== RUN   TestGoExamples/map
+=== RUN   TestGoExamples/clock
+=== RUN   TestGoExamples/end-of-stream
+=== RUN   TestGoExamples/shallow-copy
+=== RUN   TestGoExamples/extension
+=== RUN   TestGoExamples/empty-pool
+--- PASS: TestGoExamples (0.01s)
+    --- PASS: TestGoExamples/defer (0.00s)
+    --- PASS: TestGoExamples/fields-per-record (0.00s)
+    --- PASS: TestGoExamples/utf8 (0.00s)
+    --- PASS: TestGoExamples/environment (0.00s)
+    --- PASS: TestGoExamples/parse (0.00s)
+    --- PASS: TestGoExamples/buffer (0.00s)
+    --- PASS: TestGoExamples/map (0.00s)
+    --- PASS: TestGoExamples/clock (0.01s)
+    --- PASS: TestGoExamples/end-of-stream (0.00s)
+    --- PASS: TestGoExamples/shallow-copy (0.00s)
+    --- PASS: TestGoExamples/extension (0.00s)
+    --- PASS: TestGoExamples/empty-pool (0.00s)
+PASS
+ok  	folio/scripts/tech-community	0.136s

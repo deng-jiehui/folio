@@ -1,0 +1,1993 @@
+{
+  "label": "b03",
+  "digest": "12d1f7bb3a1199bcd48a5571c2147ef694b6688dd5a1cf7788a615b33e00c8bc",
+  "totals": {
+    "n": 1600,
+    "errors": 0,
+    "listErrors": 0,
+    "modelCalls": 960,
+    "timeouts": 0,
+    "fallbacks": 0,
+    "vectors": 800,
+    "shared": 1191,
+    "supplements": 240,
+    "inputTokens": 317244,
+    "outputTokens": 6960,
+    "rankingFallbacks": 1
+  },
+  "passed": true,
+  "batches": [
+    {
+      "id": "b03-off-1-cold",
+      "webIndex": "0c318b56a03e5e4797a5d630e3452908c55cdcc0e169e55574f4ff8a44b0488a",
+      "api": "34c22c2597af9fa73fadfcba3349697a9835dbbd3c23db72806fb46c491091f4",
+      "protocol": "Chrome 可见帧",
+      "started": "2026-12-26T09:49:03.094Z",
+      "groupStart": "2026-12-26T09:49:04.352Z",
+      "browser": "159.0.8154.113",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "method": "off",
+      "concurrency": 1,
+      "phase": "cold",
+      "definition": "cold 每题新浏览器上下文首提，warm 同页面立即再次提交。服务、依赖和模型常驻。",
+      "completed": "2026-12-26T09:51:30.406Z",
+      "digest": "12d1f7bb3a1199bcd48a5571c2147ef694b6688dd5a1cf7788a615b33e00c8bc",
+      "stats": {
+        "n": 100,
+        "answerable": 80,
+        "negative": 20,
+        "hit5": 80,
+        "correct": 0,
+        "refused": 0,
+        "supported": 0,
+        "judgments": 0,
+        "longest": 0,
+        "refusedTotal": 0,
+        "noAnswer": 80,
+        "errors": 0,
+        "listErrors": 0,
+        "model": 0,
+        "modelCalls": 0,
+        "timeouts": 0,
+        "fallbacks": 0,
+        "vectors": 0,
+        "shared": 0,
+        "supplements": 0,
+        "rankingFallbacks": 0,
+        "listHTTP": {
+          "n": 100,
+          "p50": 37.2,
+          "p95": 70.6
+        },
+        "listRest": {
+          "n": 100,
+          "p50": 32.1,
+          "p95": 44.2
+        },
+        "rerank": {
+          "n": 0,
+          "p50": null,
+          "p95": null
+        },
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "list": {
+          "n": 100,
+          "p50": 70.4,
+          "p95": 106.4
+        },
+        "first": {
+          "n": 0,
+          "p50": null,
+          "p95": null
+        },
+        "complete": {
+          "n": 0,
+          "p50": null,
+          "p95": null
+        },
+        "rejected": {
+          "n": 0,
+          "p50": null,
+          "p95": null
+        },
+        "emptyList": {
+          "n": 0,
+          "p50": null,
+          "p95": null
+        },
+        "transport": {
+          "n": 100,
+          "p50": 4.9,
+          "p95": 6.894
+        },
+        "retrieve": {
+          "n": 0,
+          "p50": null,
+          "p95": null
+        },
+        "verify": {
+          "n": 0,
+          "p50": null,
+          "p95": null
+        },
+        "inference": {
+          "n": 0,
+          "p50": null,
+          "p95": null
+        },
+        "total": {
+          "n": 100,
+          "p50": 0,
+          "p95": 0.6
+        }
+      },
+      "metrics": {
+        "hit5": 1,
+        "correct": null,
+        "support": null,
+        "refuse": null,
+        "speed": null,
+        "listOK": true,
+        "pass": true
+      },
+      "missed": []
+    },
+    {
+      "id": "b03-off-1-warm",
+      "webIndex": "0c318b56a03e5e4797a5d630e3452908c55cdcc0e169e55574f4ff8a44b0488a",
+      "api": "34c22c2597af9fa73fadfcba3349697a9835dbbd3c23db72806fb46c491091f4",
+      "protocol": "Chrome 可见帧",
+      "started": "2026-12-26T09:49:03.094Z",
+      "groupStart": "2026-12-26T09:49:04.352Z",
+      "browser": "159.0.8154.113",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "method": "off",
+      "concurrency": 1,
+      "phase": "warm",
+      "definition": "cold 每题新浏览器上下文首提，warm 同页面立即再次提交。服务、依赖和模型常驻。",
+      "completed": "2026-12-26T09:51:30.407Z",
+      "digest": "12d1f7bb3a1199bcd48a5571c2147ef694b6688dd5a1cf7788a615b33e00c8bc",
+      "stats": {
+        "n": 100,
+        "answerable": 80,
+        "negative": 20,
+        "hit5": 80,
+        "correct": 0,
+        "refused": 0,
+        "supported": 0,
+        "judgments": 0,
+        "longest": 0,
+        "refusedTotal": 0,
+        "noAnswer": 80,
+        "errors": 0,
+        "listErrors": 0,
+        "model": 0,
+        "modelCalls": 0,
+        "timeouts": 0,
+        "fallbacks": 0,
+        "vectors": 0,
+        "shared": 0,
+        "supplements": 0,
+        "rankingFallbacks": 0,
+        "listHTTP": {
+          "n": 100,
+          "p50": 33.7,
+          "p95": 61.5
+        },
+        "listRest": {
+          "n": 100,
+          "p50": 15.3,
+          "p95": 22.2
+        },
+        "rerank": {
+          "n": 0,
+          "p50": null,
+          "p95": null
+        },
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "list": {
+          "n": 100,
+          "p50": 48.5,
+          "p95": 82.7
+        },
+        "first": {
+          "n": 0,
+          "p50": null,
+          "p95": null
+        },
+        "complete": {
+          "n": 0,
+          "p50": null,
+          "p95": null
+        },
+        "rejected": {
+          "n": 0,
+          "p50": null,
+          "p95": null
+        },
+        "emptyList": {
+          "n": 0,
+          "p50": null,
+          "p95": null
+        },
+        "transport": {
+          "n": 100,
+          "p50": 4.2,
+          "p95": 8.034
+        },
+        "retrieve": {
+          "n": 0,
+          "p50": null,
+          "p95": null
+        },
+        "verify": {
+          "n": 0,
+          "p50": null,
+          "p95": null
+        },
+        "inference": {
+          "n": 0,
+          "p50": null,
+          "p95": null
+        },
+        "total": {
+          "n": 100,
+          "p50": 0,
+          "p95": 0.545
+        }
+      },
+      "metrics": {
+        "hit5": 1,
+        "correct": null,
+        "support": null,
+        "refuse": null,
+        "speed": null,
+        "listOK": true,
+        "pass": true
+      },
+      "missed": []
+    },
+    {
+      "id": "b03-off-5-cold",
+      "webIndex": "0c318b56a03e5e4797a5d630e3452908c55cdcc0e169e55574f4ff8a44b0488a",
+      "api": "34c22c2597af9fa73fadfcba3349697a9835dbbd3c23db72806fb46c491091f4",
+      "protocol": "Chrome 可见帧",
+      "started": "2026-12-26T09:49:03.094Z",
+      "groupStart": "2026-12-26T09:51:31.453Z",
+      "browser": "159.0.8154.113",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "method": "off",
+      "concurrency": 5,
+      "phase": "cold",
+      "definition": "cold 每题新浏览器上下文首提，warm 同页面立即再次提交。服务、依赖和模型常驻。",
+      "completed": "2026-12-26T09:52:11.733Z",
+      "digest": "12d1f7bb3a1199bcd48a5571c2147ef694b6688dd5a1cf7788a615b33e00c8bc",
+      "stats": {
+        "n": 100,
+        "answerable": 80,
+        "negative": 20,
+        "hit5": 80,
+        "correct": 0,
+        "refused": 0,
+        "supported": 0,
+        "judgments": 0,
+        "longest": 0,
+        "refusedTotal": 0,
+        "noAnswer": 80,
+        "errors": 0,
+        "listErrors": 0,
+        "model": 0,
+        "modelCalls": 0,
+        "timeouts": 0,
+        "fallbacks": 0,
+        "vectors": 0,
+        "shared": 0,
+        "supplements": 0,
+        "rankingFallbacks": 0,
+        "listHTTP": {
+          "n": 100,
+          "p50": 50,
+          "p95": 74.3
+        },
+        "listRest": {
+          "n": 100,
+          "p50": 38.2,
+          "p95": 47.5
+        },
+        "rerank": {
+          "n": 0,
+          "p50": null,
+          "p95": null
+        },
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "list": {
+          "n": 100,
+          "p50": 89.2,
+          "p95": 115.1
+        },
+        "first": {
+          "n": 0,
+          "p50": null,
+          "p95": null
+        },
+        "complete": {
+          "n": 0,
+          "p50": null,
+          "p95": null
+        },
+        "rejected": {
+          "n": 0,
+          "p50": null,
+          "p95": null
+        },
+        "emptyList": {
+          "n": 0,
+          "p50": null,
+          "p95": null
+        },
+        "transport": {
+          "n": 100,
+          "p50": 8.9,
+          "p95": 24.8
+        },
+        "retrieve": {
+          "n": 0,
+          "p50": null,
+          "p95": null
+        },
+        "verify": {
+          "n": 0,
+          "p50": null,
+          "p95": null
+        },
+        "inference": {
+          "n": 0,
+          "p50": null,
+          "p95": null
+        },
+        "total": {
+          "n": 100,
+          "p50": 0,
+          "p95": 0.714
+        }
+      },
+      "metrics": {
+        "hit5": 1,
+        "correct": null,
+        "support": null,
+        "refuse": null,
+        "speed": null,
+        "listOK": true,
+        "pass": true
+      },
+      "missed": []
+    },
+    {
+      "id": "b03-off-5-warm",
+      "webIndex": "0c318b56a03e5e4797a5d630e3452908c55cdcc0e169e55574f4ff8a44b0488a",
+      "api": "34c22c2597af9fa73fadfcba3349697a9835dbbd3c23db72806fb46c491091f4",
+      "protocol": "Chrome 可见帧",
+      "started": "2026-12-26T09:49:03.094Z",
+      "groupStart": "2026-12-26T09:51:31.453Z",
+      "browser": "159.0.8154.113",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "method": "off",
+      "concurrency": 5,
+      "phase": "warm",
+      "definition": "cold 每题新浏览器上下文首提，warm 同页面立即再次提交。服务、依赖和模型常驻。",
+      "completed": "2026-12-26T09:52:11.735Z",
+      "digest": "12d1f7bb3a1199bcd48a5571c2147ef694b6688dd5a1cf7788a615b33e00c8bc",
+      "stats": {
+        "n": 100,
+        "answerable": 80,
+        "negative": 20,
+        "hit5": 80,
+        "correct": 0,
+        "refused": 0,
+        "supported": 0,
+        "judgments": 0,
+        "longest": 0,
+        "refusedTotal": 0,
+        "noAnswer": 80,
+        "errors": 0,
+        "listErrors": 0,
+        "model": 0,
+        "modelCalls": 0,
+        "timeouts": 0,
+        "fallbacks": 0,
+        "vectors": 0,
+        "shared": 0,
+        "supplements": 0,
+        "rankingFallbacks": 0,
+        "listHTTP": {
+          "n": 100,
+          "p50": 34.5,
+          "p95": 71
+        },
+        "listRest": {
+          "n": 100,
+          "p50": 18.4,
+          "p95": 46.6
+        },
+        "rerank": {
+          "n": 0,
+          "p50": null,
+          "p95": null
+        },
+        "inputTokens": 0,
+        "outputTokens": 0,
+        "list": {
+          "n": 100,
+          "p50": 51.8,
+          "p95": 99
+        },
+        "first": {
+          "n": 0,
+          "p50": null,
+          "p95": null
+        },
+        "complete": {
+          "n": 0,
+          "p50": null,
+          "p95": null
+        },
+        "rejected": {
+          "n": 0,
+          "p50": null,
+          "p95": null
+        },
+        "emptyList": {
+          "n": 0,
+          "p50": null,
+          "p95": null
+        },
+        "transport": {
+          "n": 100,
+          "p50": 9.9,
+          "p95": 21.275
+        },
+        "retrieve": {
+          "n": 0,
+          "p50": null,
+          "p95": null
+        },
+        "verify": {
+          "n": 0,
+          "p50": null,
+          "p95": null
+        },
+        "inference": {
+          "n": 0,
+          "p50": null,
+          "p95": null
+        },
+        "total": {
+          "n": 100,
+          "p50": 0,
+          "p95": 0.533
+        }
+      },
+      "metrics": {
+        "hit5": 1,
+        "correct": null,
+        "support": null,
+        "refuse": null,
+        "speed": null,
+        "listOK": true,
+        "pass": true
+      },
+      "missed": []
+    },
+    {
+      "id": "b03-keyword-1-cold",
+      "webIndex": "0c318b56a03e5e4797a5d630e3452908c55cdcc0e169e55574f4ff8a44b0488a",
+      "api": "34c22c2597af9fa73fadfcba3349697a9835dbbd3c23db72806fb46c491091f4",
+      "protocol": "Chrome 可见帧",
+      "started": "2026-12-26T09:49:03.094Z",
+      "groupStart": "2026-12-26T09:52:12.203Z",
+      "browser": "159.0.8154.113",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "method": "keyword",
+      "concurrency": 1,
+      "phase": "cold",
+      "definition": "cold 每题新浏览器上下文首提，warm 同页面立即再次提交。服务、依赖和模型常驻。",
+      "completed": "2026-12-26T09:54:35.821Z",
+      "digest": "12d1f7bb3a1199bcd48a5571c2147ef694b6688dd5a1cf7788a615b33e00c8bc",
+      "stats": {
+        "n": 100,
+        "answerable": 80,
+        "negative": 20,
+        "hit5": 80,
+        "correct": 80,
+        "refused": 20,
+        "supported": 90,
+        "judgments": 90,
+        "longest": 174,
+        "refusedTotal": 20,
+        "noAnswer": 0,
+        "errors": 0,
+        "listErrors": 0,
+        "model": 80,
+        "modelCalls": 80,
+        "timeouts": 0,
+        "fallbacks": 0,
+        "vectors": 0,
+        "shared": 100,
+        "supplements": 20,
+        "rankingFallbacks": 0,
+        "listHTTP": {
+          "n": 100,
+          "p50": 27.8,
+          "p95": 39
+        },
+        "listRest": {
+          "n": 100,
+          "p50": 31,
+          "p95": 40.7
+        },
+        "rerank": {
+          "n": 0,
+          "p50": null,
+          "p95": null
+        },
+        "inputTokens": 26437,
+        "outputTokens": 580,
+        "list": {
+          "n": 100,
+          "p50": 59.2,
+          "p95": 79.3
+        },
+        "first": {
+          "n": 80,
+          "p50": 137,
+          "p95": 283
+        },
+        "complete": {
+          "n": 80,
+          "p50": 140.9,
+          "p95": 283
+        },
+        "rejected": {
+          "n": 20,
+          "p50": 67.1,
+          "p95": 92.6
+        },
+        "emptyList": {
+          "n": 0,
+          "p50": null,
+          "p95": null
+        },
+        "transport": {
+          "n": 100,
+          "p50": 5.7,
+          "p95": 7.895
+        },
+        "retrieve": {
+          "n": 100,
+          "p50": 15.701,
+          "p95": 31.177
+        },
+        "verify": {
+          "n": 80,
+          "p50": 13.677,
+          "p95": 17.177999999999997
+        },
+        "inference": {
+          "n": 80,
+          "p50": 80.41,
+          "p95": 236.191
+        },
+        "total": {
+          "n": 100,
+          "p50": 103.264,
+          "p95": 253.151
+        }
+      },
+      "metrics": {
+        "hit5": 1,
+        "correct": 1,
+        "support": 1,
+        "refuse": 1,
+        "speed": true,
+        "listOK": true,
+        "pass": true
+      },
+      "missed": []
+    },
+    {
+      "id": "b03-keyword-1-warm",
+      "webIndex": "0c318b56a03e5e4797a5d630e3452908c55cdcc0e169e55574f4ff8a44b0488a",
+      "api": "34c22c2597af9fa73fadfcba3349697a9835dbbd3c23db72806fb46c491091f4",
+      "protocol": "Chrome 可见帧",
+      "started": "2026-12-26T09:49:03.094Z",
+      "groupStart": "2026-12-26T09:52:12.203Z",
+      "browser": "159.0.8154.113",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "method": "keyword",
+      "concurrency": 1,
+      "phase": "warm",
+      "definition": "cold 每题新浏览器上下文首提，warm 同页面立即再次提交。服务、依赖和模型常驻。",
+      "completed": "2026-12-26T09:54:35.823Z",
+      "digest": "12d1f7bb3a1199bcd48a5571c2147ef694b6688dd5a1cf7788a615b33e00c8bc",
+      "stats": {
+        "n": 100,
+        "answerable": 80,
+        "negative": 20,
+        "hit5": 80,
+        "correct": 80,
+        "refused": 20,
+        "supported": 90,
+        "judgments": 90,
+        "longest": 174,
+        "refusedTotal": 20,
+        "noAnswer": 0,
+        "errors": 0,
+        "listErrors": 0,
+        "model": 80,
+        "modelCalls": 80,
+        "timeouts": 0,
+        "fallbacks": 0,
+        "vectors": 0,
+        "shared": 100,
+        "supplements": 20,
+        "rankingFallbacks": 0,
+        "listHTTP": {
+          "n": 100,
+          "p50": 25.5,
+          "p95": 39.3
+        },
+        "listRest": {
+          "n": 100,
+          "p50": 15.6,
+          "p95": 22
+        },
+        "rerank": {
+          "n": 0,
+          "p50": null,
+          "p95": null
+        },
+        "inputTokens": 26437,
+        "outputTokens": 580,
+        "list": {
+          "n": 100,
+          "p50": 41.7,
+          "p95": 60.8
+        },
+        "first": {
+          "n": 80,
+          "p50": 100.3,
+          "p95": 139.3
+        },
+        "complete": {
+          "n": 80,
+          "p50": 100.8,
+          "p95": 148
+        },
+        "rejected": {
+          "n": 20,
+          "p50": 53.5,
+          "p95": 81.7
+        },
+        "emptyList": {
+          "n": 0,
+          "p50": null,
+          "p95": null
+        },
+        "transport": {
+          "n": 100,
+          "p50": 4.745,
+          "p95": 7.899
+        },
+        "retrieve": {
+          "n": 100,
+          "p50": 19.652,
+          "p95": 38.363
+        },
+        "verify": {
+          "n": 80,
+          "p50": 13.418999999999999,
+          "p95": 30.982
+        },
+        "inference": {
+          "n": 80,
+          "p50": 53.967,
+          "p95": 72.19000000000001
+        },
+        "total": {
+          "n": 100,
+          "p50": 84.736,
+          "p95": 127.361
+        }
+      },
+      "metrics": {
+        "hit5": 1,
+        "correct": 1,
+        "support": 1,
+        "refuse": 1,
+        "speed": true,
+        "listOK": true,
+        "pass": true
+      },
+      "missed": []
+    },
+    {
+      "id": "b03-keyword-5-cold",
+      "webIndex": "0c318b56a03e5e4797a5d630e3452908c55cdcc0e169e55574f4ff8a44b0488a",
+      "api": "34c22c2597af9fa73fadfcba3349697a9835dbbd3c23db72806fb46c491091f4",
+      "protocol": "Chrome 可见帧",
+      "started": "2026-12-26T09:49:03.094Z",
+      "groupStart": "2026-12-26T09:54:37.073Z",
+      "browser": "159.0.8154.113",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "method": "keyword",
+      "concurrency": 5,
+      "phase": "cold",
+      "definition": "cold 每题新浏览器上下文首提，warm 同页面立即再次提交。服务、依赖和模型常驻。",
+      "completed": "2026-12-26T09:55:17.395Z",
+      "digest": "12d1f7bb3a1199bcd48a5571c2147ef694b6688dd5a1cf7788a615b33e00c8bc",
+      "stats": {
+        "n": 100,
+        "answerable": 80,
+        "negative": 20,
+        "hit5": 80,
+        "correct": 80,
+        "refused": 20,
+        "supported": 90,
+        "judgments": 90,
+        "longest": 174,
+        "refusedTotal": 20,
+        "noAnswer": 0,
+        "errors": 0,
+        "listErrors": 0,
+        "model": 80,
+        "modelCalls": 80,
+        "timeouts": 0,
+        "fallbacks": 0,
+        "vectors": 0,
+        "shared": 99,
+        "supplements": 20,
+        "rankingFallbacks": 0,
+        "listHTTP": {
+          "n": 100,
+          "p50": 53.3,
+          "p95": 135.1
+        },
+        "listRest": {
+          "n": 100,
+          "p50": 40,
+          "p95": 54.5
+        },
+        "rerank": {
+          "n": 0,
+          "p50": null,
+          "p95": null
+        },
+        "inputTokens": 26437,
+        "outputTokens": 580,
+        "list": {
+          "n": 100,
+          "p50": 94.2,
+          "p95": 168.7
+        },
+        "first": {
+          "n": 80,
+          "p50": 305.4,
+          "p95": 479.2
+        },
+        "complete": {
+          "n": 80,
+          "p50": 313.6,
+          "p95": 487.9
+        },
+        "rejected": {
+          "n": 20,
+          "p50": 97.9,
+          "p95": 158.4
+        },
+        "emptyList": {
+          "n": 0,
+          "p50": null,
+          "p95": null
+        },
+        "transport": {
+          "n": 100,
+          "p50": 10.276,
+          "p95": 49.78
+        },
+        "retrieve": {
+          "n": 100,
+          "p50": 31.685,
+          "p95": 101.409
+        },
+        "verify": {
+          "n": 80,
+          "p50": 26.73,
+          "p95": 61.543
+        },
+        "inference": {
+          "n": 80,
+          "p50": 203.64499999999998,
+          "p95": 365.419
+        },
+        "total": {
+          "n": 100,
+          "p50": 247.241,
+          "p95": 440.889
+        }
+      },
+      "metrics": {
+        "hit5": 1,
+        "correct": 1,
+        "support": 1,
+        "refuse": 1,
+        "speed": true,
+        "listOK": true,
+        "pass": true
+      },
+      "missed": []
+    },
+    {
+      "id": "b03-keyword-5-warm",
+      "webIndex": "0c318b56a03e5e4797a5d630e3452908c55cdcc0e169e55574f4ff8a44b0488a",
+      "api": "34c22c2597af9fa73fadfcba3349697a9835dbbd3c23db72806fb46c491091f4",
+      "protocol": "Chrome 可见帧",
+      "started": "2026-12-26T09:49:03.094Z",
+      "groupStart": "2026-12-26T09:54:37.073Z",
+      "browser": "159.0.8154.113",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "method": "keyword",
+      "concurrency": 5,
+      "phase": "warm",
+      "definition": "cold 每题新浏览器上下文首提，warm 同页面立即再次提交。服务、依赖和模型常驻。",
+      "completed": "2026-12-26T09:55:17.397Z",
+      "digest": "12d1f7bb3a1199bcd48a5571c2147ef694b6688dd5a1cf7788a615b33e00c8bc",
+      "stats": {
+        "n": 100,
+        "answerable": 80,
+        "negative": 20,
+        "hit5": 80,
+        "correct": 80,
+        "refused": 20,
+        "supported": 90,
+        "judgments": 90,
+        "longest": 174,
+        "refusedTotal": 20,
+        "noAnswer": 0,
+        "errors": 0,
+        "listErrors": 0,
+        "model": 80,
+        "modelCalls": 80,
+        "timeouts": 0,
+        "fallbacks": 0,
+        "vectors": 0,
+        "shared": 99,
+        "supplements": 20,
+        "rankingFallbacks": 0,
+        "listHTTP": {
+          "n": 100,
+          "p50": 34.2,
+          "p95": 52.8
+        },
+        "listRest": {
+          "n": 100,
+          "p50": 21.8,
+          "p95": 37.5
+        },
+        "rerank": {
+          "n": 0,
+          "p50": null,
+          "p95": null
+        },
+        "inputTokens": 26437,
+        "outputTokens": 580,
+        "list": {
+          "n": 100,
+          "p50": 57.4,
+          "p95": 84.4
+        },
+        "first": {
+          "n": 80,
+          "p50": 220.2,
+          "p95": 249.4
+        },
+        "complete": {
+          "n": 80,
+          "p50": 226.1,
+          "p95": 251.6
+        },
+        "rejected": {
+          "n": 20,
+          "p50": 70.3,
+          "p95": 98.4
+        },
+        "emptyList": {
+          "n": 0,
+          "p50": null,
+          "p95": null
+        },
+        "transport": {
+          "n": 100,
+          "p50": 8.591,
+          "p95": 13.844
+        },
+        "retrieve": {
+          "n": 100,
+          "p50": 23.533,
+          "p95": 58.584
+        },
+        "verify": {
+          "n": 80,
+          "p50": 18.198,
+          "p95": 33.410000000000004
+        },
+        "inference": {
+          "n": 80,
+          "p50": 164.619,
+          "p95": 186.70499999999998
+        },
+        "total": {
+          "n": 100,
+          "p50": 200.908,
+          "p95": 229.911
+        }
+      },
+      "metrics": {
+        "hit5": 1,
+        "correct": 1,
+        "support": 1,
+        "refuse": 1,
+        "speed": true,
+        "listOK": true,
+        "pass": true
+      },
+      "missed": []
+    },
+    {
+      "id": "b03-hybrid-1-cold",
+      "webIndex": "0c318b56a03e5e4797a5d630e3452908c55cdcc0e169e55574f4ff8a44b0488a",
+      "api": "34c22c2597af9fa73fadfcba3349697a9835dbbd3c23db72806fb46c491091f4",
+      "protocol": "Chrome 可见帧",
+      "started": "2026-12-26T09:49:03.094Z",
+      "groupStart": "2026-12-26T09:55:17.893Z",
+      "browser": "159.0.8154.113",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "method": "hybrid",
+      "concurrency": 1,
+      "phase": "cold",
+      "definition": "cold 每题新浏览器上下文首提，warm 同页面立即再次提交。服务、依赖和模型常驻。",
+      "completed": "2026-12-26T09:57:41.569Z",
+      "digest": "12d1f7bb3a1199bcd48a5571c2147ef694b6688dd5a1cf7788a615b33e00c8bc",
+      "stats": {
+        "n": 100,
+        "answerable": 80,
+        "negative": 20,
+        "hit5": 80,
+        "correct": 80,
+        "refused": 20,
+        "supported": 90,
+        "judgments": 90,
+        "longest": 174,
+        "refusedTotal": 20,
+        "noAnswer": 0,
+        "errors": 0,
+        "listErrors": 0,
+        "model": 80,
+        "modelCalls": 80,
+        "timeouts": 0,
+        "fallbacks": 0,
+        "vectors": 100,
+        "shared": 100,
+        "supplements": 20,
+        "rankingFallbacks": 0,
+        "listHTTP": {
+          "n": 100,
+          "p50": 28.4,
+          "p95": 39.2
+        },
+        "listRest": {
+          "n": 100,
+          "p50": 32.9,
+          "p95": 42.5
+        },
+        "rerank": {
+          "n": 0,
+          "p50": null,
+          "p95": null
+        },
+        "inputTokens": 26437,
+        "outputTokens": 580,
+        "list": {
+          "n": 100,
+          "p50": 61.7,
+          "p95": 80.3
+        },
+        "first": {
+          "n": 80,
+          "p50": 144.1,
+          "p95": 192.5
+        },
+        "complete": {
+          "n": 80,
+          "p50": 147.4,
+          "p95": 198.6
+        },
+        "rejected": {
+          "n": 20,
+          "p50": 67.7,
+          "p95": 81.6
+        },
+        "emptyList": {
+          "n": 0,
+          "p50": null,
+          "p95": null
+        },
+        "transport": {
+          "n": 100,
+          "p50": 5.625,
+          "p95": 7.058
+        },
+        "retrieve": {
+          "n": 100,
+          "p50": 22.684,
+          "p95": 37.108000000000004
+        },
+        "verify": {
+          "n": 80,
+          "p50": 13.665999999999999,
+          "p95": 18.165
+        },
+        "inference": {
+          "n": 80,
+          "p50": 80.455,
+          "p95": 130.046
+        },
+        "total": {
+          "n": 100,
+          "p50": 114.579,
+          "p95": 164.509
+        }
+      },
+      "metrics": {
+        "hit5": 1,
+        "correct": 1,
+        "support": 1,
+        "refuse": 1,
+        "speed": true,
+        "listOK": true,
+        "pass": true
+      },
+      "missed": []
+    },
+    {
+      "id": "b03-hybrid-1-warm",
+      "webIndex": "0c318b56a03e5e4797a5d630e3452908c55cdcc0e169e55574f4ff8a44b0488a",
+      "api": "34c22c2597af9fa73fadfcba3349697a9835dbbd3c23db72806fb46c491091f4",
+      "protocol": "Chrome 可见帧",
+      "started": "2026-12-26T09:49:03.094Z",
+      "groupStart": "2026-12-26T09:55:17.893Z",
+      "browser": "159.0.8154.113",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "method": "hybrid",
+      "concurrency": 1,
+      "phase": "warm",
+      "definition": "cold 每题新浏览器上下文首提，warm 同页面立即再次提交。服务、依赖和模型常驻。",
+      "completed": "2026-12-26T09:57:41.570Z",
+      "digest": "12d1f7bb3a1199bcd48a5571c2147ef694b6688dd5a1cf7788a615b33e00c8bc",
+      "stats": {
+        "n": 100,
+        "answerable": 80,
+        "negative": 20,
+        "hit5": 80,
+        "correct": 80,
+        "refused": 20,
+        "supported": 90,
+        "judgments": 90,
+        "longest": 174,
+        "refusedTotal": 20,
+        "noAnswer": 0,
+        "errors": 0,
+        "listErrors": 0,
+        "model": 80,
+        "modelCalls": 80,
+        "timeouts": 0,
+        "fallbacks": 0,
+        "vectors": 100,
+        "shared": 100,
+        "supplements": 20,
+        "rankingFallbacks": 0,
+        "listHTTP": {
+          "n": 100,
+          "p50": 26.2,
+          "p95": 35.8
+        },
+        "listRest": {
+          "n": 100,
+          "p50": 17.3,
+          "p95": 24
+        },
+        "rerank": {
+          "n": 0,
+          "p50": null,
+          "p95": null
+        },
+        "inputTokens": 26437,
+        "outputTokens": 580,
+        "list": {
+          "n": 100,
+          "p50": 43.5,
+          "p95": 60
+        },
+        "first": {
+          "n": 80,
+          "p50": 105.7,
+          "p95": 151.7
+        },
+        "complete": {
+          "n": 80,
+          "p50": 107.2,
+          "p95": 157.5
+        },
+        "rejected": {
+          "n": 20,
+          "p50": 51.4,
+          "p95": 62.5
+        },
+        "emptyList": {
+          "n": 0,
+          "p50": null,
+          "p95": null
+        },
+        "transport": {
+          "n": 100,
+          "p50": 4.859,
+          "p95": 7.55
+        },
+        "retrieve": {
+          "n": 100,
+          "p50": 23.131,
+          "p95": 38.052
+        },
+        "verify": {
+          "n": 80,
+          "p50": 13.73,
+          "p95": 28.243
+        },
+        "inference": {
+          "n": 80,
+          "p50": 55.498000000000005,
+          "p95": 92.744
+        },
+        "total": {
+          "n": 100,
+          "p50": 88.752,
+          "p95": 134.742
+        }
+      },
+      "metrics": {
+        "hit5": 1,
+        "correct": 1,
+        "support": 1,
+        "refuse": 1,
+        "speed": true,
+        "listOK": true,
+        "pass": true
+      },
+      "missed": []
+    },
+    {
+      "id": "b03-hybrid-5-cold",
+      "webIndex": "0c318b56a03e5e4797a5d630e3452908c55cdcc0e169e55574f4ff8a44b0488a",
+      "api": "34c22c2597af9fa73fadfcba3349697a9835dbbd3c23db72806fb46c491091f4",
+      "protocol": "Chrome 可见帧",
+      "started": "2026-12-26T09:49:03.094Z",
+      "groupStart": "2026-12-26T09:57:42.620Z",
+      "browser": "159.0.8154.113",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "method": "hybrid",
+      "concurrency": 5,
+      "phase": "cold",
+      "definition": "cold 每题新浏览器上下文首提，warm 同页面立即再次提交。服务、依赖和模型常驻。",
+      "completed": "2026-12-26T09:58:23.382Z",
+      "digest": "12d1f7bb3a1199bcd48a5571c2147ef694b6688dd5a1cf7788a615b33e00c8bc",
+      "stats": {
+        "n": 100,
+        "answerable": 80,
+        "negative": 20,
+        "hit5": 80,
+        "correct": 80,
+        "refused": 20,
+        "supported": 90,
+        "judgments": 90,
+        "longest": 174,
+        "refusedTotal": 20,
+        "noAnswer": 0,
+        "errors": 0,
+        "listErrors": 0,
+        "model": 80,
+        "modelCalls": 80,
+        "timeouts": 0,
+        "fallbacks": 0,
+        "vectors": 100,
+        "shared": 97,
+        "supplements": 20,
+        "rankingFallbacks": 0,
+        "listHTTP": {
+          "n": 100,
+          "p50": 65.6,
+          "p95": 125.1
+        },
+        "listRest": {
+          "n": 100,
+          "p50": 41.7,
+          "p95": 57.4
+        },
+        "rerank": {
+          "n": 0,
+          "p50": null,
+          "p95": null
+        },
+        "inputTokens": 26437,
+        "outputTokens": 580,
+        "list": {
+          "n": 100,
+          "p50": 107,
+          "p95": 181.4
+        },
+        "first": {
+          "n": 80,
+          "p50": 284.8,
+          "p95": 366.7
+        },
+        "complete": {
+          "n": 80,
+          "p50": 292.6,
+          "p95": 366.7
+        },
+        "rejected": {
+          "n": 20,
+          "p50": 136.3,
+          "p95": 236.8
+        },
+        "emptyList": {
+          "n": 0,
+          "p50": null,
+          "p95": null
+        },
+        "transport": {
+          "n": 100,
+          "p50": 14.961,
+          "p95": 48.918
+        },
+        "retrieve": {
+          "n": 100,
+          "p50": 46.937,
+          "p95": 114.689
+        },
+        "verify": {
+          "n": 80,
+          "p50": 32.233000000000004,
+          "p95": 65.53599999999999
+        },
+        "inference": {
+          "n": 80,
+          "p50": 169.289,
+          "p95": 215.576
+        },
+        "total": {
+          "n": 100,
+          "p50": 244.063,
+          "p95": 324.293
+        }
+      },
+      "metrics": {
+        "hit5": 1,
+        "correct": 1,
+        "support": 1,
+        "refuse": 1,
+        "speed": true,
+        "listOK": true,
+        "pass": true
+      },
+      "missed": []
+    },
+    {
+      "id": "b03-hybrid-5-warm",
+      "webIndex": "0c318b56a03e5e4797a5d630e3452908c55cdcc0e169e55574f4ff8a44b0488a",
+      "api": "34c22c2597af9fa73fadfcba3349697a9835dbbd3c23db72806fb46c491091f4",
+      "protocol": "Chrome 可见帧",
+      "started": "2026-12-26T09:49:03.094Z",
+      "groupStart": "2026-12-26T09:57:42.620Z",
+      "browser": "159.0.8154.113",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "method": "hybrid",
+      "concurrency": 5,
+      "phase": "warm",
+      "definition": "cold 每题新浏览器上下文首提，warm 同页面立即再次提交。服务、依赖和模型常驻。",
+      "completed": "2026-12-26T09:58:23.384Z",
+      "digest": "12d1f7bb3a1199bcd48a5571c2147ef694b6688dd5a1cf7788a615b33e00c8bc",
+      "stats": {
+        "n": 100,
+        "answerable": 80,
+        "negative": 20,
+        "hit5": 80,
+        "correct": 80,
+        "refused": 20,
+        "supported": 90,
+        "judgments": 90,
+        "longest": 174,
+        "refusedTotal": 20,
+        "noAnswer": 0,
+        "errors": 0,
+        "listErrors": 0,
+        "model": 80,
+        "modelCalls": 80,
+        "timeouts": 0,
+        "fallbacks": 0,
+        "vectors": 100,
+        "shared": 100,
+        "supplements": 20,
+        "rankingFallbacks": 0,
+        "listHTTP": {
+          "n": 100,
+          "p50": 54.7,
+          "p95": 108.5
+        },
+        "listRest": {
+          "n": 100,
+          "p50": 21.5,
+          "p95": 41.7
+        },
+        "rerank": {
+          "n": 0,
+          "p50": null,
+          "p95": null
+        },
+        "inputTokens": 26437,
+        "outputTokens": 580,
+        "list": {
+          "n": 100,
+          "p50": 77.2,
+          "p95": 143.5
+        },
+        "first": {
+          "n": 80,
+          "p50": 249.4,
+          "p95": 429.3
+        },
+        "complete": {
+          "n": 80,
+          "p50": 249.5,
+          "p95": 436.2
+        },
+        "rejected": {
+          "n": 20,
+          "p50": 102.5,
+          "p95": 226.7
+        },
+        "emptyList": {
+          "n": 0,
+          "p50": null,
+          "p95": null
+        },
+        "transport": {
+          "n": 100,
+          "p50": 11.958,
+          "p95": 27.93
+        },
+        "retrieve": {
+          "n": 100,
+          "p50": 50.886,
+          "p95": 123.75
+        },
+        "verify": {
+          "n": 80,
+          "p50": 25.523,
+          "p95": 48.754000000000005
+        },
+        "inference": {
+          "n": 80,
+          "p50": 158.938,
+          "p95": 184.949
+        },
+        "total": {
+          "n": 100,
+          "p50": 218.896,
+          "p95": 284.49
+        }
+      },
+      "metrics": {
+        "hit5": 1,
+        "correct": 1,
+        "support": 1,
+        "refuse": 1,
+        "speed": true,
+        "listOK": true,
+        "pass": true
+      },
+      "missed": []
+    },
+    {
+      "id": "b03-rerank-1-cold",
+      "webIndex": "0c318b56a03e5e4797a5d630e3452908c55cdcc0e169e55574f4ff8a44b0488a",
+      "api": "34c22c2597af9fa73fadfcba3349697a9835dbbd3c23db72806fb46c491091f4",
+      "protocol": "Chrome 可见帧",
+      "started": "2026-12-26T09:49:03.094Z",
+      "groupStart": "2026-12-26T09:58:23.891Z",
+      "browser": "159.0.8154.113",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "method": "rerank",
+      "concurrency": 1,
+      "phase": "cold",
+      "definition": "cold 每题新浏览器上下文首提，warm 同页面立即再次提交。服务、依赖和模型常驻。",
+      "completed": "2026-12-26T10:00:50.046Z",
+      "digest": "12d1f7bb3a1199bcd48a5571c2147ef694b6688dd5a1cf7788a615b33e00c8bc",
+      "stats": {
+        "n": 100,
+        "answerable": 80,
+        "negative": 20,
+        "hit5": 80,
+        "correct": 80,
+        "refused": 20,
+        "supported": 90,
+        "judgments": 90,
+        "longest": 174,
+        "refusedTotal": 20,
+        "noAnswer": 0,
+        "errors": 0,
+        "listErrors": 0,
+        "model": 80,
+        "modelCalls": 80,
+        "timeouts": 0,
+        "fallbacks": 0,
+        "vectors": 100,
+        "shared": 100,
+        "supplements": 20,
+        "rankingFallbacks": 0,
+        "listHTTP": {
+          "n": 100,
+          "p50": 29.5,
+          "p95": 47.7
+        },
+        "listRest": {
+          "n": 100,
+          "p50": 34.4,
+          "p95": 47.3
+        },
+        "rerank": {
+          "n": 100,
+          "p50": 0,
+          "p95": 0.633
+        },
+        "inputTokens": 26437,
+        "outputTokens": 580,
+        "list": {
+          "n": 100,
+          "p50": 63.8,
+          "p95": 92.4
+        },
+        "first": {
+          "n": 80,
+          "p50": 147.2,
+          "p95": 209
+        },
+        "complete": {
+          "n": 80,
+          "p50": 151.9,
+          "p95": 209
+        },
+        "rejected": {
+          "n": 20,
+          "p50": 72,
+          "p95": 94.2
+        },
+        "emptyList": {
+          "n": 0,
+          "p50": null,
+          "p95": null
+        },
+        "transport": {
+          "n": 100,
+          "p50": 5.625,
+          "p95": 7.88
+        },
+        "retrieve": {
+          "n": 100,
+          "p50": 21.886,
+          "p95": 40.182
+        },
+        "verify": {
+          "n": 80,
+          "p50": 13.946000000000002,
+          "p95": 26.642
+        },
+        "inference": {
+          "n": 80,
+          "p50": 81.709,
+          "p95": 131.382
+        },
+        "total": {
+          "n": 100,
+          "p50": 112.137,
+          "p95": 170.734
+        }
+      },
+      "metrics": {
+        "hit5": 1,
+        "correct": 1,
+        "support": 1,
+        "refuse": 1,
+        "speed": true,
+        "listOK": true,
+        "pass": true
+      },
+      "missed": []
+    },
+    {
+      "id": "b03-rerank-1-warm",
+      "webIndex": "0c318b56a03e5e4797a5d630e3452908c55cdcc0e169e55574f4ff8a44b0488a",
+      "api": "34c22c2597af9fa73fadfcba3349697a9835dbbd3c23db72806fb46c491091f4",
+      "protocol": "Chrome 可见帧",
+      "started": "2026-12-26T09:49:03.094Z",
+      "groupStart": "2026-12-26T09:58:23.891Z",
+      "browser": "159.0.8154.113",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "method": "rerank",
+      "concurrency": 1,
+      "phase": "warm",
+      "definition": "cold 每题新浏览器上下文首提，warm 同页面立即再次提交。服务、依赖和模型常驻。",
+      "completed": "2026-12-26T10:00:50.048Z",
+      "digest": "12d1f7bb3a1199bcd48a5571c2147ef694b6688dd5a1cf7788a615b33e00c8bc",
+      "stats": {
+        "n": 100,
+        "answerable": 80,
+        "negative": 20,
+        "hit5": 80,
+        "correct": 80,
+        "refused": 20,
+        "supported": 90,
+        "judgments": 90,
+        "longest": 174,
+        "refusedTotal": 20,
+        "noAnswer": 0,
+        "errors": 0,
+        "listErrors": 0,
+        "model": 80,
+        "modelCalls": 80,
+        "timeouts": 0,
+        "fallbacks": 0,
+        "vectors": 100,
+        "shared": 100,
+        "supplements": 20,
+        "rankingFallbacks": 0,
+        "listHTTP": {
+          "n": 100,
+          "p50": 26.4,
+          "p95": 41.3
+        },
+        "listRest": {
+          "n": 100,
+          "p50": 17,
+          "p95": 21.7
+        },
+        "rerank": {
+          "n": 100,
+          "p50": 0,
+          "p95": 0.611
+        },
+        "inputTokens": 26437,
+        "outputTokens": 580,
+        "list": {
+          "n": 100,
+          "p50": 43,
+          "p95": 62.1
+        },
+        "first": {
+          "n": 80,
+          "p50": 106.5,
+          "p95": 143.1
+        },
+        "complete": {
+          "n": 80,
+          "p50": 108.3,
+          "p95": 145.5
+        },
+        "rejected": {
+          "n": 20,
+          "p50": 53.9,
+          "p95": 68.5
+        },
+        "emptyList": {
+          "n": 0,
+          "p50": null,
+          "p95": null
+        },
+        "transport": {
+          "n": 100,
+          "p50": 4.893,
+          "p95": 12.036
+        },
+        "retrieve": {
+          "n": 100,
+          "p50": 22.452,
+          "p95": 39.887
+        },
+        "verify": {
+          "n": 80,
+          "p50": 14.065000000000001,
+          "p95": 27.512
+        },
+        "inference": {
+          "n": 80,
+          "p50": 54.751,
+          "p95": 70.858
+        },
+        "total": {
+          "n": 100,
+          "p50": 88.499,
+          "p95": 127.267
+        }
+      },
+      "metrics": {
+        "hit5": 1,
+        "correct": 1,
+        "support": 1,
+        "refuse": 1,
+        "speed": true,
+        "listOK": true,
+        "pass": true
+      },
+      "missed": []
+    },
+    {
+      "id": "b03-rerank-5-cold",
+      "webIndex": "0c318b56a03e5e4797a5d630e3452908c55cdcc0e169e55574f4ff8a44b0488a",
+      "api": "34c22c2597af9fa73fadfcba3349697a9835dbbd3c23db72806fb46c491091f4",
+      "protocol": "Chrome 可见帧",
+      "started": "2026-12-26T09:49:03.094Z",
+      "groupStart": "2026-12-26T10:00:51.113Z",
+      "browser": "159.0.8154.113",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "method": "rerank",
+      "concurrency": 5,
+      "phase": "cold",
+      "definition": "cold 每题新浏览器上下文首提，warm 同页面立即再次提交。服务、依赖和模型常驻。",
+      "completed": "2026-12-26T10:01:32.329Z",
+      "digest": "12d1f7bb3a1199bcd48a5571c2147ef694b6688dd5a1cf7788a615b33e00c8bc",
+      "stats": {
+        "n": 100,
+        "answerable": 80,
+        "negative": 20,
+        "hit5": 80,
+        "correct": 80,
+        "refused": 20,
+        "supported": 90,
+        "judgments": 90,
+        "longest": 174,
+        "refusedTotal": 20,
+        "noAnswer": 0,
+        "errors": 0,
+        "listErrors": 0,
+        "model": 80,
+        "modelCalls": 80,
+        "timeouts": 0,
+        "fallbacks": 0,
+        "vectors": 100,
+        "shared": 97,
+        "supplements": 20,
+        "rankingFallbacks": 1,
+        "listHTTP": {
+          "n": 100,
+          "p50": 75.6,
+          "p95": 196.8
+        },
+        "listRest": {
+          "n": 100,
+          "p50": 40.8,
+          "p95": 55.9
+        },
+        "rerank": {
+          "n": 100,
+          "p50": 0,
+          "p95": 1.05
+        },
+        "inputTokens": 26437,
+        "outputTokens": 580,
+        "list": {
+          "n": 100,
+          "p50": 113.3,
+          "p95": 247.5
+        },
+        "first": {
+          "n": 80,
+          "p50": 280.2,
+          "p95": 452
+        },
+        "complete": {
+          "n": 80,
+          "p50": 287,
+          "p95": 454.8
+        },
+        "rejected": {
+          "n": 20,
+          "p50": 125.2,
+          "p95": 208.6
+        },
+        "emptyList": {
+          "n": 0,
+          "p50": null,
+          "p95": null
+        },
+        "transport": {
+          "n": 100,
+          "p50": 12.774,
+          "p95": 39.033
+        },
+        "retrieve": {
+          "n": 100,
+          "p50": 52.066,
+          "p95": 113.996
+        },
+        "verify": {
+          "n": 80,
+          "p50": 30.554000000000002,
+          "p95": 104.26299999999999
+        },
+        "inference": {
+          "n": 80,
+          "p50": 163.751,
+          "p95": 199.619
+        },
+        "total": {
+          "n": 100,
+          "p50": 240.14,
+          "p95": 378.805
+        }
+      },
+      "metrics": {
+        "hit5": 1,
+        "correct": 1,
+        "support": 1,
+        "refuse": 1,
+        "speed": true,
+        "listOK": true,
+        "pass": true
+      },
+      "missed": []
+    },
+    {
+      "id": "b03-rerank-5-warm",
+      "webIndex": "0c318b56a03e5e4797a5d630e3452908c55cdcc0e169e55574f4ff8a44b0488a",
+      "api": "34c22c2597af9fa73fadfcba3349697a9835dbbd3c23db72806fb46c491091f4",
+      "protocol": "Chrome 可见帧",
+      "started": "2026-12-26T09:49:03.094Z",
+      "groupStart": "2026-12-26T10:00:51.113Z",
+      "browser": "159.0.8154.113",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "method": "rerank",
+      "concurrency": 5,
+      "phase": "warm",
+      "definition": "cold 每题新浏览器上下文首提，warm 同页面立即再次提交。服务、依赖和模型常驻。",
+      "completed": "2026-12-26T10:01:32.331Z",
+      "digest": "12d1f7bb3a1199bcd48a5571c2147ef694b6688dd5a1cf7788a615b33e00c8bc",
+      "stats": {
+        "n": 100,
+        "answerable": 80,
+        "negative": 20,
+        "hit5": 80,
+        "correct": 80,
+        "refused": 20,
+        "supported": 90,
+        "judgments": 90,
+        "longest": 174,
+        "refusedTotal": 20,
+        "noAnswer": 0,
+        "errors": 0,
+        "listErrors": 0,
+        "model": 80,
+        "modelCalls": 80,
+        "timeouts": 0,
+        "fallbacks": 0,
+        "vectors": 100,
+        "shared": 99,
+        "supplements": 20,
+        "rankingFallbacks": 0,
+        "listHTTP": {
+          "n": 100,
+          "p50": 44.6,
+          "p95": 82.8
+        },
+        "listRest": {
+          "n": 100,
+          "p50": 20.8,
+          "p95": 45.7
+        },
+        "rerank": {
+          "n": 100,
+          "p50": 0.513,
+          "p95": 1.197
+        },
+        "inputTokens": 26437,
+        "outputTokens": 580,
+        "list": {
+          "n": 100,
+          "p50": 65.4,
+          "p95": 110.9
+        },
+        "first": {
+          "n": 80,
+          "p50": 236.4,
+          "p95": 287.6
+        },
+        "complete": {
+          "n": 80,
+          "p50": 237.1,
+          "p95": 290.2
+        },
+        "rejected": {
+          "n": 20,
+          "p50": 84.6,
+          "p95": 140.6
+        },
+        "emptyList": {
+          "n": 0,
+          "p50": null,
+          "p95": null
+        },
+        "transport": {
+          "n": 100,
+          "p50": 11.616,
+          "p95": 21.797
+        },
+        "retrieve": {
+          "n": 100,
+          "p50": 38.878,
+          "p95": 75.978
+        },
+        "verify": {
+          "n": 80,
+          "p50": 20.061,
+          "p95": 50.608000000000004
+        },
+        "inference": {
+          "n": 80,
+          "p50": 159.164,
+          "p95": 178.966
+        },
+        "total": {
+          "n": 100,
+          "p50": 214.375,
+          "p95": 265.686
+        }
+      },
+      "metrics": {
+        "hit5": 1,
+        "correct": 1,
+        "support": 1,
+        "refuse": 1,
+        "speed": true,
+        "listOK": true,
+        "pass": true
+      },
+      "missed": []
+    }
+  ],
+  "scores": [
+    {
+      "method": "keyword",
+      "n": 100,
+      "answerable": 80,
+      "hit1": 80,
+      "hit5": 80,
+      "all5": 80,
+      "selectedAll": 80,
+      "mrr": 1,
+      "candidates": {
+        "n": 100,
+        "p50": 18.586,
+        "p95": 33.983
+      },
+      "total": {
+        "n": 100,
+        "p50": 19.997,
+        "p95": 35.674
+      },
+      "vectors": 0,
+      "fallbacks": 0
+    },
+    {
+      "method": "hybrid",
+      "n": 100,
+      "answerable": 80,
+      "hit1": 79,
+      "hit5": 80,
+      "all5": 80,
+      "selectedAll": 80,
+      "mrr": 0.990625,
+      "candidates": {
+        "n": 100,
+        "p50": 21.029,
+        "p95": 36.743
+      },
+      "total": {
+        "n": 100,
+        "p50": 21.759,
+        "p95": 38.244
+      },
+      "vectors": 100,
+      "fallbacks": 0
+    },
+    {
+      "method": "rerank",
+      "n": 100,
+      "answerable": 80,
+      "hit1": 80,
+      "hit5": 80,
+      "all5": 80,
+      "selectedAll": 80,
+      "mrr": 1,
+      "candidates": {
+        "n": 100,
+        "p50": 20.961,
+        "p95": 39.402
+      },
+      "total": {
+        "n": 100,
+        "p50": 22.229,
+        "p95": 41.269
+      },
+      "vectors": 100,
+      "fallbacks": 0
+    }
+  ]
+}

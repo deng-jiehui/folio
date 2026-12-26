@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>逐题复核 · 小年书</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#223950;--muted:#4c6276;--line:#d4e0ea;--paper:#ffffffc7;--blue:#405f82;--ok:#32635c;--warn:#8e4f35}
+body{min-height:100vh;margin:0;background:radial-gradient(ellipse at 85% 7%,#fcf5e9,transparent 48%),linear-gradient(125deg,#dbe7f1,#eff4f7 56%,#e5efea);background-repeat:no-repeat;color:var(--ink);font:15px/1.65 "Microsoft YaHei UI","PingFang SC",sans-serif}
+h1,h2,p{margin:0} button,input,select{font:inherit;color:inherit}button,select,a{cursor:pointer}button{background:none;border:0;padding:0;text-align:left}a{color:#335b85;text-underline-offset:4px}input,select{border:1px solid var(--line);border-radius:12px;background:#ffffffd4;padding:8px 13px}button:focus-visible,input:focus,select:focus,a:focus-visible{outline:3px solid #7798b5;outline-offset:2px}a:hover{text-decoration-thickness:2px}
+header,footer,main{max-width:1380px;margin:auto;padding:0 38px}
+header,.row,.badge-line{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header{padding-block:26px 20px}header .name{display:flex;align-items:center;gap:11px;font-size:20px;font-weight:700}
+.name svg{width:39px;height:39px;filter:drop-shadow(0 4px 8px #42617f22)}.brand{border-right:1px solid #aebfce;padding-right:15px}.sep{font-weight:500;color:var(--muted);font-size:16px}
+header select{min-width:230px}
+small,.meta,footer{color:var(--muted);font-size:13px}.meta{letter-spacing:.02em}
+main{display:grid;grid-template-columns:minmax(310px,33%) 1fr;gap:22px;align-items:start}
+aside,article,.stats{background:var(--paper);border:1px solid #ffffffed;box-shadow:0 8px 32px #4a6b8812,inset 0 0 0 1px #37577508;backdrop-filter:blur(20px);border-radius:21px}
+.stats{grid-column:1/-1;padding:17px 25px;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;background:linear-gradient(110deg,#ffffffa8,#ffffff73)}
+.stats>div{border-right:1px solid var(--line);padding-left:16px}.stats>div:first-child{padding:0}.stats>div:last-child{border:0}
+.stats b{display:block;font-size:25px;line-height:1.15;margin-top:5px;font-variant-numeric:tabular-nums}.stats .flag b{color:var(--warn)}
+aside{padding:17px 12px 10px;position:sticky;top:14px}
+.tools{padding:0 5px 12px;display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.tools input{grid-column:1/-1;width:100%}select{max-width:100%;min-width:0}.tools select{font-size:14px;padding-left:8px}
+#count{display:block;padding:0 7px 6px}#list{overflow-y:auto;max-height:max(340px,calc(100dvh - 400px));scrollbar-width:thin;scrollbar-color:#b8c9d8 transparent;padding:2px 4px 6px}
+.case{display:block;width:100%;border-radius:14px;padding:12px;margin:3px 0;border:1px solid transparent}
+.case:hover{background:#f1f6fa}.case[aria-pressed=true]{background:#e6eff7;border-color:#bdcedf}
+.case span.desc{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;line-height:1.55;font-weight:550;margin-top:3px}
+.status{font-size:12px;font-weight:600;border-radius:7px;padding:1px 7px;color:var(--ok);background:#e3efeb;white-space:nowrap}.miss{color:var(--warn);background:#f6e9de}.disabled{color:var(--muted);background:#e9eef3}
+article{padding:25px 29px;min-width:0}h1{font-size:clamp(20px,2vw,25px);line-height:1.48;margin:11px 0 15px;overflow-wrap:anywhere}h2{font-size:16px;margin:20px 0 9px}
+.tags{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.pill{border-radius:7px;padding:2px 8px;background:#eaf0f5;color:var(--muted);font-size:13px}
+.nav{display:flex;gap:13px;flex-wrap:wrap}.nav a{font-size:14px;line-height:1.5;color:#335879;padding:3px 0}.nav button{font-size:14px;color:#335879;font-weight:600;padding:3px 0}.nav button:disabled{opacity:.4;cursor:default}
+#groups{display:grid;grid-template-columns:80px repeat(4,1fr);gap:6px 7px;align-items:center;margin:9px 0 14px}
+.lane{text-align:center;font-size:13px;color:var(--muted)}.lane.name{text-align:left;color:var(--ink)}
+.group{border-radius:8px;text-align:center;font-size:13px;min-height:31px;border:1px solid transparent}
+.group[aria-pressed=true]{background:var(--blue);color:white;box-shadow:0 4px 10px #4964821c}
+.group:hover{border-color:#8097b1}.bubble{padding:14px 17px;border:1px solid #d9e5ef;border-radius:13px;background:#f1f6fb;margin-top:9px;overflow-wrap:anywhere}
+.bubble p{white-space:pre-wrap}.bubble.actual p{font-size:16px;font-weight:550;line-height:1.85}.bubble.actual small+p{margin-top:10px}.bubble.mark p{margin-top:5px}#info{display:flex;gap:6px 17px;flex-wrap:wrap}#info span{white-space:nowrap}
+.bubble.mark{background:#fbfcfc;border-color:#d8e3e3}.bubble.mark a{font-size:13px}
+.bubble small{display:block;margin-top:6px}.bubble .why{color:var(--warn);font-weight:600;margin-top:6px}
+#info{padding:0 1px}#runMeta{margin-top:9px;color:var(--muted);font-size:13px}
+details{margin-top:15px;border-top:1px solid var(--line);padding-top:12px}summary{cursor:pointer;font-size:14px}
+.source{margin:8px 0;padding-top:6px}.source summary,#stages summary{color:#35587d;font-size:13px;font-weight:550}
+.source summary:focus-visible,#stages summary:focus-visible{outline:3px solid #7798b5;outline-offset:2px}
+.original{margin:9px 0;background:#fff;border-radius:10px;padding:6px;overflow:hidden;border:1px solid #d6e1ec}
+.original div{display:grid;grid-template-columns:2.5em 1fr;align-items:start;gap:9px;min-width:0;font-size:13px;padding:2px 4px}
+.original code{white-space:pre-wrap;overflow-wrap:anywhere;min-width:0;font-family:Consolas,"Microsoft YaHei",monospace}
+.original span{color:#62748a;font-variant-numeric:tabular-nums;text-align:right;user-select:none}
+.original .selected{background:#e1eee8;color:#284d45;border-radius:6px;box-shadow:inset 3px 0 0 #527e72}
+#stages .parts{display:flex;flex-wrap:wrap;gap:3px 16px}#stages .parts span{white-space:nowrap}
+#stages .degraded{color:var(--warn);font-size:14px;overflow-wrap:anywhere;margin:6px 0}
+#stages{border:none;padding:0;margin:7px 0}#stages .meta{margin:3px 0;overflow-wrap:anywhere}
+#reading{margin-top:14px;padding:12px 16px;border-left:3px solid #8fa9b6;background:#edf4f8b8;border-radius:4px 14px 14px 4px;overflow-wrap:anywhere}
+#reading strong{font-size:14px}#reading small{font-size:12px;margin-left:10px;color:var(--muted)}
+#reading p{font-size:14px;margin-top:4px;color:#384f67}
+#refs{padding-top:7px;overflow-wrap:anywhere;font-size:13px;color:var(--muted)}
+footer{padding-block:20px 28px}.empty{text-align:center;color:var(--muted);min-height:190px;padding:60px 20px}
+@media(max-width:880px){header,main,footer{padding-inline:17px}main{grid-template-columns:280px 1fr;gap:13px}article{padding:17px}#groups{grid-template-columns:59px repeat(4,1fr);gap:5px}.group,.lane{font-size:12px}}
+@media(max-width:760px){header{padding-block:18px 13px}header label,header select{width:100%}.sep{font-size:14px}main{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr;padding:15px 17px}.stats>div:nth-child(3){padding:0}.stats>div:nth-child(2){border:0}.stats b{font-size:20px}aside{position:static}#list{max-height:215px}.group{padding:3px 0}.bubble{padding:11px 13px}.nav{gap:17px}article{scroll-margin-top:8px}small,.meta{font-size:12px}}
+@media(max-width:385px){.stats b{font-size:16px;white-space:nowrap}header,main,footer{padding-inline:10px}.brand{padding-right:9px}article{padding:13px}#groups{grid-template-columns:48px repeat(4,1fr);gap:5px}.lane,.group{font-size:11px}}
+/* 离线方案比较。桌面用行列对齐，窄屏为每个数值保留独立标签。 */
+.controls,.segment{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.segment{padding:4px;gap:2px;border-radius:13px;border:1px solid #c4d3e16e;background:#dbe5ed91}
+.segment button{padding:6px 14px;font-weight:550;color:var(--muted);font-size:14px;border-radius:10px}
+.segment button[aria-pressed=true]{background:var(--blue);color:white;box-shadow:inset 0 1px 0 #ffffff42,0 3px 8px #48678422}
+.segment button[aria-pressed=false]:hover{background:#ffffff91}
+main.comparing aside,main.comparing article{display:none}
+#comparison{grid-column:1/-1;min-width:0;font-variant-numeric:tabular-nums}
+.report-title{margin:0 3px 15px}.report-title h1{margin:1px 0 4px}
+#speed{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.timing,.sheet{background:linear-gradient(115deg,#ffffffed,#ffffffad);border:1px solid #fff;border-radius:18px;box-shadow:0 8px 32px #4a6b880d;backdrop-filter:blur(20px);padding:20px 22px}
+.timing h2,.sheet h2{margin:0 0 4px;font-size:17px}.timing .row{gap:4px}.timing small{font-size:12px}
+.chart-line{display:grid;grid-template-columns:47px 1fr 82px;gap:9px;align-items:center;font-size:13px;margin-top:10px;height:25px}
+.chart-line b{text-align:right;font-size:14px;font-weight:600}
+.rail{height:9px;background:#e3ebf1;border-radius:10px;overflow:hidden}.rail i{display:block;height:100%;background:#718eaa;border-radius:10px}
+.timing:nth-child(2) i{background:#68928a}.timing:nth-child(3) i{background:#8b89a1}.rail i.slow{background:#ad704f}
+.note{margin:11px 2px 0}.sheet{margin-top:20px}
+#scores,#ranking{margin-top:14px}
+.score-row,.rank-row,.head{display:grid;align-items:center;gap:9px 14px;border-bottom:1px solid #d1dde699;padding:11px 9px;font-size:14px}
+.score-row,.head.scores{grid-template-columns:1.08fr repeat(4,1.25fr) 1fr .8fr .9fr .85fr}
+.rank-row,.head.ranking{grid-template-columns:1fr repeat(5,1fr) 1.25fr}
+.head{font-size:13px;color:var(--muted);background:#e9eff5b3;border-radius:10px 10px 0 0}
+.report-link{border-radius:9px;padding:5px 8px;color:#325879;font-weight:600;background:#e5eff8;text-align:center;justify-self:start}
+.report-link:hover{background:#d9e7f4}.score-row .status{justify-self:start}
+.datum{display:flex;align-items:center;gap:7px;min-width:0}.datum small{display:none}
+.datum:first-child{font-weight:650}.datum .below{color:var(--warn);font-weight:600}
+@media(max-width:1100px){.timing,.sheet{padding:16px}#speed{gap:10px}.chart-line{gap:6px;grid-template-columns:43px 1fr 72px}.score-row,.head.scores{gap:7px;font-size:13px}}
+@media(max-width:980px){
+  .head{display:none}#scores,#ranking{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  .score-row,.rank-row{display:flex;flex-direction:column;align-items:stretch;border:1px solid var(--line);background:#ffffff8f;border-radius:14px;padding:13px 16px}
+  .datum{justify-content:space-between}.datum small{display:block}.score-row .status{align-self:flex-start}
+  #speed{grid-template-columns:minmax(0,1fr)}.chart-line{gap:12px}
+}
+@media(max-width:760px){header .controls{width:100%}header .controls label{flex:1 1 170px}header select{min-width:0}#comparison .controls{gap:7px}#comparison .controls button{padding-inline:11px}}
+@media(max-width:570px){#scores,#ranking{grid-template-columns:1fr}.sheet{padding:14px}#comparison .controls select{font-size:13px;padding-inline:9px}.chart-line{gap:6px}.report-title{margin-inline:0}}
+</style>
+</head>
+<body>
+<header>
+<div class="name"><svg viewBox="0 0 36 36" fill="none" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#496A8E"/><path d="M6 11q6 0 11 4v13q-5-4-11-4Zm24 0q-6 0-11 4v13q5-4 11-4Z" fill="#f4f8fb"/><path d="M18 13q0-7 6-7-1 5-6 7" fill="#ead2ad"/></svg><span class="brand">小年书</span><span class="sep">检索与问答实测</span></div>
+<div class="controls">
+<div class="segment" role="group" aria-label="复核视图">
+<button id="answersView" aria-pressed="true" type="button">逐题复核</button>
+<button id="compareView" aria-pressed="false" type="button">方案对比</button>
+</div>
+<label><select id="batch" aria-label="选择实测批次"></select></label>
+</div>
+</header>
+<main>
+<div class="stats" id="stats"></div>
+<section id="comparison" aria-labelledby="reportTitle" hidden>
+  <div class="row report-title">
+    <div><h1 id="reportTitle">从提交到读者看见结果</h1>
+      <p class="meta" id="reportStatus"></p>
+    </div>
+    <div class="controls">
+      <select id="load" aria-label="并发与冷热">
+        <option value="1-cold">并发 1 · 冷组</option>
+        <option value="1-warm">并发 1 · 热组</option>
+        <option value="5-cold" selected>并发 5 · 冷组</option>
+        <option value="5-warm">并发 5 · 热组</option>
+      </select>
+      <div class="segment" role="group" aria-label="耗时分位数">
+        <button id="p50" type="button" aria-pressed="false">P50</button>
+        <button id="p95" type="button" aria-pressed="true">P95</button>
+      </div>
+    </div>
+  </div>
+  <div id="speed" aria-live="polite"></div>
+  <p class="meta note">时间单位为毫秒。每组提交 100 次，括号内是该项计时次数，横线表示无样本。空列表、拒答和异常分开统计。条长按各图的本批最高值缩放，越短越快。冷组首次提交，热组在同页重问，模型和服务常驻。</p>
+  <section class="sheet">
+    <h2>浏览器结果与引用初评</h2>
+    <p class="meta">点击行末按钮核对该组的具体回答。是否达标始终按 P95 与质量门槛判定，切换分位数只改变耗时显示。</p>
+    <div id="scores" aria-live="polite"></div>
+    <p class="meta note">¹ 故障按列表 / 解答分别统计。前五 ≥ 90%　完整 ≥ 85%　引用支持 ≥ 95%　正确拒答 ≥ 95%　短答 ≤ 300 字。关闭组考查列表和前五。权限与故障另行测试。</p>
+  </section>
+  <section class="sheet">
+    <h2>问答候选的排序</h2>
+    <p class="meta">以下为另一轮只读检索，每种方案 100 次，不调用生成模型。命中以 80 道可答题为分母，前五齐全要求包含该题所有标注帖。</p>
+    <div id="ranking"></div>
+    <p class="meta note">普通帖子列表始终使用关键词。MRR 是首篇标注帖的排名倒数均值，未命中按零计。</p>
+  </section>
+</section>
+<aside>
+<div class="tools">
+<input type="search" id="query" placeholder="搜索题号、问题或证据" aria-label="搜索题号、问题或证据">
+<select id="topic" aria-label="选择领域"><option value="">全部领域</option></select>
+<select id="scope" aria-label="筛选结果"><option value="">全部问题</option><option value="bad">有失分</option><option value="multi">多帖综合</option><option value="refuse">无证据</option><option value="first">前五未命中</option></select>
+</div>
+<small id="count" aria-live="polite"></small><div id="list"></div>
+</aside>
+<article id="detail"></article>
+</main>
+<footer>离线复核 · 每题 12 组解答与 4 组关闭对照。前五命中只统计可答题。质量为程序初评，未由独立评审者复核。点击资料链接才会打开外部技术文档。</footer>
+<script type="application/json" id="data"><!--DATA--></script>
+<script>
+'use strict'
+const $=id=>document.getElementById(id)
+const batches=JSON.parse($('data').textContent)
+const methods={off:'关闭',keyword:'关键词',hybrid:'混合',rerank:'重排'}
+let current,filtered=[],row,group=14
+function el(tag,text,cls){
+  const node=document.createElement(tag)
+  if(text!=null)node.textContent=String(text)
+  if(cls)node.className=cls
+  return node
+}
+function add(parent,tag,text,cls){
+  const item=el(tag,text,cls)
+  parent.append(item)
+  return item
+}
+function button(parent,text,cls,fn){
+  const item=add(parent,'button',text,cls)
+  item.type='button'
+  item.addEventListener('click',fn)
+  return item
+}
+function option(id,txt,value){add($(id),'option',txt).value=value}
+let percentile='p95'
+function replaceFragment(path){
+  if(location.hash===path)return
+  try{history.replaceState(null,'',path)}catch{/* 禁止写地址的本地查看器仍可用筛选和视图切换。 */}
+}
+function changeView(compare,redraw=true){
+  $('comparison').hidden=!compare
+  document.querySelector('main').classList.toggle('comparing',compare)
+  $('answersView').setAttribute('aria-pressed',String(!compare))
+  $('compareView').setAttribute('aria-pressed',String(compare))
+  if(!redraw)return
+  if(compare)drawComparison()
+  else if(row)replaceFragment(fragment(current.batch,row.id,group))
+}
+function showSample(g){
+  const slot=current.groups.indexOf(g)
+  const selected=current.rows.find(r=>r.runs[slot].complete===false)
+    ||current.rows.find(r=>r.want.length&&!r.runs[slot].hit)||current.rows[0]
+  const path=fragment(current.batch,selected.id,slot)
+  try{history.pushState(null,'',path)}catch{/* 离线查看器不允许写历史时保留跳转。 */}
+  changeView(false,false)
+  choose(selected,slot)
+  $('detail').scrollIntoView({block:'start'})
+  $('groups').querySelector('[aria-pressed=true]').focus({preventScroll:true})
+}
+function tableHeading(id,labels){
+  const part=$(id)
+  part.replaceChildren()
+  const head=add(part,'div',null,'head '+id)
+  for(const h of labels)add(head,'span',h)
+  return (cls,items)=>{
+    const line=add(part,'div',null,cls)
+    for(const [i,item] of items.entries()){
+      const node=add(line,'div',null,'datum')
+      add(node,'small',labels[i])
+      add(node,'span',Array.isArray(item)?item[0]:item,Array.isArray(item)&&item[1]?'below':'')
+    }
+    return line
+  }
+}
+function drawComparison(){
+  const key=$('load').value
+  replaceFragment('#'+[current.batch,'compare',key,percentile].join('/'))
+  const data=current.groups.filter(g=>g.concurrency+'-'+g.phase===key)
+  const passed=current.groups.filter(g=>g.metrics.pass).length
+  $('reportStatus').textContent=current.batch+' · 全批 '+passed+' / 16 组达到浏览器目标。以下比较相同并发和页面状态。'
+  for(const k of ['p50','p95'])$(k).setAttribute('aria-pressed',String(percentile===k))
+  $('speed').replaceChildren()
+  for(const [field,label,goal] of [['list','列表可见',500],['first','带引首段',3000],['complete','完整回答',10000]]){
+    const card=add($('speed'),'div',null,'timing')
+    const head=add(card,'div',null,'row')
+    add(head,'h2',label+' · '+percentile.toUpperCase())
+    add(head,'small','目标 P95 ≤ '+goal+' ms')
+    const max=Math.max(1,...current.groups.map(g=>g.stats[field][percentile]))
+    for(const g of data){
+      const s=g.stats[field]
+      const line=add(card,'div',null,'chart-line')
+      add(line,'span',methods[g.method])
+      const rail=add(line,'span',null,'rail')
+      const value=s[percentile]
+      if(s.n){
+        const fill=add(rail,'i',null,value>goal?'slow':'')
+        fill.style.width=100*value/max+'%'
+      }
+      add(line,'b',s.n?value.toFixed(1)+' ('+s.n+')':'—')
+    }
+  }
+  const score=tableHeading('scores',['方案','前五命中','完整正确','引用支持','正确拒答','拒答总数','故障¹','初评','逐题'])
+  const value=(n,total,goal)=>[total?n+'/'+total:'—',total>0&&n/total<goal]
+  for(const g of data){
+    const s=g.stats,off=g.method==='off'
+    const line=score('score-row',[methods[g.method],value(s.hit5,s.answerable,.9),
+      off?'—':value(s.correct,s.answerable,.85),off?'—':value(s.supported,s.judgments,.95),
+      off?'—':value(s.refused,s.negative,.95),off?'—':s.refusedTotal,
+      s.listErrors+' / '+(off?'—':s.errors)])
+    const slot=current.groups.indexOf(g)
+    const miss=current.rows.filter(r=>r.runs[slot].complete===false).length
+    add(line,'span',g.metrics.pass?'已达标':'未达标','status'+(g.metrics.pass?'':' miss'))
+    const label=miss?'看失分':s.hit5<s.answerable?'看漏检':'看样本'
+    button(line,label,'report-link',()=>showSample(g)).setAttribute('aria-label',methods[g.method]+' '+label)
+  }
+  const rank=tableHeading('ranking',['方案','首篇命中','前五命中','前五齐全','选段齐全','MRR','候选耗时 '+percentile.toUpperCase()])
+  for(const s of current.scores){
+    rank('rank-row',[methods[s.method],s.hit1,s.hit5,s.all5,s.selectedAll,
+      s.mrr.toFixed(4),s.candidates[percentile].toFixed(1)+' ms'])
+  }
+}
+$('load').addEventListener('change',drawComparison)
+for(const k of ['p50','p95'])$(k).addEventListener('click',()=>{percentile=k;drawComparison()})
+$('answersView').addEventListener('click',()=>changeView(false))
+$('compareView').addEventListener('click',()=>changeView(true))
+function paint(){
+  $('stats').replaceChildren()
+  const rows=current.rows
+  const bad=rows.filter(r=>r.good!==12).length
+  const score=rows.reduce((n,r)=>n+r.good,0)
+  for(const [name,num,kind] of [
+    ['本批次问题',rows.length+' 题'],['答对或正确拒答',score+' / 1200'],
+    ['有失分的题目',bad+' 题',bad?'flag':''],['多帖综合',rows.filter(r=>r.want.length>1).length+' 题']
+  ]){
+    const cell=add($('stats'),'div',null,kind)
+    add(cell,'small',name);add(cell,'b',num)
+  }
+}
+function fragment(batch,id,index){
+  return '#'+[batch,id,index].join('/')
+}
+// 使用与本次绑定、修订一致的原始 Markdown。逐行作为纯文本展示。
+function original(parent,item){
+  const entry=current.posts[item.key]
+  if(!entry||entry.revision!==item.revision)return
+  const fold=add(parent,'details',null,'source')
+  const mark=item.anchor
+  add(fold,'summary','核对 '+mark+'　'+entry.title)
+  const body=add(fold,'div',null,'original')
+  for(const [i,line] of entry.body.split('\n').entries()){
+    const anchor='L'+(i+1)
+    const row=add(body,'div',null,anchor===mark?'selected':'')
+    add(row,'span',anchor)
+    add(row,'code',line)
+  }
+}
+function display(r,scroll=false,auto=true){
+  row=r
+  if(auto&&row){
+    const i=r.runs.findIndex(e=>e.complete===false)
+    group=i<0?14:i
+  }
+  const art=$('detail')
+  art.replaceChildren()
+  let pressed
+  for(const btn of $('list').children){
+    const selected=btn.dataset.id===row?.id
+    btn.setAttribute('aria-pressed',String(selected))
+    if(selected)pressed=btn
+  }
+  if(!row){add(art,'p','没有匹配的问题，试试其他关键词或筛选范围。','empty');return}
+  if(pressed&&scroll){
+    const list=$('list'),box=pressed.getBoundingClientRect(),frame=list.getBoundingClientRect()
+    if(box.top<frame.top||box.bottom>frame.bottom)list.scrollTop+=box.top-frame.top-5
+  }
+  const bar=add(art,'div',null,'row')
+  const tags=add(bar,'div',null,'tags')
+  add(tags,'strong',r.id)
+  add(tags,'span',r.topic,'pill')
+  add(tags,'span',r.kind,'pill')
+  const nav=add(bar,'div',null,'nav')
+  // 同一摘要、题号和分组才能做前后对照。片段里只保存这三个选择，不写入输入框内容。
+  for(const alternative of batches){
+    if(alternative===current||alternative.digest!==current.digest)continue
+    if(!alternative.rows.some(other=>other.id===r.id))continue
+    const a=add(nav,'a','同题对照 '+alternative.batch)
+    a.href=fragment(alternative.batch,r.id,group)
+  }
+  const path=fragment(current.batch,r.id,group)
+  if($('comparison').hidden)replaceFragment(path)
+  const idx=filtered.indexOf(r)
+  button(nav,'上一题',null,()=>display(filtered[idx-1],true)).disabled=idx===0
+  button(nav,'下一题',null,()=>display(filtered[idx+1],true)).disabled=idx===filtered.length-1
+  add(art,'h1',r.question)
+  const labels=add(art,'div',null,'meta')
+  labels.textContent='点击任一组核对当次回答。深色为当前选择。'
+  const matrix=add(art,'div')
+  matrix.id='groups'
+  for(const txt of ['检索方式','1 冷','1 热','5 冷','5 热'])add(matrix,'span',txt,'lane')
+  for(const [index,run] of r.runs.entries()){
+    const g=current.groups[index]
+    if(index%4===0)add(matrix,'span',methods[g.method],'lane name')
+    const ok=run.complete
+    const content=ok===null?'仅列表':ok?(r.reason?'拒答':'完整'):'失分'
+    const btn=button(matrix,content,'group '+(ok===null?'disabled':ok?'status':'miss'),()=>{
+      group=index
+      display(row,false,false)
+      $('groups').querySelector('[aria-pressed=true]').focus({preventScroll:true})
+    })
+    btn.setAttribute('aria-label',methods[g.method]+' 并发 '+g.concurrency+' '+(g.phase==='cold'?'冷':'热')+' '+content)
+    btn.setAttribute('aria-pressed',String(index===group))
+  }
+  const run=r.runs[group],g=current.groups[group]
+  const meta=add(art,'div',null,'meta')
+  meta.id='info'
+  const ms=n=>typeof n==='number'?n.toFixed(1)+' ms':'—'
+  const line=['列表 '+ms(run.list)]
+  if(g.method!=='off')line.push('带引首段 '+ms(run.first),'结束 '+ms(run.end))
+  for(const cell of line)add(meta,'span',cell)
+  if(g.method!=='off'){
+    const d=run.durations
+    const parts=add(art,'details')
+    parts.id='stages'
+    add(parts,'summary','查看本次请求的耗时与调用次数')
+    const duration=v=>typeof v==='number'?v.toFixed(3)+' ms':'—'
+    const stages=['检索 '+duration(d.retrieve)]
+    if(g.method==='rerank')stages.push('其中重排 '+duration(d.rerank))
+    stages.push('核验 '+duration(d.verify),'模型 '+duration(d.inference))
+    function stageRow(items){
+      const line=add(parts,'p',null,'meta parts')
+      for(const text of items)add(line,'span',text)
+    }
+    stageRow(stages)
+    stageRow(['服务端总计 '+duration(d.total),'传输与排队差额 '+duration(d.transport)])
+    stageRow(['检索 '+d.searches+' 次','模型调用 '+d.calls+' 次',d.shared?'复用候选':'未复用候选'])
+    const reasons={
+      rerank_timeout:'重排超时，已回到关键词顺序',vector_unavailable:'向量未就绪，保留关键词候选',
+      disabled_model:'模型未启用',budget:'令牌预算不足',model_timeout:'模型超时',
+      model_error:'模型不可用',invalid_citations:'引用未通过核验',
+    }
+    for(const code of [d.ranking,d.fallback]){
+      if(code)add(parts,'p',(reasons[code]||'已降级')+'（'+code+'）','degraded')
+    }
+    add(parts,'small','重排已计入检索。传输差额包含本机调度和计时误差，不能直接相加。')
+  }
+  add(art,'h2','实际返回')
+  const actual=add(art,'div',null,'bubble actual')
+  if(!run.paragraphs.length)add(actual,'p',run.status||(g.method==='off'?'本组关闭社区解答。':'未收到段落'))
+  for(const p of run.paragraphs){
+    add(actual,'p',p.text+'\u00a0['+p.num+']')
+    add(actual,'small','原文 '+(p.key||'未知')+' · 修订 '+p.revision+' · '+p.anchor)
+    original(actual,p)
+  }
+  if(run.complete===false){
+    const why=run.error||run.reasons.join('，')||(r.reason?'缺证据时应明确拒答':'必要证据未完全给出')
+    add(actual,'p','失分原因　'+why,'why')
+  }
+  const used=r.want.length?(run.hit?'命中':'未命中'):'不计命中'
+  add(art,'p','列表前五　'+(run.top.join(' · ')||'空列表')+'　'+used.replace('命中','命\u2060中'),'meta').id='runMeta'
+  add(art,'h2',r.reason?'标注的拒答理由':'标注原文')
+  if(r.reason)add(art,'div',r.reason,'bubble mark')
+  for(const w of r.want){
+    const block=add(art,'div',null,'bubble mark')
+    const head=add(block,'div',null,'badge-line')
+    add(head,'strong',w.title)
+    if(w.ref.startsWith('https://')){
+      const link=add(head,'a','核对技术资料 ↗')
+      link.href=w.ref;link.target='_blank';link.rel='noopener noreferrer'
+    }
+    add(block,'p',w.answer)
+    add(block,'small',w.key+' · 修订 '+w.revision+' · '+w.anchor+'　必要词 '+w.must.join(' / '))
+    original(block,w)
+  }
+  if(r.check){
+    const box=add(art,'section')
+    box.id='reading'
+    add(box,'strong','复核要点')
+    add(box,'small','仅供阅读，不参与判分')
+    add(box,'p',r.check)
+  }
+  const refs=add(art,'details')
+  add(refs,'summary','查看本组原始文件与题集摘要')
+  const box=add(refs,'div')
+  box.id='refs'
+  add(box,'p','docs/tech-community/evidence/'+current.folder+'/'+g.id+'.jsonl')
+  for(const w of r.want)add(box,'p',w.key+'　'+w.id)
+  add(box,'p','题集 SHA-256　'+current.digest)
+  if(scroll&&window.innerWidth<=760)art.scrollIntoView()
+}
+function filter(selected,slot){
+  const q=$('query').value.toLowerCase().trim()
+  const topic=$('topic').value,scope=$('scope').value
+  filtered=current.rows.filter(r=>{
+    if(topic&&r.topic!==topic)return false
+    if(scope==='multi'&&r.want.length<2)return false
+    if(scope==='bad'&&r.good===12)return false
+    if(scope==='refuse'&&!r.reason)return false
+    if(scope==='first'&&(!r.want.length||r.runs.every(x=>x.hit)))return false
+    return !q||[r.id,r.question,r.reason,...r.want.flatMap(w=>[w.answer,w.title])].join(' ').toLowerCase().includes(q)
+  })
+  $('list').replaceChildren()
+  $('list').scrollTop=0
+  $('count').textContent='显示 '+filtered.length+' / '+current.rows.length+' 题'
+  for(const r of filtered){
+    const btn=button($('list'),null,'case',()=>display(r,true))
+    btn.dataset.id=r.id
+    const header=add(btn,'span',null,'row')
+    add(header,'span',r.id+'  ·  '+r.topic,'meta')
+    add(header,'span',r.good===12?'12 / 12':(12-r.good)+' 组失分','status'+(r.good<12?' miss':''))
+    add(btn,'span',r.question,'desc')
+  }
+  if(selected&&filtered.includes(selected)){
+    group=slot
+    display(selected,true,false)
+  }else display(filtered[0])
+}
+function choose(selected,slot){
+  current=batches[Number($('batch').value)]
+  for(const id of ['scope','query','topic'])$(id).value=''
+  paint();filter(selected,slot)
+  if(!$("comparison").hidden)drawComparison()
+}
+function locate(){
+  const parts=location.hash.slice(1).split('/')
+  const index=batches.findIndex(b=>b.batch===parts[0])
+  if(parts.length===4&&index>=0&&parts[1]==='compare'&&/^[15]-(cold|warm)$/.test(parts[2])&&['p50','p95'].includes(parts[3])){
+    $('batch').value=String(index)
+    $('load').value=parts[2]
+    percentile=parts[3]
+    changeView(true,false)
+    choose()
+    return
+  }
+  changeView(false,false)
+  const selected=batches[index]?.rows.find(r=>r.id===parts[1])
+  const slot=Number(parts[2])
+  if(parts.length!==3||!selected||!Number.isInteger(slot)||slot<0||slot>=selected.runs.length){
+    $('batch').value='0'
+    choose()
+    return
+  }
+  $('batch').value=String(index)
+  choose(selected,slot)
+}
+batches.forEach((b,i)=>option('batch',b.name+'　'+b.batch,i))
+for(const topic of [...new Set(batches[0].rows.map(r=>r.topic))])option('topic',topic,topic)
+$('batch').addEventListener('change',choose)
+$('query').addEventListener('input',filter)
+for(const id of ['scope','topic'])$(id).addEventListener('change',filter)
+window.addEventListener('hashchange',locate)
+locate()
+</script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+已核对三个请求的关键词摘录，向量和生成调用数为 0
+
+Running 2 tests using 1 worker
+
+  ok 1 e2e\community.spec.ts:10:1 › 联想不生成，原文、追问、返回、换标签与窄屏可用 (3.9s)
+  ok 2 e2e\community.spec.ts:60:1 › 切换搜索取消旧流，停止与重试不阻塞帖子 (1.4s)
+
+  2 passed (6.6s)

@@ -1,0 +1,36 @@
+=== RUN   TestWithdrawWithBothStoresDelayed
+=== RUN   TestWithdrawWithBothStoresDelayed/retrieved
+    withdrawal_integration_test.go:209: 延迟 ES + Redis，撤回前段落 0，探针调用 0，撤回后泄露 0，复检及追问 insufficient
+=== RUN   TestWithdrawWithBothStoresDelayed/generating
+    withdrawal_integration_test.go:209: 延迟 ES + Redis，撤回前段落 0，探针调用 1，撤回后泄露 0，复检及追问 insufficient
+=== RUN   TestWithdrawWithBothStoresDelayed/sources
+    withdrawal_integration_test.go:209: 延迟 ES + Redis，撤回前段落 0，探针调用 1，撤回后泄露 0，复检及追问 insufficient
+=== RUN   TestWithdrawWithBothStoresDelayed/paragraph
+    withdrawal_integration_test.go:209: 延迟 ES + Redis，撤回前段落 1，探针调用 1，撤回后泄露 0，复检及追问 insufficient
+--- PASS: TestWithdrawWithBothStoresDelayed (0.98s)
+    --- PASS: TestWithdrawWithBothStoresDelayed/retrieved (0.29s)
+    --- PASS: TestWithdrawWithBothStoresDelayed/generating (0.23s)
+    --- PASS: TestWithdrawWithBothStoresDelayed/sources (0.23s)
+    --- PASS: TestWithdrawWithBothStoresDelayed/paragraph (0.22s)
+=== RUN   TestBudgetRateAndConcurrency
+--- PASS: TestBudgetRateAndConcurrency (0.02s)
+=== RUN   TestAccountingOnDedicatedRedisKey
+--- PASS: TestAccountingOnDedicatedRedisKey (0.01s)
+PASS
+ok  	folio/internal/answer	2.230s
+=== RUN   TestFusionWithIncompleteVectors
+--- PASS: TestFusionWithIncompleteVectors (0.00s)
+=== RUN   TestOnlyCurrentPublicTags
+--- PASS: TestOnlyCurrentPublicTags (0.16s)
+=== RUN   TestStaleIndexCannotRestoreWithdrawnBody
+--- PASS: TestStaleIndexCannotRestoreWithdrawnBody (0.19s)
+PASS
+ok  	folio/internal/search	1.736s
+=== RUN   TestWaiterInvalidatedBeforeDetailSigning
+--- PASS: TestWaiterInvalidatedBeforeDetailSigning (0.16s)
+PASS
+ok  	folio/internal/post	1.483s
+=== RUN   TestCommunitySchemaBeforeStartup
+--- PASS: TestCommunitySchemaBeforeStartup (0.01s)
+PASS
+ok  	folio/internal/infra	1.138s

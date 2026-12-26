@@ -17,10 +17,9 @@ import (
 type ResponseError struct {
 	Status int
 	Type   string
-	body   string
 }
 
-func (e *ResponseError) Error() string { return fmt.Sprintf("elasticsearch %d: %s", e.Status, e.body) }
+func (e *ResponseError) Error() string { return fmt.Sprintf("elasticsearch %d: %s", e.Status, e.Type) }
 
 // Do 执行一个 ES 请求，out 不为 nil 时把响应解码到 out。
 func Do(ctx context.Context, es *elasticsearch.Client, req esapi.Request, out any) error {
@@ -38,7 +37,7 @@ func Do(ctx context.Context, es *elasticsearch.Client, req esapi.Request, out an
 			} `json:"error"`
 		}
 		_ = json.Unmarshal(raw, &detail)
-		return &ResponseError{Status: res.StatusCode, Type: detail.Error.Type, body: string(raw)}
+		return &ResponseError{Status: res.StatusCode, Type: detail.Error.Type}
 	}
 	if out == nil {
 		return nil

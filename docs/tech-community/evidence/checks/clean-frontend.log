@@ -1,0 +1,14 @@
+
+> xiaonianshu@1.0.0 test
+> node --experimental-strip-types --test tests/*.test.ts
+
+✔ 搜索高亮只保留标记边界，其他内容作为纯文本 (1.0856ms)
+✔ SSE 接收分片中文、回车换行和注释，丢弃其他请求 (3.1299ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 166.6531

@@ -14,6 +14,7 @@ import (
 
 	"github.com/gin-gonic/gin"
 
+	"folio/internal/answer"
 	"folio/internal/auth"
 	"folio/internal/config"
 	"folio/internal/counter"
@@ -22,6 +23,7 @@ import (
 	"folio/internal/interaction"
 	"folio/internal/post"
 	"folio/internal/relation"
+	"folio/internal/safelog"
 	"folio/internal/search"
 	"folio/internal/user"
 )
@@ -30,7 +32,7 @@ func main() {
 	configPath := flag.String("config", "configs/folio.yaml", "配置文件路径")
 	flag.Parse()
 
-	slog.SetDefault(slog.New(slog.NewTextHandler(os.Stdout, nil)))
+	slog.SetDefault(safelog.New(os.Stdout))
 
 	if err := run(*configPath); err != nil {
 		slog.Error("api exited", "err", err)
@@ -56,6 +58,10 @@ func run(configPath string) error {
 	defer stop()
 	if err := infra.FirstError(deps.Check(ctx, infra.DepMySQL, infra.DepRedis)); err != nil {
 		return fmt.Errorf("dependency unavailable: %w", err)
+	}
+	if err := infra.CheckCommunitySchema(ctx, deps.MySQL); err != nil {
+		slog.Error("无法核验社区表结构，请确认数据库权限及 deploy/mysql/migrate-community.sql 执行记录")
+		return err
 	}
 
 	svc, err := newServices(cfg, deps)
@@ -109,6 +115,7 @@ func newServices(cfg *config.Config, deps *infra.Deps) (services, error) {
 	interactionSvc := interaction.NewService(deps.MySQL, deps.Redis)
 	counterSvc := counter.NewService(deps.MySQL)
 	feedSvc := feed.NewService(deps.Redis, postSvc, userSvc, counterSvc, interactionSvc)
+	searchSvc := search.NewService(deps.ES, deps.Redis, feedSvc, postSvc)
 	return services{
 		auth:        authSvc,
 		user:        userSvc,
@@ -117,6 +124,7 @@ func newServices(cfg *config.Config, deps *infra.Deps) (services, error) {
 		counter:     counterSvc,
 		relation:    relation.NewService(deps.MySQL, deps.Redis, userSvc),
 		feed:        feedSvc,
-		search:      search.NewService(deps.ES, deps.Redis, feedSvc, postSvc),
+		search:      searchSvc,
+		answer:      answer.New(searchSvc, postSvc, deps.Redis, answer.FromEnv()),
 	}, nil
 }

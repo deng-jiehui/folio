@@ -1,0 +1,108 @@
+{
+  "webIndex": "0c318b56a03e5e4797a5d630e3452908c55cdcc0e169e55574f4ff8a44b0488a",
+  "api": "34c22c2597af9fa73fadfcba3349697a9835dbbd3c23db72806fb46c491091f4",
+  "protocol": "Chrome 可见帧",
+  "started": "2026-12-26T10:18:04.700Z",
+  "groupStart": "2026-12-26T10:20:31.583Z",
+  "browser": "159.0.8154.113",
+  "viewport": {
+    "width": 1440,
+    "height": 1000
+  },
+  "method": "off",
+  "concurrency": 5,
+  "phase": "warm",
+  "definition": "cold 每题新浏览器上下文首提，warm 同页面立即再次提交。服务、依赖和模型常驻。",
+  "completed": "2026-12-26T10:21:10.699Z",
+  "digest": "cbb498b3ef25fda7848eff9d35e7e510fdc9c9b3d6058a800a640b6925585504",
+  "stats": {
+    "n": 100,
+    "answerable": 80,
+    "negative": 20,
+    "hit5": 80,
+    "correct": 0,
+    "refused": 0,
+    "supported": 0,
+    "judgments": 0,
+    "longest": 0,
+    "refusedTotal": 0,
+    "noAnswer": 80,
+    "errors": 0,
+    "listErrors": 0,
+    "model": 0,
+    "modelCalls": 0,
+    "timeouts": 0,
+    "fallbacks": 0,
+    "vectors": 0,
+    "shared": 0,
+    "supplements": 0,
+    "rankingFallbacks": 0,
+    "listHTTP": {
+      "n": 100,
+      "p50": 38.6,
+      "p95": 89.2
+    },
+    "listRest": {
+      "n": 100,
+      "p50": 18.8,
+      "p95": 26.2
+    },
+    "rerank": {
+      "n": 0,
+      "p50": null,
+      "p95": null
+    },
+    "inputTokens": 0,
+    "outputTokens": 0,
+    "list": {
+      "n": 100,
+      "p50": 58.1,
+      "p95": 115.4
+    },
+    "first": {
+      "n": 0,
+      "p50": null,
+      "p95": null
+    },
+    "complete": {
+      "n": 0,
+      "p50": null,
+      "p95": null
+    },
+    "rejected": {
+      "n": 0,
+      "p50": null,
+      "p95": null
+    },
+    "emptyList": {
+      "n": 0,
+      "p50": null,
+      "p95": null
+    },
+    "transport": {
+      "n": 100,
+      "p50": 12.159,
+      "p95": 28.9
+    },
+    "retrieve": {
+      "n": 0,
+      "p50": null,
+      "p95": null
+    },
+    "verify": {
+      "n": 0,
+      "p50": null,
+      "p95": null
+    },
+    "inference": {
+      "n": 0,
+      "p50": null,
+      "p95": null
+    },
+    "total": {
+      "n": 100,
+      "p50": 0,
+      "p95": 0.675
+    }
+  }
+}

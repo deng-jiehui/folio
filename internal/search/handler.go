@@ -57,7 +57,12 @@ func (h *Handler) list(c *gin.Context, q, tag string) {
 		httpx.WriteError(c, httpx.NewError(http.StatusBadRequest, httpx.CodeInvalidArgument, "tag must be at most 20 characters"))
 		return
 	}
-	page, err := h.svc.Search(c.Request.Context(), httpx.OptionalUserID(c), q, tag, c.Query("cursor"))
+	if utf8.RuneCountInString(q) > 500 {
+		httpx.WriteError(c, httpx.NewError(400, httpx.CodeInvalidArgument, "搜索内容最多 500 字"))
+		return
+	}
+	c.Header("Cache-Control", "no-store")
+	page, err := h.svc.searchPage(c.Request.Context(), httpx.OptionalUserID(c), q, tag, c.Query("cursor"), c.GetHeader("X-Search-Request"))
 	if err != nil {
 		if errors.Is(err, errBadCursor) {
 			err = httpx.NewError(http.StatusBadRequest, httpx.CodeInvalidArgument, err.Error())
@@ -75,7 +80,7 @@ type suggestResponse struct {
 // suggest 返回标题联想：?prefix= 输入框中的前缀（必填）。
 func (h *Handler) suggest(c *gin.Context) {
 	prefix := c.Query("prefix")
-	if prefix == "" {
+	if prefix == "" || utf8.RuneCountInString(prefix) > 500 {
 		httpx.WriteError(c, httpx.NewError(http.StatusBadRequest, httpx.CodeInvalidArgument, "prefix is required"))
 		return
 	}

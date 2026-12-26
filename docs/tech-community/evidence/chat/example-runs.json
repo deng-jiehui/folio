@@ -1,0 +1,34 @@
+{
+  "examples": [
+    {
+      "name": "turn-1-1440.go",
+      "command": "go run -race turn-1-1440.go",
+      "exit": 0,
+      "stdout": "后台任务开始执行...\n主程序收到结果: 任务完成\n",
+      "stderr": null
+    },
+    {
+      "name": "turn-2-1440.go",
+      "command": "go run -race turn-2-1440.go",
+      "exit": 0,
+      "stdout": "任务超时，未在 2 秒内完成\n",
+      "stderr": null
+    },
+    {
+      "name": "turn-1-390.go",
+      "command": "go run -race turn-1-390.go",
+      "exit": 0,
+      "stdout": "后台任务开始执行...\n主程序收到结果: 任务完成\n",
+      "stderr": null
+    },
+    {
+      "name": "turn-2-390.go",
+      "command": "go run -race turn-2-390.go",
+      "exit": 0,
+      "stdout": "任务超时，未在 2 秒内完成\n",
+      "stderr": null
+    }
+  ],
+  "input": "6B4FDE397861398BD18E2C17A6452903FB62F69738D428F8BEE4208046DC933D",
+  "runtime": "go version go1.26.4 windows/amd64"
+}

@@ -1,0 +1,50 @@
+[
+  {
+    "query": "负载均衡",
+    "rows": 0,
+    "tag": "load-balancing",
+    "tagged": 0
+  },
+  {
+    "query": "load balancing",
+    "rows": 20,
+    "tag": "load-balancing",
+    "tagged": 9
+  },
+  {
+    "query": "线程安全",
+    "rows": 20,
+    "tag": "thread-safety",
+    "tagged": 0
+  },
+  {
+    "query": "thread safety",
+    "rows": 20,
+    "tag": "thread-safety",
+    "tagged": 4
+  },
+  {
+    "query": "数据库索引",
+    "rows": 20,
+    "tag": "indexing",
+    "tagged": 0
+  },
+  {
+    "query": "database index",
+    "rows": 20,
+    "tag": "indexing",
+    "tagged": 3
+  },
+  {
+    "query": "go语言有什么特点",
+    "rows": 20,
+    "tag": "Go",
+    "tagged": 18
+  },
+  {
+    "query": "golang features",
+    "rows": 20,
+    "tag": "Go",
+    "tagged": 11
+  }
+]

@@ -1,0 +1,6 @@
+{
+  "application": "3cff38ee9323ce781da220f85bb63ead1f9f6a0ac107d350a2b84efdf997fc84",
+  "api": "255257cb9de5196fb8b71fdac7a700e24dbab3d9c87a133d9709b7b4597e54c5",
+  "source": "scripts/tech-community/pilot.mjs",
+  "comment": "在 h01 的 90 篇原绑定上使用修订后 API 验证，未重建 worker，未改变索引及向量。仅真实 HTTP 预试，不能计算浏览器可见延迟。"
+}

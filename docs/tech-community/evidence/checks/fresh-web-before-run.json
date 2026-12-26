@@ -1,0 +1,13 @@
+{
+  "app": "6f9fb434861ed88569b997465b95bd18eed3546ef0a870ef975db1be705fd7c7",
+  "before": "a2ddf68c0412ea0c226e4cd221c8377bff0e99c564461cb7dd529878a71c328a",
+  "corpus": "bench/community/corpus-v5.json",
+  "digest": "22bc68de554aad56faecda67664dac0712ee62221acc3fe869624c97ec6a761e",
+  "time": "2026-12-26T09:04:50.4676938Z",
+  "changed": [
+    "web/src/answer.ts",
+    "web/src/api.ts",
+    "web/src/stream.ts"
+  ],
+  "description": "第五套题首次运行前仅变更前端账号切换与历史结果复核逻辑。检索、回答、模型和题集未变。"
+}

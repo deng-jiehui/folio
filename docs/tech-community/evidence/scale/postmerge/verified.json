@@ -1,0 +1,123 @@
+{
+  "stats": {
+    "1": {
+      "n": 3200,
+      "nonempty": 3200,
+      "empty": 0,
+      "failures": 0,
+      "p50_ms": 23.549,
+      "p95_ms": 39.871,
+      "p99_ms": 51.202,
+      "max_ms": 98.368,
+      "qps": 39.25,
+      "duration_s": 81.528,
+      "previous_p95_ms": null,
+      "over_500_ms": 0,
+      "slowest_three": [
+        {
+          "q": "java string",
+          "p95_ms": 46.904
+        },
+        {
+          "q": "null pointer exception",
+          "p95_ms": 46.594
+        },
+        {
+          "q": "bad gateway",
+          "p95_ms": 46.506
+        }
+      ]
+    },
+    "20": {
+      "n": 3200,
+      "nonempty": 3200,
+      "empty": 0,
+      "failures": 0,
+      "p50_ms": 59.203,
+      "p95_ms": 108.388,
+      "p99_ms": 166.389,
+      "max_ms": 289.069,
+      "qps": 309.253,
+      "duration_s": 10.348,
+      "previous_p95_ms": 106.205,
+      "over_500_ms": 0,
+      "slowest_three": [
+        {
+          "q": "java string",
+          "p95_ms": 135.134
+        },
+        {
+          "q": "java",
+          "p95_ms": 126.205
+        },
+        {
+          "q": "git merge",
+          "p95_ms": 119.642
+        }
+      ]
+    },
+    "40": {
+      "n": 3200,
+      "nonempty": 3200,
+      "empty": 0,
+      "failures": 0,
+      "p50_ms": 121.399,
+      "p95_ms": 245.261,
+      "p99_ms": 332.611,
+      "max_ms": 559.027,
+      "qps": 298.961,
+      "duration_s": 10.704,
+      "previous_p95_ms": 241.561,
+      "over_500_ms": 4,
+      "slowest_three": [
+        {
+          "q": "java string",
+          "p95_ms": 315.122
+        },
+        {
+          "q": "null pointer exception",
+          "p95_ms": 282.574
+        },
+        {
+          "q": "bad gateway",
+          "p95_ms": 271.623
+        }
+      ]
+    },
+    "60": {
+      "n": 3200,
+      "nonempty": 3200,
+      "empty": 0,
+      "failures": 0,
+      "p50_ms": 171.225,
+      "p95_ms": 311.735,
+      "p99_ms": 419.628,
+      "max_ms": 565.824,
+      "qps": 328.92,
+      "duration_s": 9.729,
+      "previous_p95_ms": 300.809,
+      "over_500_ms": 7,
+      "slowest_three": [
+        {
+          "q": "null pointer exception",
+          "p95_ms": 401.113
+        },
+        {
+          "q": "out of memory",
+          "p95_ms": 366.919
+        },
+        {
+          "q": "docker compose",
+          "p95_ms": 359.755
+        }
+      ]
+    }
+  },
+  "count": 12800,
+  "over_500_ms": 11,
+  "empty": 0,
+  "failures": 0,
+  "segments": 26,
+  "store_bytes": 9214730372,
+  "merges": 52
+}

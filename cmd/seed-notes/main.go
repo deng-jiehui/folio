@@ -14,6 +14,7 @@ import (
 	"errors"
 	"flag"
 	"fmt"
+	"folio/internal/safelog"
 	"io"
 	"log/slog"
 	"net/http"
@@ -63,7 +64,7 @@ func main() {
 	apiBase := flag.String("api", "http://127.0.0.1:8080/api/v1", "api 地址")
 	flag.Parse()
 
-	slog.SetDefault(slog.New(slog.NewTextHandler(os.Stdout, nil)))
+	slog.SetDefault(safelog.New(os.Stdout))
 	if *dir == "" {
 		slog.Error("missing -dir")
 		os.Exit(2)
@@ -107,14 +108,14 @@ func run(configPath, dir, apiBase string) error {
 			}
 			if existing[n.title] {
 				// 之前已经发布过：跳过
-				slog.Info("skip existing note", "title", n.title)
+				slog.Info("skip existing note")
 				continue
 			}
 			id, err := api.publish(ctx, token, n, filepath.Dir(file))
 			if err != nil {
 				return fmt.Errorf("publish %s: %w", file, err)
 			}
-			slog.Info("note published", "id", id, "title", n.title)
+			slog.Info("note published", "id", id)
 			total++
 		}
 	}

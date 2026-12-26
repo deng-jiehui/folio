@@ -1,0 +1,9 @@
+find (GNU findutils) 4.9.0
+fdfind 8.6.0
+$ cat .gitignore
+node_modules/
+$ find . -name '*.log'
+./node_modules/app.log
+$ fd -e log
+$ fd --no-ignore -e log
+node_modules/app.log

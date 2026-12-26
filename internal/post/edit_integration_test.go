@@ -5,10 +5,8 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
-	"io"
 	"net/http"
 	"net/http/httptest"
-	"net/url"
 	"slices"
 	"strings"
 	"testing"
@@ -72,18 +70,14 @@ func TestEditHTTP(t *testing.T) {
 		saved.Title != "首发标题" || saved.Description != "摘要" || len(saved.Tags) != 1 || saved.Tags[0] != "Go" || saved.ContentURL == "" {
 		t.Fatalf("重新读稿结果不符，标题 %q，版本 %d", saved.Title, saved.EditVersion)
 	}
-	req, err := http.NewRequestWithContext(ctx, http.MethodGet, saved.ContentURL, nil)
-	if err != nil {
-		t.Fatal(err)
+	if strings.Contains(saved.ContentURL, "X-Amz-") || !strings.HasSuffix(saved.ContentURL, fmt.Sprintf("/content?edit_version=%d", saved.EditVersion)) {
+		t.Fatal("读稿必须使用本站的编辑版本地址")
 	}
-	resp, err := http.DefaultClient.Do(req)
-	if err != nil {
-		t.Fatal(err)
-	}
-	content, err := io.ReadAll(resp.Body)
-	_ = resp.Body.Close()
-	if err != nil || string(content) != "首发正文" {
-		t.Fatalf("核对正文失败：%v", err)
+	req := httptest.NewRequestWithContext(ctx, http.MethodGet, saved.ContentURL, nil)
+	rr := httptest.NewRecorder()
+	router.ServeHTTP(rr, req)
+	if rr.Code != http.StatusOK || rr.Body.String() != "首发正文" {
+		t.Fatalf("作者读取正文失败，状态 %d", rr.Code)
 	}
 	call("PATCH", "", `{"visibility":"private"}`, 400)
 	call("POST", "/publish", `{}`, 400)
@@ -163,7 +157,7 @@ func TestPublishEditAtomic(t *testing.T) {
 		t.Fatalf("publish: %v %v", a, b)
 	}
 	p, err := s.Get(ctx, author, id)
-	if err != nil || p.Visibility != private || p.Title != title || p.ContentKey != edit.ContentKey || !p.PublishedAt.Equal(*old.PublishedAt) || p.Revision != old.Revision+1 {
+	if err != nil || p.Visibility != private || p.Title != title || p.ContentKey != edit.ContentKey || !p.PublishedAt.Equal(*old.PublishedAt) || p.Revision != old.Revision+2 {
 		t.Fatalf("publication: %v %v", p, err)
 	}
 	if got := postMessageTypes(t, s, id); !slices.Equal(got, []string{messaging.PostPublished, messaging.PostUpdated, messaging.PostUpdated}) {
@@ -249,12 +243,13 @@ func TestPrivateObjects(t *testing.T) {
 		if r.Code != want {
 			t.Fatalf("image status %d want %d", r.Code, want)
 		}
-		if want == 307 {
-			check("GET", r.Header().Get("Location"), nil, 200)
+		if want == 200 && (r.Header().Get("Location") != "" || r.Header().Get("Content-Type") != "image/png" ||
+			r.Header().Get("Cache-Control") != "private, no-store" || r.Body.String() != "\x89PNG\r\n\x1a\n") {
+			t.Fatal("图片必须直接读取，不能给出绕过权限复核的临时地址")
 		}
 	}
 	readImage(false, 404)
-	readImage(true, 307)
+	readImage(true, 200)
 	illustration := image
 	body := "![图](" + image.ImageURL + ")"
 	up := uploadContent(t, s, author, id, []byte(body))
@@ -266,15 +261,8 @@ func TestPrivateObjects(t *testing.T) {
 	if got, err := s.Content(ctx, p); err != nil || got != body {
 		t.Fatalf("content %q %v", got, err)
 	}
-	signed, err := s.storage.presignGet(ctx, p.ContentKey)
-	if err != nil {
-		t.Fatal(err)
-	}
-	u, err := url.Parse(signed)
-	if err != nil || u.Query().Get("X-Amz-Expires") != "120" {
-		t.Fatal("unexpected read expiry")
-	}
-	check("GET", strings.Split(signed, "?")[0], nil, 403)
+	// 即使知道对象名，私有桶也不接受游客直读。
+	check("GET", "http://127.0.0.1:9000/folio/"+p.ContentKey, nil, 403)
 	title := "图片权限"
 	if _, err := s.SaveDraft(ctx, author, id, DraftUpdate{Title: &title, EditVersion: p.EditVersion}); err != nil {
 		t.Fatal(err)
@@ -282,12 +270,12 @@ func TestPrivateObjects(t *testing.T) {
 	if _, err := s.Publish(ctx, author, id, visibilityPublic, 3); err != nil {
 		t.Fatal(err)
 	}
-	// 读详情缓存第一版，后续图片请求可以复用这份公开快照。
+	// 读详情缓存第一版，后续图片请求仍然要核对当前发布版。
 	if _, err := handler.detail(ctx, 0, id); err != nil {
 		t.Fatal(err)
 	}
-	readImage(false, 307)
-	// 一篇公开笔记下已确认的新图片，知道地址的读者可以直接访问。
+	readImage(false, 200)
+	// 公开帖下刚确认的图片仍属于作者的工作稿，读者必须等到正式发布。
 	image, err = s.PresignUpload(ctx, author, id, kindImage, "image/png")
 	if err != nil {
 		t.Fatal(err)
@@ -311,17 +299,17 @@ func TestPrivateObjects(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	readImage(false, 307)
-	readImage(true, 307)
+	readImage(false, 404)
+	readImage(true, 200)
 	if _, err := s.PublishEdit(ctx, author, id, edit.EditVersion); err != nil {
 		t.Fatal(err)
 	}
-	// 缓存失效前，读者仍可以沿用公开详情的访问权限。
-	readImage(false, 307)
+	// 发布新版本后仍然公开，可以继续读取图片。
+	readImage(false, 200)
 	if err := rdb.Del(ctx, DetailCacheKey(id)).Err(); err != nil {
 		t.Fatal(err)
 	}
-	readImage(false, 307)
+	readImage(false, 200)
 	if _, err := handler.detail(ctx, 0, id); err != nil {
 		t.Fatal(err)
 	}
@@ -329,15 +317,14 @@ func TestPrivateObjects(t *testing.T) {
 	if _, err := s.SetVisibility(ctx, author, id, private); err != nil {
 		t.Fatal(err)
 	}
-	readImage(false, 307)
+	readImage(false, 404)
 	image = illustration
-	readImage(false, 307)
+	readImage(false, 404)
 	if err := rdb.Del(ctx, DetailCacheKey(id)).Err(); err != nil {
 		t.Fatal(err)
 	}
 	readImage(false, 404)
-	readImage(true, 307)
-	check("GET", signed, nil, 200)
+	readImage(true, 200)
 	if err := s.Delete(ctx, author, id); err != nil {
 		t.Fatal(err)
 	}

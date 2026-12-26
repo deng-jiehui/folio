@@ -23,6 +23,7 @@ CREATE TABLE IF NOT EXISTS posts (
     id                 BINARY(16)      NOT NULL COMMENT '笔记 ID，沿用新稿的 UUIDv7',
     author_id          BIGINT UNSIGNED NOT NULL COMMENT '作者 ID',
     deleted_at         DATETIME(3)     NULL COMMENT '移入回收站的时间，正常发布时为 NULL',
+    hidden_at          DATETIME(3)     NULL COMMENT '管理员下架时间',
     visibility         VARCHAR(16)     NOT NULL DEFAULT 'public' COMMENT 'public 公开，private 仅作者可见',
     title              VARCHAR(128)    NOT NULL DEFAULT '' COMMENT '已发布的标题',
     description        VARCHAR(256)    NOT NULL DEFAULT '' COMMENT '列表摘要',
@@ -105,3 +106,47 @@ CREATE TABLE IF NOT EXISTS follows (
     KEY idx_following_page (user_id, created_at, followee_id),
     KEY idx_follower_page (followee_id, created_at, user_id)
 ) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4;
+
+-- 评论仅允许一级与回复。父评论必须属于同一篇文章，写入前由发布行锁串行确认。
+CREATE TABLE IF NOT EXISTS post_comments (
+    id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+    post_id BINARY(16) NOT NULL,
+    parent_id BIGINT UNSIGNED NOT NULL DEFAULT 0,
+    author_id BIGINT UNSIGNED NOT NULL,
+    body VARCHAR(1200) NOT NULL,
+    hidden_at DATETIME(3) NULL,
+    created_at DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+    PRIMARY KEY (id),
+    KEY idx_comment_thread (post_id, parent_id, hidden_at, id),
+    KEY idx_comment_page (post_id, id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- 仅可信运维人员可以写入管理员名单，注册和改资料接口不接受权限字段。
+CREATE TABLE IF NOT EXISTS community_moderators (
+    user_id BIGINT UNSIGNED NOT NULL PRIMARY KEY,
+    granted_at DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS post_reports (
+    id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+    post_id BINARY(16) NOT NULL,
+    comment_id BIGINT UNSIGNED NOT NULL DEFAULT 0 COMMENT '0 表示举报帖子',
+    reporter_id BIGINT UNSIGNED NOT NULL,
+    reason VARCHAR(300) NOT NULL,
+    created_at DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+    PRIMARY KEY (id),
+    UNIQUE KEY uk_report (post_id, comment_id, reporter_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- 审计记录仅保存对象编号和治理信息，永久删除文章不删除审计。
+CREATE TABLE IF NOT EXISTS moderation_actions (
+    id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+    post_id BINARY(16) NOT NULL,
+    comment_id BIGINT UNSIGNED NOT NULL DEFAULT 0,
+    moderator_id BIGINT UNSIGNED NOT NULL,
+    action ENUM('hide','restore') NOT NULL,
+    reason VARCHAR(300) NOT NULL,
+    created_at DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+    PRIMARY KEY (id),
+    KEY idx_action (post_id, comment_id, id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

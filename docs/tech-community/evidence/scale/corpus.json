@@ -1,0 +1,310 @@
+{
+  "files": 25,
+  "download_bytes": 6322851639,
+  "stage_bytes": 7072213703,
+  "clean_text_bytes": 5440058911,
+  "questions": 2113476,
+  "answers": 2430112,
+  "shards": [
+    {
+      "source": {
+        "path": "devops.stackexchange.com/train-00000-of-00001.parquet",
+        "size": 19738390,
+        "sha256": "dd5c0b033473ec95bb6e43796c06a6ade731748a28fb5f676a5fd56b99608f21"
+      },
+      "sha256": "517e9318ef1da8f12a1b21882c7fdfc203f673d6c51bf781cd92c346b01a2f08",
+      "size": 16504761,
+      "posts": 5158,
+      "answers": 7490,
+      "text_bytes": 12364984
+    },
+    {
+      "source": {
+        "path": "stackoverflow.com/train-00168-of-00177.parquet",
+        "size": 506984745,
+        "sha256": "9c88ad0784cd7840257e58cb9bc86d6de3cc5d46af28b0655b4aa1384c7d6301"
+      },
+      "sha256": "cfdcf153ce187ce18fc45706d07dfc71b905235d9007ee30102aaf4392a9ec81",
+      "size": 414842377,
+      "posts": 128422,
+      "answers": 193245,
+      "text_bytes": 310951565
+    },
+    {
+      "source": {
+        "path": "unix.stackexchange.com/train-00001-of-00002.parquet",
+        "size": 453035971,
+        "sha256": "09dbe41d1c821aac65d07e115397b3fc87ee970c0826f61659cef1f56c39b9a6"
+      },
+      "sha256": "5df52fbeb22812b12336368ae76ca67513486f8ce4232b986852846324cd4111",
+      "size": 342008895,
+      "posts": 110813,
+      "answers": 142230,
+      "text_bytes": 253114502
+    },
+    {
+      "source": {
+        "path": "dba.stackexchange.com/train-00000-of-00001.parquet",
+        "size": 431507741,
+        "sha256": "4a4bb6faf3532cfbddf28aa2dbf00ad64c8a122fe83939c3f94be97a5e1f8c0d"
+      },
+      "sha256": "7758d0169b1230c99e7f9b0ea92e9adce2d0e0ae66e6b535c3b42a8acfe93a7b",
+      "size": 355125399,
+      "posts": 96896,
+      "answers": 133102,
+      "text_bytes": 271744502
+    },
+    {
+      "source": {
+        "path": "stackoverflow.com/train-00159-of-00177.parquet",
+        "size": 507646272,
+        "sha256": "5ff965a9a5b13efe1bfeb70f7fdbde7d8737c52f04ff587767fc78af882ec213"
+      },
+      "sha256": "9bfe85fe3b367f4b0447a116524b0148baeda6b0a537247db08f9bd547b3b18d",
+      "size": 415205269,
+      "posts": 128413,
+      "answers": 191862,
+      "text_bytes": 311424190
+    },
+    {
+      "source": {
+        "path": "codereview.stackexchange.com/train-00001-of-00002.parquet",
+        "size": 333015938,
+        "sha256": "421f522af6f8aa663502bd867e07826a2c57778517fb6b601b5e1ec8d9059efb"
+      },
+      "sha256": "1e87d2d3df12dd4cde7024f8d04e5ec58ff01a3b2e9ab03d3df09776d9a34ff5",
+      "size": 332868323,
+      "posts": 35878,
+      "answers": 56129,
+      "text_bytes": 284591521
+    },
+    {
+      "source": {
+        "path": "datascience.stackexchange.com/train-00000-of-00001.parquet",
+        "size": 115560268,
+        "sha256": "8d16118297fa168b2fbc0f776c57913f07bccdb4a1d7ba02c2d676c562bf711b"
+      },
+      "sha256": "9d1b14da7e4287e2fae227ed112870b10f8c80745773877a919afca49f38d6f5",
+      "size": 90167478,
+      "posts": 31051,
+      "answers": 41564,
+      "text_bytes": 66850208
+    },
+    {
+      "source": {
+        "path": "stackoverflow.com/by_month/202312.parquet",
+        "size": 64920608,
+        "sha256": "4cdb062c989623d9db740aa07028383a507f769dffbf4e06a50db6dba2be83b4"
+      },
+      "sha256": "c0226456ab4b45bb1a1a8a0c0eb013869d92a7026fcd11455c4c13c1cd36feb7",
+      "size": 185223446,
+      "posts": 56573,
+      "answers": 36757,
+      "text_bytes": 146115342
+    },
+    {
+      "source": {
+        "path": "stackoverflow.com/by_month/202401.parquet",
+        "size": 72555800,
+        "sha256": "3add03e6b6e2dd49b876f85b69169169f4fccec6f74f3eef4b10b29b47eff076"
+      },
+      "sha256": "be2db3fd6579f7aadee4f27e539ce34fe760590fc5e533281c06c43971c4fb21",
+      "size": 205865966,
+      "posts": 63152,
+      "answers": 41650,
+      "text_bytes": 162121136
+    },
+    {
+      "source": {
+        "path": "stackoverflow.com/by_month/202402.parquet",
+        "size": 69578044,
+        "sha256": "d924b8339a5113039e53eeb678dba1fce5e67e95231265c2582cedd7430cca73"
+      },
+      "sha256": "db4cefefc9c0764a7f0641e9a2114a87ad21d4da8d6da9d4f3ec8176243ecf0b",
+      "size": 197783774,
+      "posts": 61636,
+      "answers": 39408,
+      "text_bytes": 155581993
+    },
+    {
+      "source": {
+        "path": "softwareengineering.stackexchange.com/train-00000-of-00001.parquet",
+        "size": 503480925,
+        "sha256": "e6e2e04de9a49950c750729f022f13f4c1bcaea355c56440857031d35a609ade"
+      },
+      "sha256": "bf848b2d076f2c87f44e7fdd048ef13fd03f3f3c5e3caea1201f8b4dbf791f78",
+      "size": 327433657,
+      "posts": 61239,
+      "answers": 167378,
+      "text_bytes": 256551897
+    },
+    {
+      "source": {
+        "path": "askubuntu.com/train-00002-of-00003.parquet",
+        "size": 450160887,
+        "sha256": "7f4fe34213d6f5106a97d106631150712e1534431022c89a159b63d59e286533"
+      },
+      "sha256": "15eca5c1dd08903d9e5a78d7159cad040352744b674267246f18b42383ac68bf",
+      "size": 336333684,
+      "posts": 125168,
+      "answers": 118003,
+      "text_bytes": 251948558
+    },
+    {
+      "source": {
+        "path": "stackoverflow.com/train-00120-of-00177.parquet",
+        "size": 510244065,
+        "sha256": "79651d373e675919884a66794623ac529d91fe50b44497c15c908190f45efdde"
+      },
+      "sha256": "56ac669eb80b2033e87952fad7123738032b5ba3da7eb22ea0095d1a23eacac4",
+      "size": 415999624,
+      "posts": 128419,
+      "answers": 196987,
+      "text_bytes": 311301227
+    },
+    {
+      "source": {
+        "path": "stackoverflow.com/train-00100-of-00177.parquet",
+        "size": 509832309,
+        "sha256": "22cbe0226e56409eeb24d93bc1930cd601135682dffe84d97b7601e9cd59c867"
+      },
+      "sha256": "dfae067d83bc17430f6ec7efd5f3a53b2e535561ded65ad83dc982798f8bb279",
+      "size": 415368791,
+      "posts": 128425,
+      "answers": 193778,
+      "text_bytes": 311439727
+    },
+    {
+      "source": {
+        "path": "stackoverflow.com/by_month/202403.parquet",
+        "size": 74532033,
+        "sha256": "e61a244474ff98452978fd6b9585b5f1004e8533dd95c366d8976478c7e9525e"
+      },
+      "sha256": "66cee9a0296764d0a49595d4100a0d614224e5ba1a7c328dc683cbb641bcd4d7",
+      "size": 215524458,
+      "posts": 67713,
+      "answers": 39403,
+      "text_bytes": 170227230
+    },
+    {
+      "source": {
+        "path": "stackoverflow.com/train-00140-of-00177.parquet",
+        "size": 508554879,
+        "sha256": "75258e33d6b7e02db4704429b93effff0e9282c048c9bba83feaccaac502779e"
+      },
+      "sha256": "4076c2aa116b4f83b69685f13e0e1bbd7461665abbdac3f40228b24667526415",
+      "size": 415185883,
+      "posts": 128424,
+      "answers": 194154,
+      "text_bytes": 311076568
+    },
+    {
+      "source": {
+        "path": "stackoverflow.com/train-00080-of-00177.parquet",
+        "size": 508960862,
+        "sha256": "592c26ed3eef8b231f22a25fc7b2c49a8592890a24c7554ec877dbebdc9b26e0"
+      },
+      "sha256": "0bd047bf900b49ba4798b3b9c0c674a753e691f5e25bb3e1d6c337a7aeaecc71",
+      "size": 413964893,
+      "posts": 128416,
+      "answers": 198822,
+      "text_bytes": 309431778
+    },
+    {
+      "source": {
+        "path": "stackoverflow.com/by_month/202309.parquet",
+        "size": 75800901,
+        "sha256": "081ac1bd3d28ec190ec6fb940b69784a6349249f791932552d45b7be21e55cd1"
+      },
+      "sha256": "e43c213c5b1fdb4e79bbd4abb3217e6af3b75dc0c74e7545cb49400837bb55c3",
+      "size": 217981081,
+      "posts": 69153,
+      "answers": 46531,
+      "text_bytes": 170476607
+    },
+    {
+      "source": {
+        "path": "stackoverflow.com/by_month/202310.parquet",
+        "size": 76745394,
+        "sha256": "e72d6dda48b15d9a42846372bc783fcdd457edbb98f6189538b76f71d6da59d7"
+      },
+      "sha256": "5f22449a3d7db1f92fbf65b44fbe9f8efeecb0781dc4de4a45673d1b5d9447a8",
+      "size": 220794422,
+      "posts": 70372,
+      "answers": 46319,
+      "text_bytes": 172796182
+    },
+    {
+      "source": {
+        "path": "stackoverflow.com/by_month/202311.parquet",
+        "size": 74197091,
+        "sha256": "a9341765c577cf5670cf73c7e0fb8d9f9df14c1e74ee7c2630efc0c4a1c0accf"
+      },
+      "sha256": "5cbe4462665506741e2cee6f049f6cdd0b7330422504f58e1fbe0632b7bed2d6",
+      "size": 213524651,
+      "posts": 66683,
+      "answers": 43836,
+      "text_bytes": 167636572
+    },
+    {
+      "source": {
+        "path": "stackoverflow.com/by_month/202307.parquet",
+        "size": 88308910,
+        "sha256": "269bc3708a6454202db00cb8117975f60e6968f347af009ec73a1a043f29a19a"
+      },
+      "sha256": "48e04df9602dd6faeeca47b6d1747914c56ef4e771557328137e95584e7d53ee",
+      "size": 258465333,
+      "posts": 82851,
+      "answers": 55637,
+      "text_bytes": 202051128
+    },
+    {
+      "source": {
+        "path": "stackoverflow.com/by_month/202305.parquet",
+        "size": 92546757,
+        "sha256": "d9d9b867a1172eac0d212d371614ad51e44b089292430b302516dcba3c6b2113"
+      },
+      "sha256": "bc1bb673f7b35e2e7d1e0206fb06125471a0a2778b8f7a5b51f83a7f78026f5b",
+      "size": 269599653,
+      "posts": 86714,
+      "answers": 58153,
+      "text_bytes": 210356262
+    },
+    {
+      "source": {
+        "path": "stackoverflow.com/by_month/202303.parquet",
+        "size": 100366957,
+        "sha256": "df456ac0a5adb69f15be98509485da20c4155f4da8136c5a6e1e551fa33a65e4"
+      },
+      "sha256": "99f6837cbd523d31372b57ac5d0e6ad0c0304799f247a84f5ffc23ea35d347b7",
+      "size": 286764876,
+      "posts": 88686,
+      "answers": 79193,
+      "text_bytes": 221631609
+    },
+    {
+      "source": {
+        "path": "stackoverflow.com/by_month/202308.parquet",
+        "size": 86107392,
+        "sha256": "6a209e47213dfd16e941a712e5e7ac85951e21adbd7820777a6c5178ae33754e"
+      },
+      "sha256": "e2df97051c5b7293ad9ce8da5eb6f5233e715563a35a534337a3c02104ca5087",
+      "size": 249750825,
+      "posts": 79054,
+      "answers": 53183,
+      "text_bytes": 195530313
+    },
+    {
+      "source": {
+        "path": "stackoverflow.com/by_month/202306.parquet",
+        "size": 88468500,
+        "sha256": "e572896f081420c8f2d088de4ae1e69b1ecc4c1ac288e764b678fcaf659b5a7a"
+      },
+      "sha256": "879e1d707f71837804e17aa502a9608d50b9c62c11da09148cee22adf3711be8",
+      "size": 259926184,
+      "posts": 84167,
+      "answers": 55298,
+      "text_bytes": 202743310
+    }
+  ]
+}

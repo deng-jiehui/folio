@@ -54,7 +54,7 @@ func Decode(raw []byte) (Message, error) {
 func (c *Consumer) quarantine(ctx context.Context, r *kgo.Record, cause error) error {
 	key := fmt.Sprintf("%s:%s:%d:%d", c.group, r.Topic, r.Partition, r.Offset)
 	data, err := json.Marshal(DeadLetter{Group: c.group, Topic: r.Topic, Partition: r.Partition, Offset: r.Offset,
-		FailedAt: time.Now().UTC(), Reason: cause.Error(), Value: r.Value})
+		FailedAt: time.Now().UTC(), Reason: fmt.Sprintf("%T", cause), Value: r.Value})
 	if err != nil {
 		return fmt.Errorf("encode dead letter %s: %w", key, err)
 	}

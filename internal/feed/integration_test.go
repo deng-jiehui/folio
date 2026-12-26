@@ -554,12 +554,12 @@ func TestPrivatePostRejectsInteractionsWhileDetailIsCached(t *testing.T) {
 	if _, err := env.svc.posts.SetVisibility(ctx, author, id, "private"); err != nil {
 		t.Fatal(err)
 	}
-	request("GET", "", 200)
+	request("GET", "", 404)
 	request("PUT", "/like", 404)
 	request("PUT", "/fav", 404)
 	items, err := env.svc.DiscoveryItems(ctx, 0, ids, DiscoveryFilter{})
-	if err != nil || !slices.Equal(itemIDs(items), ids) {
-		t.Fatalf("失效前应与详情共用旧公开版：%v，%v", items, err)
+	if err != nil || len(items) != 0 {
+		t.Fatalf("缓存失效前也必须跳过私密帖：%v，%v", items, err)
 	}
 	if mine, err := env.svc.DiscoveryItems(ctx, author, ids, DiscoveryFilter{}); err != nil || len(mine) != 0 {
 		t.Fatalf("作者的首页应排除已转私密的笔记：%v，%v", mine, err)

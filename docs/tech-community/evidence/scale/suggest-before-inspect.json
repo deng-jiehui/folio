@@ -1,0 +1,386 @@
+[
+  {
+    "prefix": "git",
+    "options": [
+      {
+        "match_length": 50,
+        "full_length": 71,
+        "prefix_matches": true,
+        "visible": true,
+        "revision": 1,
+        "included": false
+      },
+      {
+        "match_length": 50,
+        "full_length": 110,
+        "prefix_matches": true,
+        "visible": true,
+        "revision": 1,
+        "included": false
+      },
+      {
+        "match_length": 50,
+        "full_length": 56,
+        "prefix_matches": true,
+        "visible": true,
+        "revision": 1,
+        "included": false
+      },
+      {
+        "match_length": 50,
+        "full_length": 69,
+        "prefix_matches": true,
+        "visible": true,
+        "revision": 1,
+        "included": false
+      },
+      {
+        "match_length": 39,
+        "full_length": 39,
+        "prefix_matches": true,
+        "visible": true,
+        "revision": 1,
+        "included": true
+      }
+    ],
+    "returned": 1,
+    "complete_answers": 1,
+    "truncated": 4
+  },
+  {
+    "prefix": "how",
+    "options": [
+      {
+        "match_length": 50,
+        "full_length": 89,
+        "prefix_matches": true,
+        "visible": true,
+        "revision": 1,
+        "included": false
+      },
+      {
+        "match_length": 50,
+        "full_length": 88,
+        "prefix_matches": true,
+        "visible": true,
+        "revision": 1,
+        "included": false
+      },
+      {
+        "match_length": 50,
+        "full_length": 69,
+        "prefix_matches": true,
+        "visible": true,
+        "revision": 1,
+        "included": false
+      },
+      {
+        "match_length": 23,
+        "full_length": 23,
+        "prefix_matches": true,
+        "visible": true,
+        "revision": 1,
+        "included": true
+      },
+      {
+        "match_length": 33,
+        "full_length": 33,
+        "prefix_matches": true,
+        "visible": true,
+        "revision": 1,
+        "included": true
+      }
+    ],
+    "returned": 2,
+    "complete_answers": 2,
+    "truncated": 3
+  },
+  {
+    "prefix": "linux",
+    "options": [
+      {
+        "match_length": 29,
+        "full_length": 29,
+        "prefix_matches": true,
+        "visible": true,
+        "revision": 1,
+        "included": true
+      },
+      {
+        "match_length": 50,
+        "full_length": 81,
+        "prefix_matches": true,
+        "visible": true,
+        "revision": 1,
+        "included": false
+      },
+      {
+        "match_length": 50,
+        "full_length": 108,
+        "prefix_matches": true,
+        "visible": true,
+        "revision": 1,
+        "included": false
+      },
+      {
+        "match_length": 50,
+        "full_length": 55,
+        "prefix_matches": true,
+        "visible": true,
+        "revision": 1,
+        "included": false
+      },
+      {
+        "match_length": 50,
+        "full_length": 64,
+        "prefix_matches": true,
+        "visible": true,
+        "revision": 1,
+        "included": false
+      }
+    ],
+    "returned": 1,
+    "complete_answers": 1,
+    "truncated": 4
+  },
+  {
+    "prefix": "docker",
+    "options": [
+      {
+        "match_length": 50,
+        "full_length": 105,
+        "prefix_matches": true,
+        "visible": true,
+        "revision": 1,
+        "included": false
+      },
+      {
+        "match_length": 50,
+        "full_length": 59,
+        "prefix_matches": true,
+        "visible": true,
+        "revision": 1,
+        "included": false
+      },
+      {
+        "match_length": 44,
+        "full_length": 44,
+        "prefix_matches": true,
+        "visible": true,
+        "revision": 1,
+        "included": true
+      },
+      {
+        "match_length": 36,
+        "full_length": 36,
+        "prefix_matches": true,
+        "visible": true,
+        "revision": 1,
+        "included": true
+      },
+      {
+        "match_length": 35,
+        "full_length": 35,
+        "prefix_matches": true,
+        "visible": true,
+        "revision": 1,
+        "included": true
+      }
+    ],
+    "returned": 3,
+    "complete_answers": 3,
+    "truncated": 2
+  },
+  {
+    "prefix": "java",
+    "options": [
+      {
+        "match_length": 41,
+        "full_length": 41,
+        "prefix_matches": true,
+        "visible": true,
+        "revision": 1,
+        "included": true
+      },
+      {
+        "match_length": 50,
+        "full_length": 71,
+        "prefix_matches": true,
+        "visible": true,
+        "revision": 1,
+        "included": false
+      },
+      {
+        "match_length": 47,
+        "full_length": 47,
+        "prefix_matches": true,
+        "visible": true,
+        "revision": 1,
+        "included": true
+      },
+      {
+        "match_length": 50,
+        "full_length": 82,
+        "prefix_matches": true,
+        "visible": true,
+        "revision": 1,
+        "included": false
+      },
+      {
+        "match_length": 50,
+        "full_length": 57,
+        "prefix_matches": true,
+        "visible": true,
+        "revision": 1,
+        "included": false
+      }
+    ],
+    "returned": 2,
+    "complete_answers": 2,
+    "truncated": 3
+  },
+  {
+    "prefix": "python",
+    "options": [
+      {
+        "match_length": 50,
+        "full_length": 86,
+        "prefix_matches": true,
+        "visible": true,
+        "revision": 1,
+        "included": false
+      },
+      {
+        "match_length": 50,
+        "full_length": 58,
+        "prefix_matches": true,
+        "visible": true,
+        "revision": 1,
+        "included": false
+      },
+      {
+        "match_length": 50,
+        "full_length": 72,
+        "prefix_matches": true,
+        "visible": true,
+        "revision": 1,
+        "included": false
+      },
+      {
+        "match_length": 42,
+        "full_length": 42,
+        "prefix_matches": true,
+        "visible": true,
+        "revision": 1,
+        "included": true
+      },
+      {
+        "match_length": 19,
+        "full_length": 19,
+        "prefix_matches": true,
+        "visible": true,
+        "revision": 1,
+        "included": true
+      }
+    ],
+    "returned": 2,
+    "complete_answers": 2,
+    "truncated": 3
+  },
+  {
+    "prefix": "mysql",
+    "options": [
+      {
+        "match_length": 50,
+        "full_length": 86,
+        "prefix_matches": true,
+        "visible": true,
+        "revision": 1,
+        "included": false
+      },
+      {
+        "match_length": 26,
+        "full_length": 26,
+        "prefix_matches": true,
+        "visible": true,
+        "revision": 1,
+        "included": true
+      },
+      {
+        "match_length": 18,
+        "full_length": 18,
+        "prefix_matches": true,
+        "visible": true,
+        "revision": 1,
+        "included": true
+      },
+      {
+        "match_length": 42,
+        "full_length": 42,
+        "prefix_matches": true,
+        "visible": true,
+        "revision": 1,
+        "included": true
+      },
+      {
+        "match_length": 50,
+        "full_length": 91,
+        "prefix_matches": true,
+        "visible": true,
+        "revision": 1,
+        "included": false
+      }
+    ],
+    "returned": 3,
+    "complete_answers": 3,
+    "truncated": 2
+  },
+  {
+    "prefix": "ubuntu",
+    "options": [
+      {
+        "match_length": 50,
+        "full_length": 69,
+        "prefix_matches": true,
+        "visible": true,
+        "revision": 1,
+        "included": false
+      },
+      {
+        "match_length": 50,
+        "full_length": 61,
+        "prefix_matches": true,
+        "visible": true,
+        "revision": 1,
+        "included": false
+      },
+      {
+        "match_length": 42,
+        "full_length": 42,
+        "prefix_matches": true,
+        "visible": true,
+        "revision": 1,
+        "included": true
+      },
+      {
+        "match_length": 36,
+        "full_length": 36,
+        "prefix_matches": true,
+        "visible": true,
+        "revision": 1,
+        "included": true
+      },
+      {
+        "match_length": 41,
+        "full_length": 41,
+        "prefix_matches": true,
+        "visible": true,
+        "revision": 1,
+        "included": true
+      }
+    ],
+    "returned": 3,
+    "complete_answers": 3,
+    "truncated": 2
+  }
+]

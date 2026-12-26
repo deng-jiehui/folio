@@ -1,0 +1,70 @@
+// 只读检查桌面快捷键，使用本机演示帖进行标题联想，不注入模拟结果。
+import assert from 'node:assert/strict'
+import {mkdirSync,writeFileSync} from 'node:fs'
+import {chromium,expect} from '@playwright/test'
+
+const root=process.env.XNS_WEB||'http://127.0.0.1:5173'
+assert.match(root,/^http:\/\/127\.0\.0\.1:\d{2,5}$/)
+const out=process.env.XNS_KEYBOARD_SHOTS||'tmp/keyboard-'+Date.now()
+mkdirSync(out,{recursive:true})
+const browser=await chromium.launch({channel:process.env.XNS_BROWSER||'chrome',headless:true})
+try{
+  const viewport={width:1366,height:768}
+  const ctx=await browser.newContext({viewport,locale:'zh-CN'})
+  const page=await ctx.newPage()
+  const notes={browser:browser.version(),viewport,time:new Date().toISOString(),signals:[]}
+  const errors=[],requests=[]
+  page.on('pageerror',e=>errors.push(e.name))
+  page.on('request',r=>{
+    const u=new URL(r.url())
+    if(u.protocol.startsWith('http')&&u.origin!==root)errors.push('外部地址')
+    if(u.pathname.endsWith('/search/suggest'))requests.push('联想')
+    if(u.pathname.endsWith('/search'))requests.push('列表')
+    if(u.pathname.endsWith('/search/answer'))requests.push('解答')
+  })
+  const press=key=>page.keyboard.press(key)
+  const field=page.locator('.search-bar input:visible').first()
+  const suggestions=page.locator('.suggestions')
+  await page.goto(root)
+  await expect(page.getByTestId('post-card').first()).toBeVisible()
+  await press('/')
+  await expect(field).toBeFocused()
+  await field.fill('   ')
+  await press('Enter')
+  await expect(field).toBeFocused()
+  assert.equal(new URL(page.url()).search,'')
+  assert.deepEqual(requests,[])
+  notes.signals.push({step:'快捷键和空白提交',requests:[...requests]})
+  await field.fill('项目')
+  await expect(suggestions).toBeVisible()
+  await press('ArrowDown')
+  const selected=suggestions.locator('button.selected')
+  await expect(selected).toContainText('node_modules')
+  const title=(await selected.innerText()).trim()
+  await page.screenshot({path:out+'/suggest.png'})
+  await press('Escape')
+  await expect(suggestions).toHaveCount(0)
+  await expect(field).not.toBeFocused()
+  assert.deepEqual(requests,['联想'])
+  notes.signals.push({step:'选择和退出',requests:[...requests]})
+  await press('/')
+  await expect(field).toBeFocused()
+  await field.fill('项目里')
+  await expect(suggestions).toBeVisible()
+  await press('ArrowDown')
+  await expect(selected).toHaveText(title)
+  await press('Enter')
+  await expect.poll(()=>new URL(page.url()).searchParams.get('q')).toBe(title)
+  await expect(page.getByTestId('post-card').first()).toContainText(title)
+  await expect(page.getByTestId('paragraph').first()).toBeVisible()
+  await expect(page.getByRole('button',{name:'重试',exact:true}).first()).toBeVisible()
+  assert.deepEqual(requests.toSorted(),['联想','联想','列表','解答'].toSorted())
+  notes.signals.push({step:'提交联想标题',requests:[...requests],title})
+  await press('/')
+  await expect(field).toBeFocused()
+  assert.deepEqual(errors,[])
+  writeFileSync(out+'/keyboard.json',JSON.stringify(notes,null,2)+'\n',{flag:'wx'})
+  console.log('通过空白、聚焦、方向键选择与关闭联想、回车提交、结果页再次聚焦。',requests)
+}finally{
+  await browser.close()
+}

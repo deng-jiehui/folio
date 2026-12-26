@@ -1,0 +1,54 @@
+[
+  {
+    "mode": "hybrid",
+    "timeout": 30,
+    "q": "L01",
+    "code": "ok",
+    "answerMode": "extract",
+    "timings": {
+      "retrieval_ms": 17.084,
+      "rerank_ms": 0,
+      "verification_ms": 11.235000000000001,
+      "model_ms": 29.152,
+      "total_ms": 58,
+      "first_ms": 56.425,
+      "shared_candidates": true,
+      "vector": true,
+      "searches": 1,
+      "model_calls": 1,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "fallback": "model_timeout"
+    },
+    "requests": 1,
+    "visiblePosts": 13
+  },
+  {
+    "mode": "off",
+    "timeout": 2200,
+    "q": "L01",
+    "code": "disabled",
+    "answerMode": "extract",
+    "timings": {
+      "retrieval_ms": 0,
+      "rerank_ms": 0,
+      "verification_ms": 0,
+      "model_ms": 0,
+      "total_ms": 0,
+      "first_ms": 0,
+      "shared_candidates": false,
+      "vector": false,
+      "searches": 0,
+      "model_calls": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0
+    },
+    "requests": 1,
+    "visiblePosts": 13,
+    "pagination": {
+      "first": 20,
+      "second": 40,
+      "requestsForSecondPage": 0
+    }
+  }
+]

@@ -1,0 +1,15 @@
+{
+  "timestamp": "2026-12-26T13:56:20.7219544Z",
+  "docker_kib": {
+    "mysql": 5493756,
+    "elasticsearch": 13928964,
+    "minio": 6510628,
+    "redis": 11112,
+    "kafka": 1480
+  },
+  "host_bytes": {
+    "tmp/scale-01": 15041411121,
+    "tmp/xnsscale01": 212381900
+  },
+  "primary_index_bytes": 14277374356
+}

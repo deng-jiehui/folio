@@ -1,0 +1,18 @@
+=== RUN   TestWithdrawWithBothStoresDelayed
+=== RUN   TestWithdrawWithBothStoresDelayed/retrieved
+    withdrawal_integration_test.go:200: 延迟 ES + Redis，撤回前段落 0，探针调用 0，撤回后泄露 0，复检及追问 insufficient
+=== RUN   TestWithdrawWithBothStoresDelayed/generating
+    withdrawal_integration_test.go:200: 延迟 ES + Redis，撤回前段落 0，探针调用 1，撤回后泄露 0，复检及追问 insufficient
+=== RUN   TestWithdrawWithBothStoresDelayed/sources
+    withdrawal_integration_test.go:200: 延迟 ES + Redis，撤回前段落 0，探针调用 1，撤回后泄露 0，复检及追问 insufficient
+=== RUN   TestWithdrawWithBothStoresDelayed/paragraph
+    withdrawal_integration_test.go:200: 延迟 ES + Redis，撤回前段落 1，探针调用 1，撤回后泄露 0，复检及追问 insufficient
+--- PASS: TestWithdrawWithBothStoresDelayed (1.49s)
+    --- PASS: TestWithdrawWithBothStoresDelayed/retrieved (0.48s)
+    --- PASS: TestWithdrawWithBothStoresDelayed/generating (0.39s)
+    --- PASS: TestWithdrawWithBothStoresDelayed/sources (0.31s)
+    --- PASS: TestWithdrawWithBothStoresDelayed/paragraph (0.30s)
+=== RUN   TestBudgetRateAndConcurrency
+--- PASS: TestBudgetRateAndConcurrency (0.04s)
+PASS
+ok  	folio/internal/answer	2.723s

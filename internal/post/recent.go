@@ -44,7 +44,7 @@ func (s *Service) RecentPosts(ctx context.Context, rdb *redis.Client, viewer uin
 		}
 	}
 	query, args, err := sqlx.In("SELECT "+postColumns+` FROM posts WHERE id IN (?)
-		AND deleted_at IS NULL AND (author_id = ? OR visibility = 'public')`, ids, viewer)
+		AND deleted_at IS NULL AND hidden_at IS NULL AND (author_id = ? OR visibility = 'public')`, ids, viewer)
 	if err != nil {
 		return nil, err
 	}

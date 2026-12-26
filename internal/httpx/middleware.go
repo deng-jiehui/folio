@@ -1,7 +1,8 @@
 package httpx
 
 import (
-	"fmt"
+	"errors"
+	"io"
 	"log/slog"
 	"time"
 
@@ -39,7 +40,12 @@ func RequestLogger() gin.HandlerFunc {
 
 // Recovery 捕获 handler 中的 panic，按统一格式返回 500，避免连接被直接断开。
 func Recovery() gin.HandlerFunc {
-	return gin.CustomRecovery(func(c *gin.Context, recovered any) {
-		WriteError(c, fmt.Errorf("panic: %v", recovered))
+	// Gin 默认会转储请求头和 URL。禁止输出原始请求、凭据和 panic 载荷。
+	return gin.CustomRecoveryWithWriter(io.Discard, func(c *gin.Context, _ any) {
+		if c.Writer.Written() {
+			c.Abort()
+			return
+		}
+		WriteError(c, errors.New("handler panic"))
 	})
 }

@@ -1,0 +1,17 @@
+Running 13 tests using 1 worker
+
+  ok  1 e2e\community.spec.ts:10:1 › 联想不生成，原文、追问、返回、换标签与窄屏可用 (4.0s)
+  ok  2 e2e\community.spec.ts:60:1 › 切换搜索取消旧流，停止与重试不阻塞帖子 (1.5s)
+  ok  3 e2e\community.spec.ts:80:1 › 注册、模板、Markdown 高亮、保存、发帖、搜索、互动与回复 (2.2s)
+  ok  4 e2e\community.spec.ts:119:1 › 返回时原文请求断网应清空旧结论并保留帖子，恢复后可以重试 (916ms)
+  ok  5 e2e\community.spec.ts:142:1 › 追问复核超时后停止等待，隐藏未核验的旧回答且不重新生成 (12.6s)
+  ok  6 e2e\display.spec.ts:13:1 › 桌面完整展示常用筛选，标签浏览和视图切换不触发回答 (890ms)
+  ok  7 e2e\display.spec.ts:35:1 › 手机和平板没有整页横向滚动，模板和预览在窄屏可切换 (1.3s)
+  ok  8 e2e\privacy.spec.ts:42:1 › 私密图片、发布修改隔离、双窗口冲突另存与旧链接失效 (25.7s)
+  ok  9 e2e\privacy.spec.ts:118:1 › 撤回后首次追问清空旧答案、引用和列表，重检不回显 (4.2s)
+  ok 10 e2e\privacy.spec.ts:147:1 › 站内指令注入只作为文章显示，不进入解答 (2.5s)
+  ok 11 e2e\privacy.spec.ts:183:1 › 关注、收藏、举报、管理员审核、撤回与恢复均有真实记录 (8.9s)
+  ok 12 e2e\privacy.spec.ts:279:1 › 保存私密发布意向后重开新稿仍然私密，同一窗口也能记住主动选回的公开范围 (2.0s)
+  ok 13 e2e\privacy.spec.ts:300:1 › 公开读取经过版本和权限复核，修改稿的图片不会提前公开 (21.3s)
+
+  13 passed (1.5m)

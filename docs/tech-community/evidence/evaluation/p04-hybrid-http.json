@@ -1,0 +1,82 @@
+{
+  "method": "hybrid",
+  "started": "2026-12-26T06:22:06.506Z",
+  "protocol": "HTTP",
+  "concurrency": 5,
+  "completed": "2026-12-26T06:22:17.285Z",
+  "digest": "12d1f7bb3a1199bcd48a5571c2147ef694b6688dd5a1cf7788a615b33e00c8bc",
+  "stats": {
+    "n": 100,
+    "answerable": 80,
+    "negative": 20,
+    "hit5": 80,
+    "correct": 80,
+    "refused": 20,
+    "supported": 90,
+    "judgments": 90,
+    "longest": 174,
+    "refusedTotal": 20,
+    "noAnswer": 0,
+    "errors": 0,
+    "listErrors": 0,
+    "model": 80,
+    "modelCalls": 80,
+    "timeouts": 0,
+    "fallbacks": 0,
+    "vectors": 100,
+    "shared": 99,
+    "supplements": 20,
+    "inputTokens": 24781,
+    "outputTokens": 580,
+    "list": {
+      "n": 0,
+      "p50": null,
+      "p95": null
+    },
+    "first": {
+      "n": 0,
+      "p50": null,
+      "p95": null
+    },
+    "complete": {
+      "n": 0,
+      "p50": null,
+      "p95": null
+    },
+    "rejected": {
+      "n": 0,
+      "p50": null,
+      "p95": null
+    },
+    "emptyList": {
+      "n": 0,
+      "p50": null,
+      "p95": null
+    },
+    "transport": {
+      "n": 0,
+      "p50": null,
+      "p95": null
+    },
+    "retrieve": {
+      "n": 100,
+      "p50": 33.309,
+      "p95": 67.743
+    },
+    "verify": {
+      "n": 80,
+      "p50": 11.384,
+      "p95": 33.172000000000004
+    },
+    "inference": {
+      "n": 80,
+      "p50": 156.737,
+      "p95": 230.938
+    },
+    "total": {
+      "n": 100,
+      "p50": 198.756,
+      "p95": 285.951
+    }
+  }
+}

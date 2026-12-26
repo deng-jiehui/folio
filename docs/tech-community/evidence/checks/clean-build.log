@@ -1,0 +1,11 @@
+Created topic folio.events.
+Created topic folio.cleanup.
+Created topic folio.events.dlq.
+Lifecycle configuration imported successfully to `folio/folio`.
+added 72 packages in 4s
+> vue-tsc --noEmit && vite build
+vite v7.3.8 building client environment for production...
+dist/index.html                                                             0.74 kB │ gzip:  0.48 kB
+dist/assets/index-CoM6mxZj.css                                             33.24 kB │ gzip:  9.12 kB
+dist/assets/index-CdUahWXG.js                                             148.90 kB │ gzip: 57.73 kB
+✓ built in 1.56s

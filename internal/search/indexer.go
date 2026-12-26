@@ -5,7 +5,9 @@ import (
 	"errors"
 	"fmt"
 	"log/slog"
+	"math"
 	"net/http"
+	"time"
 
 	"github.com/elastic/go-elasticsearch/v8"
 	"github.com/elastic/go-elasticsearch/v8/esapi"
@@ -14,7 +16,9 @@ import (
 	"folio/internal/esutil"
 	"folio/internal/idgen"
 	"folio/internal/messaging"
+	"folio/internal/passage"
 	"folio/internal/post"
+	"folio/internal/semantic"
 )
 
 // Indexer 把笔记写入、删除搜索索引。
@@ -39,7 +43,7 @@ func (ix *Indexer) NewConsumer(kafka messaging.ConsumerConfig) (*messaging.Consu
 // Handle 处理一条笔记变更消息。
 //
 // 按「当前状态」同步，而不是按消息类型：发布、修改和删除都回查笔记，可见（已发布且公开）就写入，
-// 不可见（已删除、改为私密）就从索引删除。重复投递、乱序都得到与数据库一致的结果。
+// 不可见就将原文替换为仅有版本号和 ID 的撤回标记。重复投递、乱序都得到与数据库一致的结果。
 func (ix *Indexer) Handle(ctx context.Context, msg messaging.Message) error {
 	switch msg.Type {
 	case messaging.PostPublished, messaging.PostUpdated, messaging.PostDeleted:
@@ -50,17 +54,34 @@ func (ix *Indexer) Handle(ctx context.Context, msg messaging.Message) error {
 	}
 }
 
-// sync 回查笔记的当前状态，可见就写入索引，否则删除。
+// sync 回查当前状态。公开帖写入原文，其余只保留撤回标记。
 func (ix *Indexer) sync(ctx context.Context, postID idgen.ID) error {
-	posts, err := ix.posts.PublicPosts(ctx, []idgen.ID{postID})
+	p, version, err := ix.posts.IndexState(ctx, postID)
 	if err != nil {
 		return err
 	}
-	p, ok := posts[postID]
-	if !ok {
-		return ix.remove(ctx, postID)
+	if p == nil {
+		return ix.write(ctx, postID, version, map[string]any{"post_id": postID, "visible": false, "revision": version})
 	}
 	return ix.upsert(ctx, p)
+}
+
+// PublicDocument 统一构造公开帖的关键词文档，供在线同步和离线归档导入使用。
+// 调用方负责确认发布状态和版本，向量由在线索引任务另行附加。
+func PublicDocument(p *post.Post, body string) map[string]any {
+	return map[string]any{
+		"post_id":       p.ID,
+		"revision":      p.Revision,
+		"author_id":     p.AuthorID,
+		"title":         p.Title,
+		"description":   p.Description,
+		"body":          body,
+		"visible":       true,
+		"blocks":        passage.Split(body),
+		"tags":          []string(p.Tags),
+		"published_at":  p.PublishedAt,
+		"title_suggest": p.Title,
+	}
 }
 
 // upsert 写入一篇笔记（文档 ID 为笔记 ID，已存在时整体覆盖）。正文从对象存储读取。
@@ -74,42 +95,46 @@ func (ix *Indexer) upsert(ctx context.Context, p *post.Post) error {
 		return err
 	}
 
-	doc := map[string]any{
-		"post_id":       p.ID,
-		"revision":      p.Revision,
-		"author_id":     p.AuthorID,
-		"title":         p.Title,
-		"description":   p.Description,
-		"body":          body,
-		"tags":          []string(p.Tags),
-		"published_at":  p.PublishedAt,
-		"title_suggest": p.Title,
+	doc := PublicDocument(p, body)
+	if semantic.Enabled() {
+		// 读对象可能花费较长时间，交给本机模型前重新确认授权。
+		current, err := ix.posts.PublicPosts(ctx, []idgen.ID{p.ID})
+		if err != nil {
+			return err
+		}
+		if !matches(current, p.ID, p.Revision, "") {
+			return nil
+		}
+		vectorCtx, cancel := context.WithTimeout(ctx, 900*time.Millisecond)
+		vector, err := semantic.Embed(vectorCtx, p.Title+" "+p.Description+" "+passage.Short(body, 1300), false)
+		cancel()
+		if err == nil {
+			doc["embedding"] = vector
+		}
+	}
+	return ix.write(ctx, p.ID, p.Revision, doc)
+}
+
+// 不使用 ES 物理删除的短期版本记录。无内容的撤回标记在长积压期间持续挡住旧写入。
+func (ix *Indexer) write(ctx context.Context, id idgen.ID, version uint64, doc map[string]any) error {
+	if version == 0 || version > math.MaxInt {
+		return fmt.Errorf("%w: invalid revision", messaging.ErrInvalidData)
 	}
 	reader, err := esutil.JSONBody(doc)
 	if err != nil {
 		return err
 	}
-	req := esapi.IndexRequest{Index: indexName, DocumentID: p.ID.String(), Body: reader}
+	req := esapi.IndexRequest{Index: indexName, DocumentID: id.String(), Body: reader, Version: new(int(version)), VersionType: "external_gte"}
 	if err := esutil.Do(ctx, ix.es, req, nil); err != nil {
 		var response *esutil.ResponseError
+		if errors.As(err, &response) && response.Status == http.StatusConflict && response.Type == "version_conflict_engine_exception" {
+			return nil
+		}
 		if errors.As(err, &response) && response.Status == http.StatusBadRequest &&
 			(response.Type == "document_parsing_exception" || response.Type == "mapper_parsing_exception") {
-			return fmt.Errorf("%w: post %s: %s", messaging.ErrInvalidData, p.ID, response.Type)
+			return fmt.Errorf("%w: post %s: %s", messaging.ErrInvalidData, id, response.Type)
 		}
-		return fmt.Errorf("index post %s: %w", p.ID, err)
-	}
-	return nil
-}
-
-// remove 从索引中删除笔记，不存在时也视为成功。
-func (ix *Indexer) remove(ctx context.Context, postID idgen.ID) error {
-	res, err := esapi.DeleteRequest{Index: indexName, DocumentID: postID.String()}.Do(ctx, ix.es)
-	if err != nil {
-		return fmt.Errorf("delete post %s from index: %w", postID, err)
-	}
-	_ = res.Body.Close()
-	if res.IsError() && res.StatusCode != http.StatusNotFound {
-		return fmt.Errorf("delete post %s from index: %s", postID, res.Status())
+		return fmt.Errorf("index post %s: %w", id, err)
 	}
 	return nil
 }

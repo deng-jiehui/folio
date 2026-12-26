@@ -1,0 +1,62 @@
+go test -count=1 ./... | go vet ./... | gofmt -l
+ok  	folio/internal/answer	0.683s
+ok  	folio/internal/auth	2.563s
+ok  	folio/internal/feed	0.566s
+ok  	folio/internal/httpx	0.235s
+ok  	folio/internal/idgen	0.426s
+ok  	folio/internal/infra	0.463s
+ok  	folio/internal/interaction	0.324s
+ok  	folio/internal/messaging	2.337s
+ok  	folio/internal/passage	0.317s
+ok  	folio/internal/post	0.274s
+ok  	folio/internal/postpack	0.625s
+ok  	folio/internal/ratelimit	0.452s
+ok  	folio/internal/relation	0.394s
+ok  	folio/internal/safelog	0.189s
+ok  	folio/internal/search	0.555s
+ok  	folio/internal/semantic	0.225s
+ok  	folio/internal/user	0.534s
+ok  	folio/scripts/scale/bench	0.189s
+ok  	folio/scripts/scale/loader	0.434s
+ok  	folio/scripts/tech-community	0.433s
+Go 单元测试、vet、格式检查通过
+
+go test -race -p 1 -count=1 ./internal/postpack ./internal/post ./internal/search ./scripts/scale/...
+ok  	folio/internal/postpack	1.201s
+ok  	folio/internal/post	1.591s
+ok  	folio/internal/search	1.297s
+ok  	folio/scripts/scale/bench	1.193s
+ok  	folio/scripts/scale/loader	1.258s
+
+FOLIO_INTEGRATION=1 go test -race -p 1 -count=1 -v ./internal/search -run '^TestSuggest'
+--- PASS: TestSuggestFailsClosedWithoutMySQL (1.38s)
+--- PASS: TestSuggestRechecksAllCandidatesAgainstPrimary (0.49s)
+--- PASS: TestSuggest (0.18s)
+--- PASS: TestSuggestLongTitleAndStalePrefix (0.19s)
+--- PASS: TestSuggestionFullTitleAndAuthorization (0.00s)
+    --- PASS: TestSuggestionFullTitleAndAuthorization/短标题 (0.00s)
+    --- PASS: TestSuggestionFullTitleAndAuthorization/联想被截短 (0.00s)
+    --- PASS: TestSuggestionFullTitleAndAuthorization/同前缀改名 (0.00s)
+    --- PASS: TestSuggestionFullTitleAndAuthorization/版本落后 (0.00s)
+    --- PASS: TestSuggestionFullTitleAndAuthorization/索引已撤下 (0.00s)
+    --- PASS: TestSuggestionFullTitleAndAuthorization/主库已撤下 (0.00s)
+    --- PASS: TestSuggestionFullTitleAndAuthorization/缺少版本 (0.00s)
+    --- PASS: TestSuggestionFullTitleAndAuthorization/选项错位 (0.00s)
+    --- PASS: TestSuggestionFullTitleAndAuthorization/选项缺失 (0.00s)
+PASS
+ok  	folio/internal/search	3.565s
+
+Python 单元测试和 Ruff 检查
+All checks passed!
+15 files already formatted
+Ran 17 tests in 0.110s
+OK
+Ran 5 tests in 0.081s
+OK
+
+npm --prefix web test | npm --prefix web run build
+ℹ tests 7
+ℹ pass 7
+ℹ fail 0
+✓ built in 3.11s
+

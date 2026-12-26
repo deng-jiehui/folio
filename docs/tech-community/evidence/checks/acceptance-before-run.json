@@ -1,0 +1,44 @@
+{
+  "app": "3cff38ee9323ce781da220f85bb63ead1f9f6a0ac107d350a2b84efdf997fc84",
+  "corpus": "bench/community/corpus-v3.json",
+  "digest": "cbb498b3ef25fda7848eff9d35e7e510fdc9c9b3d6058a800a640b6925585504",
+  "time": "2026-12-26T07:51:30.916Z",
+  "description": "应用构建后另写的独立合成帖和问题。检查去重、标注与锚点。未由独立评审者人工复核。",
+  "topics": [
+    {
+      "name": "Linux",
+      "answerable": 16,
+      "missing": 4,
+      "multiple": 2
+    },
+    {
+      "name": "Git",
+      "answerable": 16,
+      "missing": 4,
+      "multiple": 2
+    },
+    {
+      "name": "Go",
+      "answerable": 16,
+      "missing": 4,
+      "multiple": 2
+    },
+    {
+      "name": "容器",
+      "answerable": 16,
+      "missing": 4,
+      "multiple": 2
+    },
+    {
+      "name": "数据库",
+      "answerable": 16,
+      "missing": 4,
+      "multiple": 2
+    }
+  ],
+  "anchors": {
+    "L3": 21,
+    "L5": 26,
+    "L7": 43
+  }
+}
