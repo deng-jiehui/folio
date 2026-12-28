@@ -1,0 +1,422 @@
+[
+  {
+    "key": "P1",
+    "post": "01887ceb-f95d-71a7-9800-d889da667c49",
+    "source": "https://stackoverflow.com/q/76391920",
+    "queries": {
+      "zh": "如何给整数列表去重并保留首次出现的顺序？",
+      "mix": "Python 整数列表怎样去重并保留第一次出现的顺序？",
+      "en": "Remove duplicates from a Python list while preserving first occurrence order"
+    },
+    "facts": [
+      "逐项保留首次出现的值或有序字典去重",
+      "输出顺序与首次出现顺序一致，单独转普通集合不保证"
+    ]
+  },
+  {
+    "key": "P2",
+    "post": "016a240f-da79-78fd-a1d5-ed687724033b",
+    "source": "https://codereview.stackexchange.com/q/217529",
+    "queries": {
+      "zh": "怎样把二维列表按行展开成一维列表？",
+      "mix": "Python 如何用列表推导式将二维列表按行展平一层？",
+      "en": "Flatten a Python list of lists by one level with a list comprehension"
+    },
+    "facts": [
+      "外层先取子列表，内层再取元素",
+      "仅展平一层且保持各元素原顺序"
+    ]
+  },
+  {
+    "key": "P3",
+    "post": "01811d97-9312-7b22-9049-a6934b0ad025",
+    "source": "https://stackoverflow.com/q/72456554",
+    "queries": {
+      "zh": "整数列表里如何一次统计每个元素出现的次数？",
+      "mix": "Python 用 collections.Counter 怎样统计列表中每个整数出现几次，结果如何读取？",
+      "en": "Count occurrences of each integer in a Python list with collections Counter"
+    },
+    "facts": [
+      "将可迭代数据交给 Counter 计频",
+      "以元素为键取次数或通过 items 遍历"
+    ]
+  },
+  {
+    "key": "P4",
+    "post": "016a3a9b-392d-72e0-8dc2-1fa3f7294d75",
+    "source": "https://stackoverflow.com/q/55773281",
+    "queries": {
+      "zh": "字典的值是记录，怎样按记录里的分数升序排列键值对？",
+      "mix": "Python 的字典值也是字典，如何按内部 score 升序返回键值对列表？",
+      "en": "Sort Python dictionary items by nested score value in ascending order"
+    },
+    "facts": [
+      "排序对象是外层键值对",
+      "按值内的 score 取键且升序"
+    ]
+  },
+  {
+    "key": "P5",
+    "post": "018cb435-4f16-738b-a98e-36afcdb7ca37",
+    "source": "https://stackoverflow.com/q/77730504",
+    "queries": {
+      "zh": "如何合并两份用户资料字典，同名用户的不同字段都保留，冲突用后者？",
+      "mix": "Python 如何按用户合并两个嵌套 dict，合并各自属性，同一字段以后一个为准？",
+      "en": "Merge two nested Python dictionaries per user with later fields overriding conflicts"
+    },
+    "facts": [
+      "对用户逐项合并内部字典且不丢独有字段",
+      "同名字段按先后顺序由后者覆盖"
+    ]
+  },
+  {
+    "key": "G1",
+    "post": "01651873-5e7b-7595-9032-2918f6b2a5bd",
+    "source": "https://stackoverflow.com/q/51740953",
+    "queries": {
+      "zh": "通道已关闭却仍有生产者发送数据会发生什么，多生产者如何协调？",
+      "mix": "Go 多个 goroutine 同时发送时，为什么会出现 send on closed channel，谁该关闭通道？",
+      "en": "Go send on closed channel with multiple goroutines who should close it"
+    },
+    "facts": [
+      "关闭之后再发会 panic",
+      "发送侧协调所有发送完成后单次关闭，不能由任一发送者提前关闭"
+    ]
+  },
+  {
+    "key": "G2",
+    "post": "0163c695-8e13-7091-8c3e-613930d2b653",
+    "source": "https://stackoverflow.com/q/50668817",
+    "queries": {
+      "zh": "未初始化的映射写入为什么会报错，应该如何初始化？",
+      "mix": "Go 遇到 assignment to entry in nil map 时是什么原因，怎样正确初始化再写？",
+      "en": "Go panic assignment to entry in nil map how to initialize before writing"
+    },
+    "facts": [
+      "未初始化的 map 是 nil，写入导致 panic",
+      "用 make 或非 nil 字面量初始化再写入"
+    ]
+  },
+  {
+    "key": "G3",
+    "post": "018a11ae-8307-79f2-b719-73e8b81f396f",
+    "source": "https://stackoverflow.com/q/76938226",
+    "queries": {
+      "zh": "两个切片共用数组，追加元素后原切片的长度和底层数据会怎么变？",
+      "mix": "Go 切片 a 长度为 2 容量为 4，b := append(a, 7)，a 的长度和底层数组如何变化？",
+      "en": "Go append to slice within capacity original length and shared backing array"
+    },
+    "facts": [
+      "原 a 长度不变仍为 2，新切片长度 3",
+      "容量足够复用底层数组，扩展 a 后可见 7"
+    ]
+  },
+  {
+    "key": "G4",
+    "post": "017a3830-3f14-763e-bff1-8bd0688a31ae",
+    "source": "https://stackoverflow.com/q/68097106",
+    "queries": {
+      "zh": "如何给映射里某个键对应的字符串列表追加一项，需不需要写回？",
+      "mix": "Go 对 map[string][]string 的键追加字符串时，append 的返回值为什么要写回？",
+      "en": "Go append a string to slice stored in a map and assign it back"
+    },
+    "facts": [
+      "必须把返回的新切片头赋给该键",
+      "长度会改变，扩容时还可能改用新底层数组"
+    ]
+  },
+  {
+    "key": "G5",
+    "post": "01880bdb-fddc-7284-af29-2799e91845f4",
+    "source": "https://stackoverflow.com/q/76230217",
+    "queries": {
+      "zh": "并发等待计数为零时，子任务自己登记计数会让主程序提前退出吗？",
+      "mix": "Go 中 WaitGroup 初始为零，为什么不能把第一次 Add 放在新 goroutine 里再马上 Wait？",
+      "en": "Go WaitGroup Add inside a goroutine can Wait return too early"
+    },
+    "facts": [
+      "子任务启动和计数增加前 Wait 可能看到零而提前结束",
+      "第一次正 Add 在启动前执行，任务结束 Done"
+    ]
+  },
+  {
+    "key": "V1",
+    "post": "01896db5-4613-7241-9a62-7d7ce2b32482",
+    "source": "https://stackoverflow.com/q/76720343",
+    "queries": {
+      "zh": "如何撤销刚才尚未推送的提交，并把变更保留在暂存区？",
+      "mix": "Git 如何撤销上次未推送的普通提交，同时保留暂存区和工作区？",
+      "en": "Git undo last unpushed commit keeping staged changes and working tree"
+    },
+    "facts": [
+      "把分支指针软重置到上一提交",
+      "保留暂存区及工作区内容"
+    ]
+  },
+  {
+    "key": "V2",
+    "post": "018e24aa-c911-75c9-a792-bcdf891a6fc1",
+    "source": "https://stackoverflow.com/q/78133626",
+    "queries": {
+      "zh": "如何只取消单个文件的暂存，不丢失工作区的编辑？",
+      "mix": "Git 已有提交，怎样只把 a.txt 取消暂存，同时保留本地编辑？",
+      "en": "Git unstage a single file while keeping working tree changes"
+    },
+    "facts": [
+      "仅重置指定路径的暂存版本到 HEAD",
+      "工作区的修改保留"
+    ]
+  },
+  {
+    "key": "V3",
+    "post": "018bd547-6334-71c4-8ceb-eeca54a88ef6",
+    "source": "https://stackoverflow.com/q/77491449",
+    "queries": {
+      "zh": "如何查看已暂存的改动，与普通差异命令比较的对象有何不同？",
+      "mix": "Git 中 git diff --cached 与不带参数的 git diff 各自比较什么？",
+      "en": "What do git diff cached and git diff compare"
+    },
+    "facts": [
+      "cached 比较暂存区和 HEAD",
+      "普通 diff 比较工作区和暂存区"
+    ]
+  },
+  {
+    "key": "V4",
+    "post": "015ea9e9-4fed-7c7a-9327-fe0f4ba5ae2d",
+    "source": "https://stackoverflow.com/q/46366708",
+    "queries": {
+      "zh": "临时存放修改时，默认会包含尚未跟踪的新文件吗，怎么一起存？",
+      "mix": "Git stash 默认会保存未跟踪文件吗，如何让新文件也参与？",
+      "en": "Does git stash include untracked files by default and how to include them"
+    },
+    "facts": [
+      "默认不含未跟踪文件",
+      "使用 -u 或 --include-untracked 等包含未跟踪文件"
+    ]
+  },
+  {
+    "key": "V5",
+    "post": "018fea5c-c03d-750d-b071-e93f56299f2c",
+    "source": "https://stackoverflow.com/q/78583626",
+    "queries": {
+      "zh": "如何让当前本地分支跟踪已存在的远端主分支而不提交新内容？",
+      "mix": "Git 当前分支尚未设置上游，如何直接跟踪已有的 origin/main 而不推送？",
+      "en": "Git set upstream of current local branch to existing origin main without push"
+    },
+    "facts": [
+      "用 branch -u 或 --set-upstream-to 设置跟踪",
+      "目标为 origin/main 且不执行推送"
+    ]
+  },
+  {
+    "key": "L1",
+    "post": "0180c632-ed35-71e6-a64c-9c4255725bcd",
+    "source": "https://unix.stackexchange.com/q/702578",
+    "queries": {
+      "zh": "递归搜索时通配符为什么只匹配当前目录，怎样限制子目录中文件的扩展名？",
+      "mix": "GNU grep -R foo *.php 为什么漏掉子目录，如何递归只查 php 文件？",
+      "en": "Why does recursive grep with a shell glob miss PHP files in subdirectories"
+    },
+    "facts": [
+      "未引用的通配符由 shell 在当前目录预展开",
+      "用 --include 加引号的模式配目录，或正确的 find 组合"
+    ]
+  },
+  {
+    "key": "L2",
+    "post": "015d32ff-1a32-71a0-bbc7-c98eb9357a67",
+    "source": "https://stackoverflow.com/q/45042480",
+    "queries": {
+      "zh": "如何让空格分隔文本按第二列数值升序，而非按字符排序？",
+      "mix": "Linux 用 sort 对空白分隔文件只按第二列数值升序应怎么指定范围和模式？",
+      "en": "Linux sort by second field only in numerical order"
+    },
+    "facts": [
+      "指定第二列起止位置 -k2,2",
+      "使用数值模式 n，默认升序"
+    ]
+  },
+  {
+    "key": "L3",
+    "post": "01696bc2-91c9-701b-8e36-1a83f7eb499f",
+    "source": "https://unix.stackexchange.com/q/505581",
+    "queries": {
+      "zh": "怎样在脚本内让后续所有标准错误输出走标准输出？",
+      "mix": "Bash 脚本里 exec 2>&1 的含义是什么，作用范围多大？",
+      "en": "Bash exec redirect stderr to stdout for rest of script"
+    },
+    "facts": [
+      "把文件描述符 2 指向当时的描述符 1",
+      "无外部命令的 exec 改变当前壳进程后续输出，直到重定向改变或退出"
+    ]
+  },
+  {
+    "key": "L4",
+    "post": "016d8228-0b5b-7cb4-a989-7fc826b24f33",
+    "source": "https://unix.stackexchange.com/q/544451",
+    "queries": {
+      "zh": "日志每行首列是地址，怎样按首列分组统计出现次数？",
+      "mix": "Linux 访问日志首列为 IP，如何用 awk 统计每个 IP 的请求数？",
+      "en": "Use awk to count occurrences of each IP in the first column of a log"
+    },
+    "facts": [
+      "逐行用第一列为键计数",
+      "处理完后逐键输出地址和对应次数"
+    ]
+  },
+  {
+    "key": "L5",
+    "post": "0173e14a-4189-7220-8dad-af35788aede3",
+    "source": "https://unix.stackexchange.com/q/604095",
+    "queries": {
+      "zh": "如何查看当前目录下每个一级子目录占用的空间，包括隐藏目录？",
+      "mix": "Linux 用 GNU du 怎样只显示当前目录和一级子目录的总空间，包含隐藏目录？",
+      "en": "GNU du disk usage one level including hidden subdirectories"
+    },
+    "facts": [
+      "深度参数限制到一级",
+      "从当前目录本身遍历而非遗漏隐藏项的普通星号"
+    ]
+  },
+  {
+    "key": "S1",
+    "post": "0186e4ac-5564-73a4-859c-548c00eeed4a",
+    "source": "https://stackoverflow.com/q/75742997",
+    "queries": {
+      "zh": "非空表中，怎样判断某一列是不是全部为空值？",
+      "mix": "SQL 里非空表如何用 COUNT 判断某列全是 NULL，为什么不能直接数星号？",
+      "en": "SQL check if every value of a column is null using count"
+    },
+    "facts": [
+      "COUNT(列) 忽略空值，全空时为零",
+      "COUNT(*) 按行计数，含空值所在行"
+    ]
+  },
+  {
+    "key": "S2",
+    "post": "013058fe-00c9-7613-938c-dad9ce78d3e7",
+    "source": "https://stackoverflow.com/q/6234775",
+    "queries": {
+      "zh": "左连接中用右表日期筛选导致左表无匹配记录丢失，如何保留？",
+      "mix": "SQL LEFT JOIN 后 WHERE 限制右表日期为什么会丢掉左表行，该怎么改？",
+      "en": "SQL left join where date filter on right table loses unmatched rows"
+    },
+    "facts": [
+      "无匹配时右表列为 NULL，普通比较不为真，WHERE 丢弃",
+      "把右表过滤条件移入 ON 保留未匹配左表行"
+    ]
+  },
+  {
+    "key": "S3",
+    "post": "0187f4d9-a4ed-716d-9152-6936f9419eaf",
+    "source": "https://stackoverflow.com/q/76192451",
+    "queries": {
+      "zh": "如何只查询重复出现的时间戳和次数，保留原数据？",
+      "mix": "SQL 如何查询 events 表中重复的 ts 及对应行数，不改动任何数据？",
+      "en": "SQL select duplicate timestamps and their counts using grouping"
+    },
+    "facts": [
+      "按 ts 分组并统计行数",
+      "以 HAVING COUNT(*) > 1 或等价逻辑筛选重复组"
+    ]
+  },
+  {
+    "key": "S4",
+    "post": "018d898e-c893-7ecf-b2a8-6e16ecde58ec",
+    "source": "https://stackoverflow.com/q/77963298",
+    "queries": {
+      "zh": "如何查第二高的不同工资，有人并列第一时怎么办？",
+      "mix": "SQL 如何查 Employee 表中第二高的不同 salary，只有一种工资时返回 NULL？",
+      "en": "SQL second highest distinct salary return null when absent"
+    },
+    "facts": [
+      "排除并列最高或按不同工资排名",
+      "不足两个不同工资也返回单行 NULL"
+    ]
+  },
+  {
+    "key": "S5",
+    "post": "018e67f4-0035-75a6-b3a6-e4bb50b6f79f",
+    "source": "https://stackoverflow.com/q/78208805",
+    "queries": {
+      "zh": "合并两个查询结果时，保留重复行和消除重复行的方式有何区别？",
+      "mix": "SQL 里 UNION 和 UNION ALL 对重复行如何处理？",
+      "en": "SQL union versus union all handling duplicate rows"
+    },
+    "facts": [
+      "UNION 默认为整行去重",
+      "UNION ALL 保留重复行"
+    ]
+  },
+  {
+    "key": "D1",
+    "post": "0176ed99-1d5c-7ad4-aa8a-6a714bb1da8b",
+    "source": "https://devops.stackexchange.com/q/13114",
+    "queries": {
+      "zh": "容器正在运行却找不到交互式命令解释器，可能是什么原因？",
+      "mix": "Docker 容器在运行，exec 却找不到 bash，为什么，能尝试什么替代办法？",
+      "en": "Docker exec bash not found in a running minimal container alternatives"
+    },
+    "facts": [
+      "镜像可能没有 bash，甚至没有任何 shell",
+      "若有 sh 可改用它，或使用调试镜像等替代方案"
+    ]
+  },
+  {
+    "key": "D2",
+    "post": "01658638-4afe-7071-b577-e5442c05e0b2",
+    "source": "https://devops.stackexchange.com/q/4864",
+    "queries": {
+      "zh": "镜像内声明暴露端口就能从宿主机访问吗，怎样实际发布端口？",
+      "mix": "Dockerfile 中的 EXPOSE 是否会自动发布端口，怎样映射到主机？",
+      "en": "Does Dockerfile EXPOSE publish a port on the host"
+    },
+    "facts": [
+      "EXPOSE 是端口声明不会直接创建宿主机映射",
+      "运行时 -p 主机端口:容器端口或等价发布方式"
+    ]
+  },
+  {
+    "key": "D3",
+    "post": "018a00b0-a866-74a8-afa1-c691df125f74",
+    "source": "https://stackoverflow.com/q/76917629",
+    "queries": {
+      "zh": "如何把仍然存在的容器中的结果文件复制到宿主机？",
+      "mix": "Docker 怎样将容器 box 内的 /app/out.txt 复制到主机当前目录？",
+      "en": "Docker copy a file from a container to the host current directory"
+    },
+    "facts": [
+      "以 docker cp 从现存容器路径为源",
+      "源为 box:/app/out.txt，目标为本地当前目录"
+    ]
+  },
+  {
+    "key": "D4",
+    "post": "014ae96c-e1e7-7926-bed2-173158ce3ca1",
+    "source": "https://stackoverflow.com/q/27948601",
+    "queries": {
+      "zh": "为什么无法按镜像编号停止运行，如何查到实际运行的实例编号？",
+      "mix": "Docker images 的镜像 ID 为什么不能直接用于 stop？如何找到运行中的容器 ID？",
+      "en": "Docker stop takes a container id not an image id how to list running containers"
+    },
+    "facts": [
+      "镜像模板与运行的容器实例不同",
+      "用 docker ps 等列出运行实例并识别容器 ID"
+    ]
+  },
+  {
+    "key": "D5",
+    "post": "015efad5-cd5f-75da-898d-80d05e34863d",
+    "source": "https://unix.stackexchange.com/q/396780",
+    "queries": {
+      "zh": "怎样按标签筛选本地镜像，仅输出镜像编号？",
+      "mix": "Docker 如何只读列出带 team=dev 标签的本地镜像 ID？",
+      "en": "Docker list image IDs only filtered by label value"
+    },
+    "facts": [
+      "使用镜像列表并按 label=team=dev 筛选",
+      "仅输出 ID，使用 -q 或格式化 ID"
+    ]
+  }
+]

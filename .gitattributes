@@ -19,11 +19,24 @@ web/*.html text eol=lf
 web/*.json text eol=lf
 scripts/*.ps1 text eol=lf
 scripts/scale/** text eol=lf
+scripts/assessment/** text eol=lf
+bench/assessment/** text eol=lf
+bench/relevance/** text eol=lf
+bench/rag/** text eol=lf
+bench/blog/** text eol=lf
+scripts/blog/** text eol=lf
+scripts/rag/** text eol=lf
+scripts/relevance/** text eol=lf
 scripts/tech-community/** text eol=lf
 web/bench/*.mjs text eol=lf
 web/tests/*.ts text eol=lf
 web/e2e/*.ts text eol=lf
 docs/tech-community/*.md text eol=lf
+docs/tech-community/*.svg text eol=lf
 docs/tech-community/manuals/*.md text eol=lf
 docs/tech-community/*.html text eol=lf
 README.md text eol=lf
+
+# 这两份清单的校验值包含原始换行。
+bench/blog/frozen.json -text whitespace=cr-at-eol
+bench/rag/trace-reader.json -text whitespace=cr-at-eol

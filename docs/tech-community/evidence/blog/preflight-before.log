@@ -1,0 +1,6 @@
+=== RUN   TestFrozenBlogFile
+    blog_lab_test.go:71: 正文截断、标记或署名错误 01a259a7-d120-7028-bbbc-6db1ad86c05b
+--- FAIL: TestFrozenBlogFile (4.06s)
+FAIL
+FAIL	folio/scripts/scale/loader	4.200s
+FAIL

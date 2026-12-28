@@ -10,8 +10,8 @@ from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile
 
 ROOT = Path(__file__).resolve().parents[2]
-BASE = "65514f7430aaa875a9b333a84b261aedd06d1485"
-PROOF = Path("docs/tech-community/evidence/scale-version.json")
+BASE = "892e2d29e84cc6c573dba567e2456d1d6c3c479e"
+PROOF = Path("docs/tech-community/evidence/blog-version.json")
 TOP = {
     ".gitignore",
     ".gitattributes",
@@ -87,6 +87,13 @@ MODEL = {
     "scripts/tech-community/requirements.txt",
     "scripts/tech-community/embedding.py",
     "scripts/tech-community/models.ps1",
+    "scripts/tech-community/requirements-retrieval.txt",
+    "scripts/tech-community/multilingual.py",
+    "scripts/tech-community/build_titles.py",
+    "scripts/tech-community/title_index.py",
+    "scripts/tech-community/cross_encoder.py",
+    "scripts/tech-community/retrieval_models.py",
+    "scripts/tech-community/title_server.py",
     "scripts/community.ps1",
 }
 
@@ -155,11 +162,7 @@ def application(name):
 
 
 def version(root):
-    files = {
-        name: digest(root / name)
-        for name in inventory(root)
-        if application(name)
-    }
+    files = {name: digest(root / name) for name in inventory(root) if application(name)}
     lines = "".join(f"{sha}  {name}\n" for name, sha in files.items())
     return {
         "reference": BASE,
@@ -171,9 +174,7 @@ def version(root):
 def check_manual_links(root, names):
     """对照实际入包清单检查本次新增手册的相对文件和目录链接。"""
     paths = set(names)
-    dirs = {
-        parent.as_posix() for name in names for parent in Path(name).parents
-    }
+    dirs = {parent.as_posix() for name in names for parent in Path(name).parents}
     missing = []
     count = 0
     for name in names:
@@ -187,9 +188,7 @@ def check_manual_links(root, names):
             if not path or path.startswith(("http://", "https://")):
                 continue
             count += 1
-            ref = posixpath.normpath(
-                posixpath.join(posixpath.dirname(name), path)
-            )
+            ref = posixpath.normpath(posixpath.join(posixpath.dirname(name), path))
             if ref not in paths and ref not in dirs:
                 missing.append(f"{name} -> {link}")
     if missing:
@@ -259,9 +258,7 @@ def main():
         count = check_manual_links(ROOT, inventory(ROOT))
         print(f"手册相对链接核对 {count} 处")
     if args.action == "zip":
-        target = args.target or (
-            ROOT / "delivery" / "小年书-大规模搜索实测版.zip"
-        )
+        target = args.target or (ROOT / "delivery" / "小年书-大规模搜索实测版.zip")
         build_archive(ROOT, target)
     if args.action == "snapshot":
         if not args.target:

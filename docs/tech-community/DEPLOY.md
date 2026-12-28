@@ -6,7 +6,7 @@
 
 当前 `-LocalModels` 默认启用[多轮解答](CHAT.md)，仍需先启动本机模型。可加 `-QuoteOnly` 使用原文选句模式。已运行的进程不会自动重读新配置。
 
-已建的 `xnsfinal` 演示库保留 11 篇示例。先查状态，正常时直接打开 [小年书](http://127.0.0.1:5173)。[查看演示步骤](README.md)。[本机监听记录](evidence/chat/ports.json)包含网页、API、模型和依赖共 10 个端口。`/readyz` 只核对 MySQL 与 Redis。要核对消息、索引与对象读取，还要运行双帖演示。
+已建的 `xnsfinal` 演示库保留示例。先查状态，再打开 [小年书](http://127.0.0.1:5173)。[演示步骤](README.md) · [使用远端生成 API 的评测配置](RAG_RUN.md)。
 
 ```powershell
 ./scripts/tech-community/models.ps1 status
@@ -46,9 +46,9 @@ $py = (Resolve-Path tmp/xns-python/Scripts/python.exe).Path
 ./scripts/tech-community/models.ps1 start -Python $py
 ```
 
-[模型来源、摘要与脚本](../../scripts/tech-community/models.ps1)默认锁定 [Qwen3-4B-Instruct-2507 Q5_K_M](https://huggingface.co/unsloth/Qwen3-4B-Instruct-2507-GGUF)、llama.cpp b13368 Windows Vulkan、Xenova/bge-small-zh-v1.5 ONNX 和分词器。生成服务端口 18450，2 路并行、总上下文 12288，关闭思考与 Web UI，先发本地预热请求。向量服务端口 18451，CPU 上取 CLS 并归一化，维度 512。两者仅监听回环。启动前已有其他服务占用这些端口时不会接管。
+[模型来源、摘要与脚本](../../scripts/tech-community/models.ps1)默认锁定 [Qwen3.5-4B](https://huggingface.co/Qwen/Qwen3.5-4B) 的 [Q5_K_M 文本权重](https://huggingface.co/unsloth/Qwen3.5-4B-GGUF)、llama.cpp b13368 Windows Vulkan、Xenova/bge-small-zh-v1.5 ONNX 和分词器。生成服务端口 18450，2 路并行、总上下文 16384，关闭 Web UI，先发本地预热请求。向量服务端口 18451，CPU 上取 CLS 并归一化，维度 512。两者仅监听回环。启动前已有其他服务占用这些端口时不会接管。
 
-`fetch`、`check`、`start`、`switch` 应使用相同的 `-Directory` 与 `-Size`。默认 `4B`，另可选 `3.5-4B` 或 `1.7B`。同一套脚本已启动模型时，`switch` 在核验进程、监听地址和模型文件后只切换生成模型，保留向量服务。切换会中断正在生成的回答，请先结束测试并暂停相应 API。启动 API 时加 `-LocalModels` 会识别已启动的本机模型。重现原文选句方式需另加 `-QuoteOnly`，历史 1.7B 配置为 5 路并行、总上下文 20480。
+`fetch`、`check`、`start`、`switch` 应使用相同的 `-Directory` 与 `-Size`。默认 `4B` 指向 `3.5-4B-Think`，即 Qwen3.5-4B，开启推理，离线模式仅用于本机演示。生成质量统一通过[API 配置](RAG_RUN.md)测量。
 
 **应用与存储**。用新的项目编号，默认端口未占用时再运行。已准备下节本地镜像时给 `$app` 加 `Offline=$true`。需要实模时取消相应注释。`up` 顺序执行依赖初始化、编译、启动和就绪检查。只有全新卷自动使用 [init.sql](../../deploy/mysql/init.sql)。
 
@@ -104,6 +104,22 @@ docker pull docker.m.daocloud.io/milvusdb/minio:RELEASE.2024-12-18T13-15-44Z
 
 只在构建机已有上述镜像时执行最后一行即可。脚本使用 `--network none`，Redis 采用本地无 TLS 构建，仅限本机隔离实验。MySQL、MinIO 走独立镜像，ES 和 Kafka 共用工具镜像、运行于不同容器。不要把实验端口绑定改为所有网卡。
 
+## 中文检索和本机标题索引
+
+双语词法检索随新版启用。即使没有模型，也能从中文问句提取英文技术词。要复现[融合搜索](RELEVANCE.md)，需按[索引步骤](RELEVANCE_RUN.md)从当前站点的公开帖构建标题索引，启动 18452 上的本机进程，再以 `-TitleSearch` 启动应用。`-LocalModels` 启用对话和原有段落模型，两个开关可分别使用。
+
+要启用[归档问答的正文补查和分组选段](RAG.md)，需要启用对话模式和 `-TitleSearch`。评测使用[远端 API](RAG_RUN.md)，复用既有标题索引和本机重排服务，无需重新导入帖子或新增正文向量。该功能只对满足条件的首轮归档问答生效。正文补查超时仍可使用首屏，重排不可用时允许依据专业知识回答，不会让模型虚构来源编号。
+
+下列本机生成示例仅供离线使用，不作为实验入口。已建好索引的站点在同一终端沿用 `$index`、`$tp` 和 `$m`，先确认应用已停止，再按以下方式启动。示例中的 `$site` 对应 5 GiB 搜索实验站。更换数据库时也要更换标题目录。
+
+```powershell
+./scripts/tech-community/models.ps1 start @m -Size 4B -TitleIndex $index -TitlePython $tp
+Invoke-RestMethod -NoProxy http://127.0.0.1:18452/health
+./scripts/community.ps1 api @site -LocalModels -TitleSearch
+```
+
+已启动问答模型时，可以单独执行 `./scripts/tech-community/models.ps1 titles @m -TitleIndex $index -TitlePython $tp`。`stop-titles` 仅停止标题进程。`stop` 会停止这个模型目录对应的托管进程。标题索引快照保留公开标题和编号，应与该库一起保管。公开状态改变后，应在新目录更新快照并重新加载，不能把 18452 当成公开 API。
+
 ## 选择解答方式和访问权限
 
 所有开关在进程启动时读取。修改后先停本项目应用再 `start`，不必清空数据库。`-LocalModels` 显式覆盖模型相关设置，选择本机对话模式、Qwen、BGE 与重排，清空外部密钥和授权来源。不带这个开关且环境未设变量时为关键词与原文摘录。
@@ -111,10 +127,11 @@ docker pull docker.m.daocloud.io/milvusdb/minio:RELEASE.2024-12-18T13-15-44Z
 | 配置 | 默认值与语义 |
 | --- | --- |
 | `XNS_ANSWER_MODE` | `chat` 多轮问答并核验引用，`extract` 经核验的原句，`model` 模型在候选中选句，`off` 停用解答并继续列帖 |
-| `XNS_RETRIEVAL` | `keyword`、`hybrid` 双路融合、`rerank` 融合后小规模重排。普通列表与联想始终单走关键词 |
+| `XNS_RETRIEVAL` | `keyword`、`hybrid` 双路融合、`rerank` 融合后小规模重排。此开关控制原有解答检索。普通列表的可选标题重排另由 `XNS_TITLE_URL` 控制，联想仍走关键词 |
+| `XNS_TITLE_URL` | 默认关闭。`-TitleSearch` 使用 `http://127.0.0.1:18452` 做中文和混合问句标题重排，并为归档摘录评分。排序建议超时则首屏使用词法 |
 | `XNS_EMBED_URL` | 本地使用 `http://127.0.0.1:18451/embed`。worker 写入与 API 查询需相同模型。查询限 420 ms，无向量回到关键词 |
-| `XNS_ANSWER_URL`、`XNS_MODEL` | 本地分别为 `http://127.0.0.1:18450/v1/chat/completions`、`qwen3-4b-instruct-2507` |
-| `XNS_PROMPT_FILE` | 多轮模式使用 [chat.txt](../../internal/answer/chat.txt)，选句使用 [prompt.txt](../../internal/answer/prompt.txt)。自定义文件非空且至多 8192 字节，不合格则禁用本次模型地址 |
+| `XNS_ANSWER_URL`、`XNS_MODEL` | 本地分别为 `http://127.0.0.1:18450/v1/chat/completions`、`qwen3.5-4b-thinking`，启动时按本机 `/v1/models` 识别模式 |
+| `XNS_PROMPT_FILE` | 常规对话使用 [chat.txt](../../internal/answer/chat.txt)，实现与改写任务使用 [program.txt](../../internal/answer/program.txt)，选句使用 [prompt.txt](../../internal/answer/prompt.txt)。自定义文件非空且至多 8192 字节，不合格则禁用本次模型地址 |
 | `XNS_API_KEY`、`XNS_AUTHORIZED_ORIGIN` | 只在服务端注入。外部服务另需明确获批的 HTTPS 来源，匹配协议、主机和端口，不附路径。不应把密钥写到命令行、配置样例、浏览器或报告 |
 | `XNS_ANSWER_TIMEOUT_MS`、`XNS_MODEL_TIMEOUT_MS`、`XNS_RERANK_TIMEOUT_MS` | 多轮模式为 28000、25000、60 毫秒，其他模式为 8000、2200、60 毫秒 |
 | `XNS_ANSWER_CONCURRENCY`、`XNS_ANSWER_RATE` | 单进程 8 路，每位登录用户或访客地址每秒 2 次，默认突发容量 6 |

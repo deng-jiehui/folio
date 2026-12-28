@@ -21,7 +21,40 @@ func asksAboutSource(q Question, c conversation) bool {
 	return q.FollowUp != "" && len(c.Quotes) > 0 && len(c.Revisions) > 0 && previousReference.MatchString(q.FollowUp)
 }
 
-var personal = regexp.MustCompile(`我(?:这边|们)?的`)
+var personal = regexp.MustCompile(`我(?:这边|们)?的|我们(?:线上|生产|部署|运行|环境)|本机(?:当前|现在|实际)`)
+
+// 回退、重跑等操作的相对位置不要求知道实际运行结果。其他现场描述仍需依据。
+var relativeStep = regexp.MustCompile(`(?:上次|上一次|刚才那次|这次|本次)`)
+
+// 用户提供的结构化数据可以直接解释。标签要与取值对应，不能用任意出现的数字代替。
+var suppliedField = []struct {
+	label string
+	value *regexp.Regexp
+}{
+	{"端口", regexp.MustCompile(`(?i)(?:\b(?:listen|port|bind)\b|(?:监听)?端口)\s*(?:[:=是为]|显示|设置为|为)?\s*(?:(?:[0-9.]+|\[::\]):)?[0-9]{1,5}\b`)},
+	{"退出码", regexp.MustCompile(`(?i)(?:\$\?|\b(?:exit[ _-]?(?:code|status)|errorlevel)\b|退出(?:状态|码))\s*(?:[:=是为]|显示|输出|返回)?\s*-?[0-9]{1,4}\b`)},
+	{"状态码", regexp.MustCompile(`(?i)(?:\bHTTP/[12](?:\.[01])?|(?:响应)?状态码|status(?:_code)?)\s*(?:[:=是为]|显示|返回)?\s*[1-5][0-9]{2}\b`)},
+}
+
+var literalSeries = regexp.MustCompile(`[\[（(]\s*-?\d+(?:\s*[,，]\s*-?\d+){2,}\s*[\]）)]`)
+
+func suppliedObservation(q string) bool {
+	if observedAt.MatchString(q) || specificRun.MatchString(q) || personal.MatchString(q) {
+		return false
+	}
+	// 列表、区间等题设中的值可以由输入推算，不能用来推测机器的端口等观测量。
+	if literalSeries.MatchString(q) && valueLabel.FindString(q) == "" && !strings.Contains(q, "实际") {
+		return true
+	}
+	// 多个不同数值不能确定属于哪一次，继续走原有的证据检查。
+	for _, f := range suppliedField {
+		if strings.Contains(q, f.label) && len(f.value.FindAllString(q, 2)) == 1 {
+			return true
+		}
+	}
+	return false
+}
+
 var unknownIdentifier = regexp.MustCompile(`^[A-Za-z0-9_.-]{14,}$`)
 var compoundName = regexp.MustCompile(`[a-z][A-Z]|[a-z][._-][a-z]`)
 
@@ -56,10 +89,17 @@ func canExplain(q Question, c conversation) bool {
 	if asksAboutSource(q, c) {
 		return slices.ContainsFunc(c.Quotes, func(text string) bool { return supportsObservation(current, text) })
 	}
-	if needsRecord.MatchString(current) || personal.MatchString(current) && !procedure.MatchString(current) {
+	method := procedure.MatchString(current) && !measurement.MatchString(current) && !specificRun.MatchString(current)
+	record := current
+	if method {
+		record = relativeStep.ReplaceAllString(record, "")
+	} else if !measurement.MatchString(current) && !specificRun.MatchString(current) && !concreteValue.MatchString(current) {
+		record = demonstrative.ReplaceAllString(record, "")
+	}
+	if needsRecord.MatchString(record) || personal.MatchString(current) && !method {
 		return false
 	}
-	if !supportsObservation(current, "") {
+	if !supportsObservation(current, "") && !suppliedObservation(current) {
 		return q.FollowUp != "" && recallsSetting(current, c)
 	}
 	if len(c.Turns) > 0 {
@@ -148,7 +188,7 @@ func (s *Service) reply(ctx context.Context, q Question, c conversation, docs []
 	if verification.MatchString(current) {
 		broad = false
 	}
-	if broad && len(docs) > 1 {
+	if broad && len(docs) > 1 && !docs[0].archive {
 		docs = docs[:1]
 	}
 	var answer strings.Builder
@@ -157,8 +197,9 @@ func (s *Service) reply(ctx context.Context, q Question, c conversation, docs []
 			stats.FirstMS = elapsed(start)
 		}
 	}
+	shown := docs
 	cite := func() bool {
-		for i, v := range docs {
+		for i, v := range shown {
 			v.Number = i + 1
 			if !check(false) || !emit(Event{Name: "sources", Sources: []Source{v.Source}}) {
 				return false
@@ -170,12 +211,27 @@ func (s *Service) reply(ctx context.Context, q Question, c conversation, docs []
 			if !check(false) || !emit(Event{Name: "paragraph", Text: text, Citations: []int{v.Number}}) {
 				return false
 			}
+			if v.archive {
+				if stats.ArchiveChoice == 0 {
+					stats.ArchiveChoice = v.bundle
+				} else if v.bundle != stats.ArchiveChoice {
+					// 同篇文章的两项独立建议保留各自的原始组号和定位。
+					stats.ArchiveSecondary = v.bundle
+				}
+			}
 			first()
 			answer.WriteString(text + "\n")
 		}
 		return true
 	}
-	if !broad && !cite() {
+	// 归档回答先作为经核验的依据，正文后再展示原句，避免英文摘录挤掉直接解答。
+	archived := len(docs) > 0 && docs[0].archive
+	if archived {
+		stats.ArchiveDigest = archiveDigest(docs)
+		stats.ArchiveWindows = docs[len(docs)-1].bundle
+		shown = citedArchive(docs, current, "")
+	}
+	if !broad && !archived && !cite() {
 		return
 	}
 	if !emit(Event{Name: "status", Code: "writing", Text: "正在组织回答"}) {
@@ -197,7 +253,7 @@ func (s *Service) reply(ctx context.Context, q Question, c conversation, docs []
 	}
 	// 泛问只提供问题和历史，避免相近的一个检索片段主导整篇解释。
 	grounding := docs
-	if broad {
+	if broad && !archived {
 		grounding = nil
 	}
 	reason := s.complete(ctx, q, c, grounding, stats, func() bool { return check(false) }, write)
@@ -205,7 +261,8 @@ func (s *Service) reply(ctx context.Context, q Question, c conversation, docs []
 	if stopped || reason == "failed_check" || !check(false) {
 		return
 	}
-	if reason != "" {
+	switch {
+	case reason != "":
 		stats.Fallback = reason
 		if prose.Len() != 0 {
 			emit(Event{Name: "error", Code: reason, Text: "生成中断，已保留收到的内容，可重试本轮。"})
@@ -219,10 +276,15 @@ func (s *Service) reply(ctx context.Context, q Question, c conversation, docs []
 		if !emit(Event{Name: "status", Code: reason, Text: "模型暂不可用，以下为已核验原文。"}) {
 			return
 		}
-		if broad && !cite() {
+		if (broad || archived) && !cite() {
 			return
 		}
-	} else if broad {
+	case archived:
+		shown = citedArchive(docs, current, prose.String())
+		if !cite() {
+			return
+		}
+	case broad:
 		// 只有涉及同一具体技术点时才附原帖案例，没有相符资料则只输出正文。
 		if len(docs) > 0 && relatedExample(prose.String(), current, docs[0].Quote) {
 			if !cite() {
@@ -237,8 +299,19 @@ func (s *Service) reply(ctx context.Context, q Question, c conversation, docs []
 	}
 	// 后附的社区案例不是用户要求实现的功能。保留权限依赖，不将案例混入模型对上轮回答的记忆。
 	history := answer.String()
-	if broad && mode == "chat" {
+	if (broad || archived) && mode == "chat" {
 		history = prose.String()
+	}
+	if archived {
+		// 追问原文只用读者看到的编号。所有参与生成的材料都必须随上下文继续做权限复核。
+		if c.Revisions == nil {
+			c.Revisions = map[idgen.ID]uint64{}
+		}
+		for _, doc := range docs {
+			c.Revisions[doc.PostID] = doc.Revision
+		}
+		c.Quotes = nil
+		docs = shown
 	}
 	token := s.remember(c, q, history, docs)
 	emit(Event{Name: "done", Code: "ok", Continuation: token})

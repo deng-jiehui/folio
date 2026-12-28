@@ -1,0 +1,1 @@
+{"select_closed":"send on closed channel","close_twice":"close of closed channel","nil_read":0,"nil_write":"assignment to entry in nil map","old_length_new_length_resliced_value":[2,3,7],"old_value_after_growth":0,"stored_length_without_writeback":0,"zero_wait_finished_before_registration":true}

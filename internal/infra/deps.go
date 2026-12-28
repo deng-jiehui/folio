@@ -4,6 +4,7 @@ package infra
 import (
 	"context"
 	"fmt"
+	"net/http"
 	"net/url"
 	"slices"
 	"time"
@@ -32,12 +33,28 @@ type Deps struct {
 	MinIOUpload *minio.Client
 
 	minioBucket string
+	esTransport *http.Transport
+}
+
+// ES 的并发搜索会在短时间内同时归还多条连接。只调整独立传输层的空闲池，保留代理和超时设置。
+func elasticTransport() (*http.Transport, error) {
+	base, ok := http.DefaultTransport.(*http.Transport)
+	if !ok {
+		return nil, fmt.Errorf("cannot clone default HTTP transport")
+	}
+	tr := base.Clone()
+	tr.MaxIdleConnsPerHost = 64
+	return tr, nil
 }
 
 // Open 创建全部客户端。创建时不会连接依赖（各客户端都是按需建连），是否可用由 Check 判断。
 // 先创建不持有连接的客户端（ES、MinIO），这样后面出错时需要释放的资源最少。
 func Open(cfg *config.Config) (*Deps, error) {
-	es, err := elasticsearch.NewClient(elasticsearch.Config{Addresses: cfg.Elasticsearch.Addresses})
+	tr, err := elasticTransport()
+	if err != nil {
+		return nil, err
+	}
+	es, err := elasticsearch.NewClient(elasticsearch.Config{Addresses: cfg.Elasticsearch.Addresses, Transport: tr})
 	if err != nil {
 		return nil, fmt.Errorf("create elasticsearch client: %w", err)
 	}
@@ -85,15 +102,19 @@ func Open(cfg *config.Config) (*Deps, error) {
 		Redis:       redis.NewClient(&redis.Options{Addr: cfg.Redis.Addr, ContextTimeoutEnabled: true}),
 		Kafka:       kafka,
 		ES:          es,
+		esTransport: tr,
 		MinIO:       mc,
 		MinIOUpload: upload,
 		minioBucket: cfg.MinIO.Bucket,
 	}, nil
 }
 
-// Close 关闭持有连接的客户端。ES 与 MinIO 客户端基于 net/http，没有需要关闭的东西。
+// Close 释放连接池和独立的 ES 空闲连接。
 // 进程正在退出，关闭失败不影响结果，因此忽略错误。
 func (d *Deps) Close() {
+	if d.esTransport != nil {
+		d.esTransport.CloseIdleConnections()
+	}
 	d.Kafka.Close()
 	_ = d.Redis.Close()
 	_ = d.MySQL.Close()

@@ -15,7 +15,7 @@ import (
 )
 
 type options struct {
-	project, dir             string
+	project, dir, blogs      string
 	target                   int64
 	end, limit, jobs, sample int
 	check, audit             bool
@@ -24,6 +24,7 @@ type options struct {
 func main() {
 	var opts options
 	flag.StringVar(&opts.project, "project", "xnsscale01", "专用 Compose 项目")
+	flag.StringVar(&opts.blogs, "blogs", "", "追加冻结博客 JSONL，仅限独立实验卷")
 	flag.StringVar(&opts.dir, "dir", "tmp/scale-01/ready", "已校验的问答分片")
 	flag.IntVar(&opts.end, "end", 4, "使用清单前几片，至少 4")
 	flag.IntVar(&opts.limit, "limit", 0, "在 N 帖暂停做阶段测试，0 表示按目标字节数完成")
@@ -47,6 +48,14 @@ func main() {
 }
 
 func run(ctx context.Context, opts options) error {
+	if opts.blogs != "" {
+		if err := validateBlogProject(opts.project); err != nil {
+			return err
+		}
+		if opts.limit != 0 || opts.audit || opts.check || opts.sample > 0 {
+			return fmt.Errorf("博客追加与其他操作必须分开")
+		}
+	}
 	start := time.Now()
 	w, err := openTarget(ctx, opts.project)
 	if err != nil {
@@ -87,6 +96,9 @@ func run(ctx context.Context, opts options) error {
 	authors, err := w.initialize(ctx)
 	if err != nil {
 		return err
+	}
+	if opts.blogs != "" {
+		return w.appendBlogs(ctx, opts.blogs)
 	}
 	sel := newSelection(authors, opts.target, opts.limit)
 	batches := make(chan *batch, opts.jobs)

@@ -31,6 +31,13 @@ type Question struct {
 
 type Stats struct {
 	RetrievalMS      float64 `json:"retrieval_ms"`
+	BodyMS           float64 `json:"body_ms,omitempty"`
+	BodyAdded        int     `json:"body_added,omitempty"`
+	BodyFallback     bool    `json:"body_fallback,omitempty"`
+	ArchiveWindows   int     `json:"archive_windows,omitempty"`
+	ArchiveChoice    int     `json:"archive_choice,omitempty"`
+	ArchiveSecondary int     `json:"archive_secondary,omitempty"`
+	ArchiveDigest    string  `json:"archive_digest,omitempty"`
 	RerankMS         float64 `json:"rerank_ms"`
 	RankingFallback  string  `json:"ranking_fallback,omitempty"`
 	VerificationMS   float64 `json:"verification_ms"`
@@ -39,6 +46,7 @@ type Stats struct {
 	FirstMS          float64 `json:"first_ms"`
 	Shared           bool    `json:"shared_candidates"`
 	Vector           bool    `json:"vector"`
+	TitleRanked      bool    `json:"title_ranked,omitempty"`
 	Searches         int     `json:"searches"`
 	ModelCalls       int     `json:"model_calls"`
 	PromptTokens     int     `json:"prompt_tokens"`
@@ -86,9 +94,11 @@ var errWithdrawn = errors.New("evidence withdrawn")
 // verify 每次核对所有参与本次答案的来源；核验失败不得沿用任何旧权限。
 // 首次还要用私有桶中的当前文件逐段比对，不能仅凭 ES 标题和 revision 相等就认可原文。
 func (s *Service) verify(ctx context.Context, ev []evidence, tag string, original bool) error {
-	ids := make([]idgen.ID, len(ev))
-	for i, v := range ev {
-		ids[i] = v.PostID
+	ids := make([]idgen.ID, 0, len(ev))
+	for _, v := range ev {
+		if !slices.Contains(ids, v.PostID) {
+			ids = append(ids, v.PostID)
+		}
 	}
 	rows, err := s.posts.PublicPosts(ctx, ids)
 	if err != nil {
@@ -105,18 +115,24 @@ func (s *Service) verify(ctx context.Context, ev []evidence, tag string, origina
 		return nil
 	}
 	group, gctx := errgroup.WithContext(ctx)
-	for _, v := range ev {
+	for _, id := range ids {
 		group.Go(func() error {
-			body, err := s.posts.Content(gctx, rows[v.PostID])
+			body, err := s.posts.Content(gctx, rows[id])
 			if err != nil {
 				return err
 			}
-			for _, b := range passage.Split(body) {
-				if b.Anchor == v.Anchor && b.Text == v.raw && passage.Redact(b.Heading) == v.Heading && strings.Contains(b.Text, v.Quote) {
-					return nil
+			blocks := passage.Split(body)
+			for _, v := range ev {
+				if v.PostID != id {
+					continue
+				}
+				if !slices.ContainsFunc(blocks, func(b passage.Block) bool {
+					return b.Anchor == v.Anchor && b.Text == v.raw && passage.Redact(b.Heading) == v.Heading && strings.Contains(b.Text, v.Quote)
+				}) {
+					return errWithdrawn
 				}
 			}
-			return errWithdrawn
+			return nil
 		})
 	}
 	return group.Wait()
@@ -196,7 +212,7 @@ func (s *Service) Run(parent context.Context, q Question, emit func(Event) error
 	}
 	var chosen []evidence
 	// 明确追问上一组引用时，沿用经过主库复查的原段，避免新检索结果错换编号。
-	for attempt := 0; attempt < 2 && !asksAboutSource(q, memory); attempt++ {
+	for attempt := 0; stats.Searches < 2 && !asksAboutSource(q, memory); attempt++ {
 		query, id := full, q.RequestID
 		if attempt == 1 {
 			query = supplemental(question)
@@ -206,10 +222,17 @@ func (s *Service) Run(parent context.Context, q Question, emit func(Event) error
 			}
 		}
 		begin := time.Now()
+		report := q.FollowUp == "" && isArticleQuestion(question)
+		allowArchive := chat && attempt == 0 && q.FollowUp == "" && (report || (canExplain(q, memory) && !explainSubject.MatchString(question) && !taskData(question) && !requestsProgram.MatchString(question)))
+		var body <-chan bodyResult
+		if allowArchive {
+			body = s.startBody(ctx, q, stats)
+		}
 		selection, err := s.finder.Candidates(ctx, query, q.Tag, id, s.options.Retrieval != "keyword" && attempt == 0)
 		stats.Searches++
 		stats.Shared = stats.Shared || selection.Shared
 		stats.Vector = stats.Vector || selection.Vector
+		stats.TitleRanked = stats.TitleRanked || selection.TitleRanked
 		if err != nil {
 			fail(err)
 			return
@@ -218,6 +241,10 @@ func (s *Service) Run(parent context.Context, q Question, emit func(Event) error
 			stats.RankingFallback = "vector_unavailable"
 		}
 		ranked := s.rank(ctx, selection, query, stats)
+		var archived []search.Candidate
+		if chat {
+			ranked, archived = partitionArchive(ranked)
+		}
 		var conflict bool
 		// 有明确新主题的追问先按本轮意图找原文，指代和验证步骤仍需结合原题。
 		if chat && q.FollowUp != "" && !verification.MatchString(q.FollowUp) && slices.ContainsFunc(terms(q.FollowUp), technicalTerm) {
@@ -225,6 +252,15 @@ func (s *Service) Run(parent context.Context, q Question, emit func(Event) error
 		}
 		if len(chosen) == 0 && !conflict {
 			chosen, conflict = selectSources(ctx, ranked, question, q.FollowUp)
+		}
+		if allowArchive && !conflict && len(chosen) == 0 {
+			archived = mergeBody(ctx, archived, body, stats)
+			if report {
+				archived = slices.DeleteFunc(archived, func(p search.Candidate) bool { return articleEnd(p) == 0 })
+			}
+			then := time.Now()
+			chosen = archiveSource(ctx, archived, question)
+			stats.RerankMS += elapsed(then)
 		}
 		if chat && !conflict && len(chosen) == 0 {
 			if subject := exampleSubject(q); subject != "" {
@@ -245,12 +281,15 @@ func (s *Service) Run(parent context.Context, q Question, emit func(Event) error
 		fail(ctx.Err())
 		return
 	}
-	if len(chosen) == 0 && (!chat || !canExplain(q, memory)) {
+	if len(chosen) == 0 && (!chat || !canExplain(q, memory) || (q.FollowUp == "" && isArticleQuestion(question))) {
 		send(Event{Name: "done", Code: "insufficient", Text: "社区暂未找到可靠答案。当前范围内证据不足。"})
 		return
 	}
-	// 只有原文摘录共用 300 字上限，生成正文预算按问题类型单独分配。
+	// 公开展示的原文合计不超过 300 字。归档可先核验三组，答后只选择其中的一组。
 	remaining := 300
+	if chat && len(chosen) > 0 && chosen[0].archive {
+		remaining *= maxBundles
+	}
 	kept := chosen[:0]
 	for _, v := range chosen {
 		cost := utf8.RuneCountInString(v.Quote) + 4

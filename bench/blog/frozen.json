@@ -1,0 +1,8 @@
+{
+  "bench/blog/PROTOCOL.md": "d7a14ecb21a7b0594c69aa71a52567db87a414b995268ed7eee55759778eb01e",
+  "bench/blog/recent.json": "063994e28633f1a1c86792dc7f2e6b8fc18717c633e19e9deb4d4ca19a27661c",
+  "bench/relevance/transfer.json": "733ae29f3320f0b50cbacf6bee60261b93d329cd2e00231d219646eecdfdcd56",
+  "bench/assessment/topics.json": "05598379903bf8da282fa81341ce6d3f4711d37dbf8caa5f606591541b233293",
+  "bench/assessment/unknown.json": "4be44250e1d058e2b1ee411d4a06309bbc0f5556e37872c1dbea8a3b2899b37f",
+  "bench/assessment/manifest.json": "58c24e8a7d43c2996f2b11f8684ea1f98de3ccc1e84b24157c93966cbc84c124"
+}

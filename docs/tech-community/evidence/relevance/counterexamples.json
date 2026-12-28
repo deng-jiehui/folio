@@ -1,0 +1,1 @@
+{"image":"sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64","shell":{"reverse_global":["3","15"],"reverse_key":["15","3"],"literal":["1","0"],"descriptor":["0","1"]},"sql":{"offset":[],"max":[[null]],"join_on":[[1],[2],[3]],"where_or_null":[[2],[3]]}}

@@ -61,12 +61,17 @@ func TestChatGeneralAndFollowUps(t *testing.T) {
 	f := newFixture("Go 并发排错|[Go 语言规范](https://go.dev/ref/spec) · [context 文档](https://pkg.go.dev/context)")
 	s, requests := chatFixture(t, f, "Go 是静态类型语言。\n\n|1. 编译部署\n|2. 并发协作\n", "可以让下载器同时处理多个任务。", "给下载器加上取消信号。")
 	q := Question{Question: "go语言有什么特点", RequestID: "first"}
-	ev, done, text := turn(t, s, q, nil)
+	// 本机回环可能在同一个时钟刻度内完成。模拟首个状态事件的发送成本，保留首字计时断言。
+	ev, done, text := turn(t, s, q, func(e Event) {
+		if e.Name == "status" {
+			time.Sleep(2 * time.Millisecond)
+		}
+	})
 	if done.Code != "ok" || done.Continuation == "" || !strings.Contains(text, "并发协作") || len(paragraphs(ev)) != 0 || strings.Contains(text, "http") || done.Stats.CompletionTokens != 73 {
 		t.Fatalf("要求生成内容，不得把纯链接当成回答 %+v %s", done, text)
 	}
-	if done.Stats.FirstMS <= 0 || done.Stats.ModelCalls != 1 {
-		t.Fatal("计时或调用次数异常")
+	if done.Stats.FirstMS <= 0 || done.Stats.FirstMS > done.Stats.TotalMS || done.Stats.ModelCalls != 1 {
+		t.Fatalf("计时或调用次数异常 %+v", done.Stats)
 	}
 	q.FollowUp = "第二点举个例子"
 	q.Continuation = done.Continuation

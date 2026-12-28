@@ -1,16 +1,11 @@
-"""根据原始证据重建前五册 Markdown，保留直接编写的第六册，再统一校验。"""
+"""重建由 API 逐题记录生成的第五册，保留直接维护的 Markdown，统一复核六册。"""
 
-from architecture import architecture
-from deployment import deployment
 from dialogue import dialogue
-from interview import interview
-from product import product
 from verify import main as verify
 
 
 def generate():
-    for creator in (product, architecture, deployment, interview, dialogue):
-        creator()
+    dialogue()
     verify()
 
 

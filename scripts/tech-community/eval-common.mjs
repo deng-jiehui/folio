@@ -23,7 +23,7 @@ assert.equal(bind.sha256,createHash('sha256').update(raw).digest('hex'))
 assert.equal(bind.posts.length,90)
 export const bindings=bind.posts
 export const digest=bind.sha256
-export const fixedModel='qwen3-1.7b'
+export const fixedModel=process.env.XNS_MODEL || 'gpt-6.1-terra'
 export const methods=['off','keyword','hybrid','rerank']
 export function fileFor(name){
   assert.match(name,/^[\w-]+$/)
@@ -58,7 +58,9 @@ export async function start(program,args,url,vars,name){
   catch(e){if(e.message.startsWith('目标'))throw e}
   const logfile=runDir+'/'+name+'-'+Date.now()+'.log'
   const fd=openSync(logfile,'wx')
-  const child=spawn(program,args,{env:{...process.env,...vars},windowsHide:true,stdio:['ignore',fd,fd]})
+  const childEnv={...process.env,...vars}
+  if(!name.startsWith('api-')) delete childEnv.XNS_API_KEY
+  const child=spawn(program,args,{env:childEnv,windowsHide:true,stdio:['ignore',fd,fd]})
   closeSync(fd)
   const close=async()=>{
     if(child.exitCode!==null||child.signalCode!==null)return
@@ -78,18 +80,24 @@ export async function start(program,args,url,vars,name){
   await close()
   throw Error('隔离进程未就绪，请检查 '+logfile)
 }
-export async function startServer(method, timeout=2200) {
+export async function startServer(method, timeout=25000) {
   assert(methods.includes(method))
+  const url=process.env.XNS_ANSWER_URL||''
+  const origin=process.env.XNS_AUTHORIZED_ORIGIN||''
+  if(method!=='off'){
+    assert(/^https:\/\/[\w.-]+(:[0-9]+)?$/.test(origin) && url===origin+'/v1/chat/completions' &&
+        process.env.XNS_API_KEY,'评测只接受服务端配置的授权 HTTPS API')
+  }
   const conf=readFileSync(runDir+'/local.yaml','utf8')
   assert(conf.includes('addr: "127.0.0.1:23080"')&&conf.includes('127.0.0.1:18306'))
   save(runDir+'/measure.yaml',conf.replace('addr: "127.0.0.1:23080"','addr: "127.0.0.1:23081"'))
   return start(resolve(runDir,'measure-api.exe'),['-config',runDir+'/measure.yaml'],endpoint+'/healthz',{
     XNS_ANSWER_MODE:method==='off'?'off':'model',XNS_RETRIEVAL:method==='off'?'keyword':method,
-    XNS_ANSWER_URL:'http://127.0.0.1:18450/v1/chat/completions',XNS_MODEL:fixedModel,
+    XNS_ANSWER_URL:method==='off'?'':url,XNS_MODEL:fixedModel,
     XNS_EMBED_URL:'http://127.0.0.1:18451/embed',XNS_MODEL_TIMEOUT_MS:String(timeout),
-    XNS_ANSWER_CONCURRENCY:'8',XNS_ANSWER_RATE:'2',XNS_ANSWER_TIMEOUT_MS:'8000',XNS_TOKEN_BUDGET:'3500',
+    XNS_ANSWER_CONCURRENCY:'8',XNS_ANSWER_RATE:'2',XNS_ANSWER_TIMEOUT_MS:'28000',XNS_TOKEN_BUDGET:'3500',
     XNS_RERANK_TIMEOUT_MS:'60',XNS_DAILY_BUDGET:'1000000',
-    XNS_LOCAL_CODES:'0',XNS_API_KEY:'',XNS_AUTHORIZED_ORIGIN:'',XNS_PROMPT_FILE:'',
+    XNS_LOCAL_CODES:'0',XNS_API_KEY:method==='off'?'':process.env.XNS_API_KEY,XNS_AUTHORIZED_ORIGIN:origin,XNS_PROMPT_FILE:'',
     XNS_SMTP_PASSWORD:'',XNS_SMTP_ADDR:'',XNS_SMTP_FROM:'',
   },'api-'+method)
 }

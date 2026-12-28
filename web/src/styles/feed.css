@@ -112,6 +112,9 @@
 .answer .part {scroll-margin-top:calc(var(--bar) + 32px)}
 .answer-body {display:flex;flex-direction:column;gap:16px;min-width:0}
 .answer-body>* {min-width:0}
+.command-note {display:flex;gap:10px;margin:0 0 14px;padding:11px 14px;border:1px solid #ac87523d;border-radius:14px;background:linear-gradient(112deg,#fbf4e5de,#fcf9f3a6);box-shadow:inset 0 1px #fff9;color:#645139;font-size:14px;line-height:1.7;overflow-wrap:anywhere}
+.command-note svg {flex:none;margin-top:3px;color:#926b35}
+.command-note strong {display:block;color:#694920;font-weight:650}
 .answer .answer-prose {font-size:15.5px;line-height:1.91;color:#344860}
 .answer-prose>:first-child{margin-top:0}
 .answer-prose>:last-child{margin-bottom:0}

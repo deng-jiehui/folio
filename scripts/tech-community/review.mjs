@@ -9,34 +9,18 @@ import {judge} from './judge.mjs'
 import {verifyCoverage} from './statistics.mjs'
 
 const root='docs/tech-community/'
-export const table=[
-  ['fresh2','x02','v5','第五套复测'],
-  ['fresh','x01','v5','独立新题首测'],
-  ['holdout3','u03','v4','第四套复测'],
-  ['holdout2','u02','v4','第四套中间版'],
-  ['holdout','u01','v4','独立题初次'],
-  ['acceptance3','a03','v3','新帖复测'],
-  ['acceptance2','a02','v3','新帖中间版'],
-  ['acceptance','a01','v3','新帖初次'],
-  ['wording3','h03','v2','新问法复测'],
-  ['wording2','h02','v2','新问法中间版'],
-  ['wording','h01','v2','新问法修订前'],
-  ['evaluation3','b03','v1','固定题集复测'],
-  ['evaluation2','b02','v1','固定题集中间版'],
-  ['evaluation','b01','v1','固定题集初次'],
-]
 const read=file=>readFileSync(file,'utf8')
 
 export function serializeReview(value){
   return JSON.stringify(value).replaceAll('<','\\u003c')
 }
 
-export function reviewBatch(folder,batch,corpus,name){
+export function reviewBatch(folder,batch,corpus,name,readData=read){
   const base=root+'evidence/'+folder+'/'
   const raw=readFileSync(corpusFile(corpus))
   const {posts,cases}=JSON.parse(raw)
-  const report=JSON.parse(read(base+batch+'-report.json'))
-  const bind=JSON.parse(read(base+'bindings.json'))
+  const report=JSON.parse(readData(base+batch+'-report.json'))
+  const bind=JSON.parse(readData(base+'bindings.json'))
   const digest=createHash('sha256').update(raw).digest('hex')
   assert.equal(report.digest,digest)
   assert.equal(bind.sha256,digest)
@@ -74,7 +58,7 @@ export function reviewBatch(folder,batch,corpus,name){
     assert.equal(id,[batch,method,concurrency,phase].join('-'))
     assert.ok(!seen.has(id))
     seen.add(id)
-    const parsed=read(base+id+'.jsonl').trim().split(/\r?\n/).map(line=>JSON.parse(line))
+    const parsed=readData(base+id+'.jsonl').trim().split(/\r?\n/).map(line=>JSON.parse(line))
     verifyCoverage(cases,parsed)
     const entries=new Map(parsed.map(row=>[row.id,row]))
     groups.push({id,method,concurrency,phase,stats:group.stats,metrics:group.metrics})
@@ -106,9 +90,9 @@ export function reviewBatch(folder,batch,corpus,name){
 
 function generate(){
   const target=process.argv[2]||root+'REVIEW.html'
-  const batches=table.filter(t=>!process.argv[3]||process.argv[3].split(',').includes(t[1]))
-  assert.ok(batches.length)
-  const data=batches.map(parts=>reviewBatch(...parts))
+  const [folder,batch,corpus]=process.argv.slice(3)
+  assert.ok([folder,batch].every(x=>typeof x==='string'&&/^[A-Za-z0-9_-]+$/.test(x)), '请指定输出、证据子目录、批次和合成题版本')
+  const data=[reviewBatch(folder,batch,corpus,batch)]
   const page=read(new URL('review.html',import.meta.url))
   const markup=page.replace('<!--DATA-->',()=>serializeReview(data))
   writeFileSync(target,markup,{flag:'wx'})

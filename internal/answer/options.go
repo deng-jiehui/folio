@@ -14,6 +14,9 @@ import (
 //go:embed chat.txt
 var chatPrompt string
 
+//go:embed program.txt
+var programPrompt string
+
 //go:embed prompt.txt
 var defaultPrompt string
 

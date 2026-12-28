@@ -171,7 +171,7 @@ a:hover{color:var(--main)}
     <section class="pane">
       <h2>首条帖子何时可见？</h2>
       <p class="note">全量库 · 每组 33 次提交 · 从回车到标题进入视口</p>
-      <table class="data"><thead><tr><th>设备与解答</th><th>P50</th><th>P95</th><th>最长</th></tr></thead><tbody id="ui"></tbody></table>
+      <table class="data"><thead><tr><th>设备</th><th>P50</th><th>P95</th><th>最长</th></tr></thead><tbody id="ui"></tbody></table>
       <p id="ui-note" class="note"></p>
       <p class="note">单位为毫秒。桌面宽 1440 像素，手机为 Chrome 模拟的 390 像素视口，均逐条提交。</p>
       <p class="note" id="stream"></p>
@@ -314,17 +314,13 @@ $('scope').textContent=count(db.load.posts)+' 篇帖子 · 含 '+count(db.load.a
 render()
 let slow=0
 for(const i of [0,1]){
-  for(const key of ['off','chat']){
-    const r=db.browser[key][i]
-    const label=(i===0?'桌面':'手机')+' · '+(key==='chat'?'开启':'关闭')
-    if(r.p95_ms>500)slow++
-    addRow('ui',[label,r.p50_ms,node('span',r.p95_ms,r.p95_ms>500?'attn':'good'),r.max_ms])
-  }
+  const r=db.browser.off[i]
+  const label=i===0?'桌面':'手机模拟'
+  if(r.p95_ms>500)slow++
+  addRow('ui',[label,r.p50_ms,node('span',r.p95_ms,r.p95_ms>500?'attn':'good'),r.max_ms])
 }
-const total=db.browser.chat.reduce((s,r)=>s+r.n,0)
-const generated=db.browser.chat.reduce((s,r)=>s+r.generated,0)
-$('stream').textContent='另计服务端完整解答请求的 P95，桌面组 '+(db.browser.answer[0].p95_ms/1000).toFixed(2)+' 秒，手机组 '+(db.browser.answer[1].p95_ms/1000).toFixed(2)+' 秒。长回答展开后可能把帖子推到视口下方。'
-$('ui-note').textContent=(slow?slow+' 组 P95 超过 500 毫秒。':'四组 P95 均在 500 毫秒以内。')+'开启解答的 '+total+' 次提交中，'+generated+' 次显示了模型正文。'
+$('stream').textContent='此处只统计列表可见时间。API 问答的等待时间见 RAG 实测。'
+$('ui-note').textContent=slow?slow+' 组 P95 超过 500 毫秒。':'两组 P95 均在 500 毫秒以内。'
 for(const [c,r] of Object.entries(db.steady)){
   addRow('stress',['常用 · '+c,round(r.p95_ms),round(r.p99_ms),round(r.qps),r.failures])
 }

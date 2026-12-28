@@ -1,0 +1,164 @@
+[
+  {
+    "key": "H01",
+    "prompt": "Python 的函数把空列表作为参数的默认值，为什么第二次不传参数时会看到上次写进去的内容，怎样避免？",
+    "facts": [
+      "定义时创建的可变默认对象跨调用复用",
+      "用 None 或其他哨兵，在函数内部按需新建列表"
+    ],
+    "source": "https://docs.python.org/3/faq/programming.html"
+  },
+  {
+    "key": "H02",
+    "prompt": "Python 执行 a = [9, 2, 6] 和 b = a.sort() 后，a 和 b 分别是什么？",
+    "facts": [
+      "原地排序，a 变为 [2, 6, 9]",
+      "b 是 None"
+    ],
+    "source": "https://docs.python.org/3/tutorial/datastructures.html"
+  },
+  {
+    "key": "H03",
+    "prompt": "Python 用 m = [[0, 0]] * 3 建表，改 m[0][1] 后另外两行也变了。为什么，怎样让各行独立？",
+    "facts": [
+      "列表重复复用内部列表的引用",
+      "用推导式等为每行创建独立的列表"
+    ],
+    "source": "https://docs.python.org/3/faq/programming.html"
+  },
+  {
+    "key": "H04",
+    "prompt": "Go 中 i 初值是 3，执行 defer fmt.Println(i) 后又把 i 赋成 8，函数正常返回时打印哪个数，为什么？",
+    "facts": [
+      "打印 3",
+      "登记 defer 时已经对传入的 i 求值"
+    ],
+    "source": "https://go.dev/ref/spec"
+  },
+  {
+    "key": "H05",
+    "prompt": "Go 里 len(\"你好\") 等于多少？要按 Unicode 码点计数该怎么做？",
+    "facts": [
+      "UTF-8 字面量的字节长度为 6",
+      "按 rune 计数，如 utf8.RuneCountInString 或 len([]rune(...))"
+    ],
+    "source": "https://go.dev/blog/strings"
+  },
+  {
+    "key": "H06",
+    "prompt": "一个整型缓冲通道里只剩一个值 9，关闭后连续接收两次，每次得到的值和接收成功标记分别是什么？",
+    "facts": [
+      "第一次取出缓冲值，9 和 true",
+      "缓冲耗尽后得到整型零值 0 和 false"
+    ],
+    "source": "https://go.dev/ref/spec"
+  },
+  {
+    "key": "H07",
+    "prompt": "在标准 Git 配置下，只刷新 origin 的远端跟踪分支、不想把变化合入当前分支，应该用 fetch 还是 pull？为什么？",
+    "facts": [
+      "用 git fetch origin，更新远端跟踪引用",
+      "pull 还尝试把变化整合到当前分支"
+    ],
+    "source": "https://git-scm.com/docs/git-pull"
+  },
+  {
+    "key": "H08",
+    "prompt": "Git 仓库根目录下，想直接把当前提交的第一父提交中 settings.toml 的内容打印出来，不动工作区，该怎么写？",
+    "facts": [
+      "只读查看文件内容，如 git show 或 git cat-file -p",
+      "使用 HEAD^:settings.toml、HEAD~1:settings.toml 或等价文件对象"
+    ],
+    "source": "https://git-scm.com/docs/gitrevisions"
+  },
+  {
+    "key": "H09",
+    "prompt": "已被版本库跟踪的文件后来加进忽略列表，编辑时还会显示变更吗？如何只停止跟踪，保留本地文件？",
+    "facts": [
+      "在 Git 下会，忽略规则不影响已跟踪文件",
+      "按路径 git rm --cached 或等价操作，保留本地副本"
+    ],
+    "source": "https://git-scm.com/docs/gitignore"
+  },
+  {
+    "key": "H10",
+    "prompt": "GNU grep 怎样在 data.log 里只选整行等于 a.b 的记录？点号是普通字符。",
+    "facts": [
+      "用 -F 或等价方法匹配字面点号",
+      "用 -x 或首尾锚点匹配完整行，保留正确的输入文件"
+    ],
+    "source": "https://man7.org/linux/man-pages/man1/grep.1.html"
+  },
+  {
+    "key": "H11",
+    "prompt": "GNU sort 按首列字母顺序排文件，同一首列的行必须保持原相对顺序。给命令并说明怎么保证稳定。",
+    "facts": [
+      "只用第一列作键，-k1,1 或等价",
+      "用 -s 或 --stable，避免键相同时再按整行比较"
+    ],
+    "source": "https://man7.org/linux/man-pages/man1/sort.1.html"
+  },
+  {
+    "key": "H12",
+    "prompt": "同一普通文件另外建了一个硬链接和一个指向原路径的软链接。原路径删除后不再创建，哪一个还可以读取数据，为什么？",
+    "facts": [
+      "硬链接仍直接指向同一文件对象，可继续读取",
+      "软链接指向消失的路径，成为悬空链接"
+    ],
+    "source": "https://man7.org/linux/man-pages/man7/symlink.7.html"
+  },
+  {
+    "key": "H13",
+    "prompt": "SQL 中筛选备注为空值的记录，为什么写 note = NULL 不行，正确的条件怎么写？",
+    "facts": [
+      "等号和 NULL 比较得到未知，不能满足 WHERE",
+      "使用 note IS NULL 或等价的标准判空"
+    ],
+    "source": "https://www.postgresql.org/docs/current/functions-comparison.html"
+  },
+  {
+    "key": "H14",
+    "prompt": "执行 SELECT DISTINCT city, zone FROM places，同一个城市恰好有两个不同的分区，结果里这个城市会出现几行，为什么？",
+    "facts": [
+      "有两个不同分区就有两行",
+      "DISTINCT 对选出的列组合去重"
+    ],
+    "source": "https://www.postgresql.org/docs/current/queries-select-lists.html"
+  },
+  {
+    "key": "H15",
+    "prompt": "两张表按编号做内连接，某个非空编号在左表有两行，在右表有三行。没有其他条件也不去重，这个编号产生几行，为什么？",
+    "facts": [
+      "得到 6 行",
+      "每个匹配的左右行对都产生一行"
+    ],
+    "source": "https://www.postgresql.org/docs/current/queries-table-expressions.html"
+  },
+  {
+    "key": "H16",
+    "prompt": "Docker 把一个空的主机目录绑定挂载到镜像里原本有文件的 /app，现在看不到原文件，镜像里的文件被删了吗？怎样再看到它们？",
+    "facts": [
+      "挂载遮住原内容，未删除镜像内容",
+      "用同一镜像另起容器且不在该目录挂载，或改挂载点"
+    ],
+    "source": "https://docs.docker.com/engine/storage/bind-mounts/"
+  },
+  {
+    "key": "H17",
+    "prompt": "Docker 启动时用了 --rm 并挂了命名卷 cachedata。容器正常退出后，容器和这个命名卷分别怎样？",
+    "facts": [
+      "容器退出后自动移除",
+      "命名卷不会因 --rm 自动移除"
+    ],
+    "source": "https://docs.docker.com/reference/cli/docker/container/run/"
+  },
+  {
+    "key": "H18",
+    "prompt": "两个独立的 Docker 容器在同一自定义桥接网络里，前端容器要按名字访问后端容器的服务，能填本机回环地址吗？应该填什么？",
+    "facts": [
+      "独立网络命名空间下回环只指向自身",
+      "按后端容器名或网络别名及其容器服务端口访问"
+    ],
+    "source": "https://docs.docker.com/engine/network/drivers/bridge/"
+  }
+]

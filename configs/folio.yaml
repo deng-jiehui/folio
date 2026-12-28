@@ -24,7 +24,8 @@ worker:
 mysql:
   dsn: "folio:folio@tcp(127.0.0.1:3306)/folio?parseTime=true&loc=UTC&charset=utf8mb4"
   max_open_conns: 20
-  max_idle_conns: 10
+  # 保留已建立的连接，避免突发搜索后反复握手。活跃连接上限不变。
+  max_idle_conns: 20
 
 redis:
   addr: "127.0.0.1:6379"

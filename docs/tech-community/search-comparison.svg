@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="460" viewBox="0 0 1060 460" role="img" aria-labelledby="title description">
+<title id="title">40 并发下，重复词占比与搜索表现</title>
+<desc id="description">左侧每秒请求数越高越好，右侧延迟越低越好。两版分别取四轮的中位数。具体数据和测试条件见正文。</desc>
+<rect width="1060" height="460" rx="18" fill="#F3F6F8"/>
+<g font-family="Segoe UI, Microsoft YaHei, PingFang SC, sans-serif">
+<text x="32" y="45" fill="#20354A" font-size="24" font-weight="700">40 并发下，热词占比如何影响搜索表现</text>
+<rect x="31" y="115" width="998" height="277" fill="#FFF" rx="12"/>
+<text x="52" y="96" fill="#20354A" font-size="17" font-weight="600">热词占比</text>
+<text x="195" y="96" fill="#20354A" font-size="17" font-weight="600">吞吐量  ·  请求 / 秒    ↑</text>
+<text x="632" y="96" fill="#20354A" font-size="17" font-weight="600">P95  ·  毫秒    ↓</text>
+<rect x="814" y="30" width="21" height="13" rx="3" fill="#71869D"/>
+<text x="844" y="43" fill="#20354A" font-size="16" font-weight="500">旧版</text>
+<rect x="925" y="30" width="21" height="13" rx="3" fill="#28736B"/>
+<text x="955" y="43" fill="#20354A" font-size="16" font-weight="500">新版</text>
+<text x="55" y="170" fill="#20354A" font-size="22" font-weight="700">50%</text>
+<rect class="bar" x="195" y="137" width="57.1" height="19" rx="4" fill="#71869D"/>
+<text x="262.1" y="153" fill="#20354A" font-size="16" font-weight="600">317.3</text>
+<rect class="bar" x="195" y="165" width="75.3" height="19" rx="4" fill="#28736B"/>
+<text x="280.3" y="181" fill="#20354A" font-size="16" font-weight="600">417.9</text>
+<rect class="bar" x="632" y="137" width="290.0" height="19" rx="4" fill="#71869D"/>
+<text x="932.0" y="153" fill="#20354A" font-size="16" font-weight="600">220.7</text>
+<rect class="bar" x="632" y="165" width="250.9" height="19" rx="4" fill="#28736B"/>
+<text x="892.9" y="181" fill="#20354A" font-size="16" font-weight="600">190.9</text>
+<text x="55" y="261" fill="#20354A" font-size="22" font-weight="700">80%</text>
+<path d="M50 208H1010" stroke="#DFE7EC"/>
+<rect class="bar" x="195" y="228" width="66.7" height="19" rx="4" fill="#71869D"/>
+<text x="271.7" y="244" fill="#20354A" font-size="16" font-weight="600">370.1</text>
+<rect class="bar" x="195" y="256" width="122.6" height="19" rx="4" fill="#28736B"/>
+<text x="327.6" y="272" fill="#20354A" font-size="16" font-weight="600">681.0</text>
+<rect class="bar" x="632" y="228" width="261.0" height="19" rx="4" fill="#71869D"/>
+<text x="903.0" y="244" fill="#20354A" font-size="16" font-weight="600">198.7</text>
+<rect class="bar" x="632" y="256" width="197.4" height="19" rx="4" fill="#28736B"/>
+<text x="839.4" y="272" fill="#20354A" font-size="16" font-weight="600">150.3</text>
+<text x="55" y="352" fill="#20354A" font-size="22" font-weight="700">100%</text>
+<path d="M50 299H1010" stroke="#DFE7EC"/>
+<rect class="bar" x="195" y="319" width="70.4" height="19" rx="4" fill="#71869D"/>
+<text x="275.4" y="335" fill="#20354A" font-size="16" font-weight="600">391.0</text>
+<rect class="bar" x="195" y="347" width="290.0" height="19" rx="4" fill="#28736B"/>
+<text x="495.0" y="363" fill="#20354A" font-size="16" font-weight="600">1,610.3</text>
+<rect class="bar" x="632" y="319" width="222.7" height="19" rx="4" fill="#71869D"/>
+<text x="864.7" y="335" fill="#20354A" font-size="16" font-weight="600">169.5</text>
+<rect class="bar" x="632" y="347" width="48.2" height="19" rx="4" fill="#28736B"/>
+<text x="690.2" y="363" fill="#20354A" font-size="16" font-weight="600">36.7</text>
+<text x="32" y="432" fill="#455E73" font-size="15" font-weight="500">每档每版 4 轮，每轮 3,200 次请求。各列从零起算。混合组不预热，纯热词组先串行预热一遍。</text>
+</g>
+</svg>

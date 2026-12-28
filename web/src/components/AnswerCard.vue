@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import { computed, defineAsyncComponent, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
-import { ArrowUpRight, BookOpenText, Check, ChevronDown, ChevronUp, Copy, CornerDownRight, MessageCirclePlus, RotateCw, Send, Sparkles, Square } from 'lucide-vue-next'
+import { ArrowUpRight, BookOpenText, Check, ChevronDown, ChevronUp, Copy, CornerDownRight, MessageCirclePlus, RotateCw, Send, Sparkles, Square, TriangleAlert } from 'lucide-vue-next'
 import { fresh, locator, useAnswer, type SavedAnswer, type Part } from '../answer'
 import { toast, user } from '../api'
+import { commandNotes } from '../commandNotes'
 
 const MarkdownText=defineAsyncComponent(()=>import('./MarkdownText.vue'))
 const props=defineProps<{q:string,tag:string,requestId:string,saved?:SavedAnswer}>()
@@ -84,6 +85,10 @@ defineExpose({snapshot:()=>({parts:parts.value.map(locator),show:show.value,sour
         <div v-for="(p,i) in parts" :key="i" class="part" :data-testid="i?'follow-result':'initial-result'" :data-code="p.code" :data-mode="p.mode" aria-live="polite">
           <h3 v-if="p.prompt" class="turn-question"><CornerDownRight :size="17"/>{{p.prompt}}</h3>
           <p v-if="p.status&&!(busy&&p.paragraphs.length)" class="answer-status" :class="{loading:busy&&i===parts.length-1}">{{p.status}}</p>
+          <aside v-for="note in commandNotes(p.prose)" :key="note.title" class="command-note" role="note">
+            <TriangleAlert :size="17" aria-hidden="true"/>
+            <div><strong>{{ note.title }}</strong>{{ note.body }}</div>
+          </aside>
           <div class="answer-body" :class="{'starts-with-prose':p.proseFirst}">
             <MarkdownText v-if="p.prose&&p.proseFirst" class="answer-prose" id="" answer :source="p.prose" data-testid="prose" />
             <div v-if="p.paragraphs.length" class="answer-quotes">

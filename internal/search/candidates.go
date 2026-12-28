@@ -23,10 +23,11 @@ type Candidate struct {
 }
 
 type Selection struct {
-	Posts   []Candidate
-	Keyword []Candidate
-	Shared  bool
-	Vector  bool
+	Posts       []Candidate
+	Keyword     []Candidate
+	Shared      bool
+	Vector      bool
+	TitleRanked bool
 }
 
 type rankedID struct {
@@ -118,6 +119,7 @@ func (s *Service) Candidates(ctx context.Context, q, tag, requestID string, hybr
 		return result, err
 	}
 	result.Shared = shared
+	result.TitleRanked = resp.ranking != ""
 	keyword := hitsForAnswer(resp)
 	ranked := keyword
 	if vectors != nil {

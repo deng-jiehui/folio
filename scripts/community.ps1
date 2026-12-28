@@ -8,6 +8,7 @@ param(
     [switch]$Offline,
     [switch]$LocalCodes,
     [switch]$LocalModels,
+    [switch]$TitleSearch,
     [switch]$QuoteOnly,
     [switch]$SkipWeb,
     [ValidateRange(1,65535)][int]$WebPort = 5173
@@ -158,21 +159,25 @@ function Show-Status {
 }
 # 配置仅供本轮子进程继承，调用者原有变量和目录在异常路径同样恢复。
 $previous=@{}
-foreach($key in @('XNS_API','XNS_LOCAL_CODES','FOLIO_INTEGRATION','GIN_MODE','XNS_ANSWER_MODE','XNS_RETRIEVAL','XNS_EMBED_URL','XNS_ANSWER_URL','XNS_MODEL','XNS_API_KEY','XNS_AUTHORIZED_ORIGIN','FOLIO_MYSQL_PORT','FOLIO_REDIS_PORT','FOLIO_KAFKA_PORT','FOLIO_ES_PORT','FOLIO_MINIO_PORT','FOLIO_MINIO_CONSOLE_PORT')){
+foreach($key in @('XNS_API','XNS_LOCAL_CODES','FOLIO_INTEGRATION','GIN_MODE','XNS_ANSWER_MODE','XNS_RETRIEVAL','XNS_TITLE_URL','XNS_EMBED_URL','XNS_ANSWER_URL','XNS_MODEL','XNS_API_KEY','XNS_AUTHORIZED_ORIGIN','FOLIO_MYSQL_PORT','FOLIO_REDIS_PORT','FOLIO_KAFKA_PORT','FOLIO_ES_PORT','FOLIO_MINIO_PORT','FOLIO_MINIO_CONSOLE_PORT')){
     $previous[$key]=[Environment]::GetEnvironmentVariable($key)
 }
 Push-Location -LiteralPath $root
 try {
+    if ($TitleSearch) {
+        # 显式开启，服务临时不可用时 Go 自动沿用双语词法查询。
+        $env:XNS_TITLE_URL='http://127.0.0.1:18452'
+    }
     if ($LocalModels) {
         $env:XNS_ANSWER_MODE=if($QuoteOnly){'model'}else{'chat'}
         $env:XNS_RETRIEVAL='rerank'
         $env:XNS_EMBED_URL='http://127.0.0.1:18451/embed'
         $env:XNS_ANSWER_URL='http://127.0.0.1:18450/v1/chat/completions'
-        $env:XNS_MODEL='qwen3-4b-instruct-2507'
+        $env:XNS_MODEL='qwen3.5-4b-thinking'
         if($Action -in 'up','start','api'){
             try{
                 $localModel=(Invoke-RestMethod -NoProxy -TimeoutSec 3 'http://127.0.0.1:18450/v1/models').data[0].id
-                if($localModel -in 'qwen3-1.7b','qwen3-4b-instruct-2507','qwen3.5-4b'){$env:XNS_MODEL=$localModel}
+                if($localModel -in 'qwen3-1.7b','qwen3-4b-instruct-2507','qwen3.5-4b','qwen3.5-4b-thinking','qwen3.5-9b','qwen3.5-9b-thinking'){$env:XNS_MODEL=$localModel}
             }catch{
                 Write-Host '本机模型尚未就绪，暂时只展示可核验的帖子摘录。'
             }

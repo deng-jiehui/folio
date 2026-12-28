@@ -1,0 +1,182 @@
+[
+  {
+    "key": "P1",
+    "en": "How do I remove duplicates from a Python list of integers while preserving the order of first occurrence?",
+    "zh_note": "字典按插入顺序遍历，重复键不改变原位置。list(dict.fromkeys(xs)) 适用于整数。",
+    "en_note": "Dictionaries iterate in insertion order. A repeated key keeps its initial position. list(dict.fromkeys(xs)) works for integers."
+  },
+  {
+    "key": "P2",
+    "en": "How can a Python list comprehension flatten a two-dimensional list by one level in row order?",
+    "zh_note": "[x for row in rows for x in row] 先按顺序访问每一行，再依次取出该行元素，不继续展开元素内部。",
+    "en_note": "[x for row in rows for x in row] visits the rows in order and then each item within that row. It does not unpack the items themselves."
+  },
+  {
+    "key": "P3",
+    "en": "How can I use Python collections.Counter to count each integer in a list and read the results?",
+    "zh_note": "用 c = collections.Counter(xs) 建立频数表，c[x] 是 x 的次数，c.items() 给出数值与次数。",
+    "en_note": "Build a frequency table with c = collections.Counter(xs). c[x] gives the count of x and c.items() yields value-count pairs."
+  },
+  {
+    "key": "P4",
+    "en": "In Python, a dictionary has dictionary values. How do I return a list of key-value pairs in ascending order of the inner score?",
+    "zh_note": "sorted(d.items(), key=lambda pair: pair[1]['score']) 对外层键值对排序，取每个值中的 score 作升序键。",
+    "en_note": "sorted(d.items(), key=lambda pair: pair[1]['score']) sorts outer key-value pairs using the score in each value as the ascending key."
+  },
+  {
+    "key": "P5",
+    "en": "How can I merge two nested Python dicts per user, combining their attributes and letting the later value win on field conflicts?",
+    "zh_note": "遍历两份用户键的并集。每个用户从空字典开始，先更新左侧属性，再更新右侧属性。不存在的用户视为空，同名字段被右侧覆盖。",
+    "en_note": "Visit the union of both sets of user keys. For each user start a fresh dictionary, update with the left attributes and then the right ones. Missing users contribute nothing. Right fields overwrite same-name fields."
+  },
+  {
+    "key": "G1",
+    "en": "In Go, why can send on closed channel happen with several goroutines sending concurrently? Who should close the channel?",
+    "zh_note": "向已关闭的通道发送会 panic。由发送侧协调者等全部发送者结束后统一关闭一次。",
+    "en_note": "Sending on a closed channel panics. A coordinator on the sending side closes the channel once after all senders finish."
+  },
+  {
+    "key": "G2",
+    "en": "What causes assignment to entry in nil map in Go and how should I initialize the map before writing?",
+    "zh_note": "只声明的 map 零值为 nil，写入会 panic。先用 make(map[string]int) 或非 nil 的映射字面量初始化。",
+    "en_note": "The zero value of a declared map is nil. Writing to it panics. Initialize first with make(map[string]int) or a non-nil map literal."
+  },
+  {
+    "key": "G3",
+    "en": "A Go slice a has length 2 and capacity 4. After b := append(a, 7), what happens to the length of a and the backing array?",
+    "zh_note": "append 返回新的切片头，原长度不变。容量足够时复用数组，把新值写到原长度对应的下标，新切片长度加一，对原切片重新切片即可读到。",
+    "en_note": "append returns a new slice header without changing the original length. With spare capacity it writes at the old length in the shared array. The new slice is one element longer. Reslicing the original reveals the value."
+  },
+  {
+    "key": "G4",
+    "en": "In Go, why must I write back the result of append when adding a string to a value in a map[string][]string?",
+    "zh_note": "m[k] = append(m[k], s) 会把新的切片头写回键 k。长度已改变，扩容还可能换底层数组。",
+    "en_note": "m[k] = append(m[k], s) stores the new slice header at key k. Its length changed and growth can also replace the backing array."
+  },
+  {
+    "key": "G5",
+    "en": "In Go, a WaitGroup starts at zero. Why shouldn't the first Add run in a new goroutine while the caller immediately calls Wait?",
+    "zh_note": "等待时若计数仍为零，Wait 就会提前返回。先在启动协程前 Add(1)，再在任务结束时 Done()。",
+    "en_note": "Wait can return early if the count is still zero. Call Add(1) before launching the goroutine and Done() when the task finishes."
+  },
+  {
+    "key": "V1",
+    "en": "How can I undo the last unpushed ordinary Git commit while preserving both the index and the working tree?",
+    "zh_note": "有父提交时 git reset --soft HEAD~1 把当前分支移向父提交，暂存区和工作树保持原状。",
+    "en_note": "With a parent commit, git reset --soft HEAD~1 moves the current branch to that parent and leaves both the index and the working tree intact."
+  },
+  {
+    "key": "V2",
+    "en": "In a Git repository with commits, how do I unstage only a.txt and preserve local edits?",
+    "zh_note": "git restore --staged -- a.txt 只将 a.txt 的索引版本恢复为 HEAD 的内容，保留工作树编辑。",
+    "en_note": "git restore --staged -- a.txt restores only the index entry of a.txt from HEAD and preserves working tree edits."
+  },
+  {
+    "key": "V3",
+    "en": "In Git, what does git diff --cached compare and what does plain git diff compare?",
+    "zh_note": "有提交时，git diff --cached 比较 HEAD 与暂存区，git diff 比较暂存区与工作树。",
+    "en_note": "With an existing commit, git diff --cached compares HEAD to the index. Plain git diff compares the index to the working tree."
+  },
+  {
+    "key": "V4",
+    "en": "Does Git stash save untracked files by default and how can I include new files?",
+    "zh_note": "默认不保存未跟踪文件。git stash push -u 会包含未被忽略的未跟踪文件。",
+    "en_note": "Untracked files are omitted by default. git stash push -u includes untracked files that are not ignored."
+  },
+  {
+    "key": "V5",
+    "en": "The current Git branch has no upstream. How can I set it to track the existing origin/main directly without pushing?",
+    "zh_note": "git branch --set-upstream-to=origin/main 为当前分支设置上游。已存在对应的远程跟踪分支时无需推送。",
+    "en_note": "git branch --set-upstream-to=origin/main sets the current branch's upstream. No push is needed when the remote-tracking branch already exists."
+  },
+  {
+    "key": "L1",
+    "en": "Why can GNU grep -R foo *.php miss subdirectories and how do I search recursively only in PHP files?",
+    "zh_note": "未引用的 *.php 可能先由 shell 展开为当前目录的文件名，导致没有传目录。grep -R --include='*.php' foo . 把模式留给 grep 并指定目录。",
+    "en_note": "The shell can expand unquoted *.php into filenames in the current directory before grep runs, leaving no directory argument. grep -R --include='*.php' foo . passes the pattern to grep and supplies a directory."
+  },
+  {
+    "key": "L2",
+    "en": "How do I set the key range and mode in Linux sort to sort a whitespace-separated file numerically ascending on the second field only?",
+    "zh_note": "sort -k2,2n 指定起止都在第二列，按数值比较，默认升序。要求同值保留输入顺序时可加 -s。",
+    "en_note": "sort -k2,2n starts and ends the key at field two. It compares numbers in ascending order by default. Add -s to preserve input order on ties."
+  },
+  {
+    "key": "L3",
+    "en": "What does exec 2>&1 mean in a Bash script and how long does it apply?",
+    "zh_note": "2>&1 让文件描述符 2 指向当时描述符 1 的去向。无外部命令的 exec 改变当前 shell 后续的重定向，直到再次修改或退出。",
+    "en_note": "2>&1 duplicates the current destination of descriptor 1 onto descriptor 2. With no external command, exec changes redirection for the current shell until changed again or the shell exits."
+  },
+  {
+    "key": "L4",
+    "en": "In a Linux access log, the first field is an IP. How do I count requests for each IP with awk?",
+    "zh_note": "awk '{n[$1]++} END {for (ip in n) print ip, n[ip]}' access.log 逐行按首列累加，在最后遍历输出地址和次数。",
+    "en_note": "awk '{n[$1]++} END {for (ip in n) print ip, n[ip]}' access.log counts each line by the first field and prints addresses and totals at the end."
+  },
+  {
+    "key": "L5",
+    "en": "How can GNU du on Linux show totals only for the current directory and its immediate subdirectories, including hidden directories?",
+    "zh_note": "du --max-depth=1 . 从当前目录本身遍历，包含隐藏子目录。更深内容计入总量，但只展示当前目录和一级子目录。",
+    "en_note": "du --max-depth=1 . traverses the current directory itself including hidden subdirectories. Deeper contents contribute to totals, but only the current directory and its immediate subdirectories are shown."
+  },
+  {
+    "key": "S1",
+    "en": "In SQL, how can COUNT tell whether every value in a column of a nonempty table is NULL, and why not just count star?",
+    "zh_note": "COUNT(col) 略过 NULL，在非空表中结果为零表示该列全空。COUNT(*) 数所有行，包括该列为 NULL 的行。",
+    "en_note": "COUNT(col) skips NULL. Zero on a nonempty table means the column is entirely NULL. COUNT(*) counts every row, including those with NULL in that column."
+  },
+  {
+    "key": "S2",
+    "en": "Why does filtering on a right-table date in WHERE after a SQL LEFT JOIN lose rows from the left table and how should I fix it?",
+    "zh_note": "未匹配行的右侧列为 NULL，日期比较不为真，会被 WHERE 过滤。把右侧日期条件和连接键一起写进 ON 可保留未匹配的左行。",
+    "en_note": "An unmatched row has NULL right columns. A date comparison is not true and WHERE drops it. Put the right date condition in ON alongside the join keys to retain unmatched left rows."
+  },
+  {
+    "key": "S3",
+    "en": "How do I query duplicate ts values and their row counts in the SQL table events without changing any data?",
+    "zh_note": "只读查询 SELECT ts, COUNT(*) FROM events GROUP BY ts HAVING COUNT(*) > 1 按 ts 分组后筛选重复组。",
+    "en_note": "The read-only query SELECT ts, COUNT(*) FROM events GROUP BY ts HAVING COUNT(*) > 1 groups by ts and filters repeated groups."
+  },
+  {
+    "key": "S4",
+    "en": "How do I query the second highest distinct salary from Employee in SQL and return NULL if there is only one distinct salary?",
+    "zh_note": "SELECT MAX(salary) FROM Employee WHERE salary < (SELECT MAX(salary) FROM Employee) 先排除并列最高，再取最大值。没有符合条件的行也返回一行 NULL。",
+    "en_note": "SELECT MAX(salary) FROM Employee WHERE salary < (SELECT MAX(salary) FROM Employee) excludes ties at the top and takes the next maximum. Even with no qualifying rows it returns a single NULL row."
+  },
+  {
+    "key": "S5",
+    "en": "How do UNION and UNION ALL in SQL handle duplicate rows?",
+    "zh_note": "UNION 默认按整行去重。UNION ALL 直接合并并保留重复行。",
+    "en_note": "UNION removes duplicate whole rows by default. UNION ALL concatenates the results and retains duplicates."
+  },
+  {
+    "key": "D1",
+    "en": "A Docker container is running but exec cannot find bash. Why, and what alternatives can I try?",
+    "zh_note": "精简镜像可能没有 bash，甚至没有 shell。若存在 /bin/sh 可用 docker exec -it 容器名 /bin/sh，否则可考虑独立调试工具。",
+    "en_note": "A minimal image may have no bash or even no shell. If /bin/sh exists, try docker exec -it CONTAINER /bin/sh. Otherwise consider separate debugging tools."
+  },
+  {
+    "key": "D2",
+    "en": "Does EXPOSE in a Dockerfile automatically publish ports and how do I map a port to the host?",
+    "zh_note": "EXPOSE 只声明容器端口，不自动建立宿主机映射。启动时可用 docker run -p 主机端口:容器端口 镜像 发布。",
+    "en_note": "EXPOSE declares a container port without automatically mapping it on the host. Publish at launch with docker run -p HOST_PORT:CONTAINER_PORT IMAGE."
+  },
+  {
+    "key": "D3",
+    "en": "How do I copy /app/out.txt from Docker container box to the current directory on the host?",
+    "zh_note": "docker cp box:/app/out.txt . 以容器内路径为源，以宿主机当前目录为目标。",
+    "en_note": "docker cp box:/app/out.txt . uses the file inside the container as the source and the current host directory as the destination."
+  },
+  {
+    "key": "D4",
+    "en": "Why can't I pass an image ID from docker images directly to stop? How do I find a running container ID?",
+    "zh_note": "镜像是模板，容器才是运行实例。docker ps 列出正在运行的容器，CONTAINER ID 列可用来选择要停止的实例。",
+    "en_note": "An image is a template and a container is an instance. docker ps lists running containers. The CONTAINER ID column identifies the instance to stop."
+  },
+  {
+    "key": "D5",
+    "en": "How can I list just the local Docker image IDs with the team=dev label without changing anything?",
+    "zh_note": "docker image ls --filter 'label=team=dev' -q 按标签键值筛选本地镜像且只显示编号。",
+    "en_note": "docker image ls --filter 'label=team=dev' -q filters local images by label key and value and shows only their IDs."
+  }
+]

@@ -112,7 +112,7 @@ func TestChatExplanationDoesNotRequestPrograms(t *testing.T) {
 		}
 	}
 	for _, q := range []string{"写一个 HTTP 服务", "为什么要用 channel？", "能给我一句话总结一下吗？"} {
-		if strings.Contains(writingAdvice(q, c, false), "分步") {
+		if strings.Contains(writingAdvice(q, c), "分步") {
 			t.Fatal("非举例请求无需强加示例", q)
 		}
 	}

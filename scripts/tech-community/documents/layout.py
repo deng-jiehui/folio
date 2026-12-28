@@ -39,7 +39,7 @@ SHORT = {
         ("复测", ["新帖", "第五套差距", "连续操作", "验收边界"]),
     ],
 }
-VERSIONS = ["version"] * 4 + ["chat-version", "scale-version"]
+VERSIONS = ["version"] * 4 + ["rag-version", "scale-version"]
 PAIRS = {
     "showcase14/home-390": ("手机首页", "保存草稿后的预览"),
     "touch/320-before": ("调整前的注册页", "缩短间距后的注册页"),

@@ -1,5 +1,7 @@
 # 小年书 · 5 GiB 公开技术帖搜索实测
 
+> 本页保留首次导入、检索与压测数据。后续参见[API 问答实测](RAG.md)、[逐题复核](RAG_CASES.md)和[瓶颈定位](SEARCH_PERFORMANCE.md)。
+
 [第六册 · 完整研究过程](manuals/06-大规模搜索实测.md) · [交互报告](SCALE-REPORT.html) · [逐次 HTTP 记录](evidence/scale/) · [本机实验站](http://127.0.0.1:5186/search?q=git%20merge) · [采集与压测代码](../../scripts/scale/)
 
 2026-12-26 在本机完成。沿用小年书的 Go API、前端、MySQL、MinIO 和 Elasticsearch，使用独立的 `xnsscale01` 数据卷。原先 5173 演示站保留 11 篇样例。此次不连接生产库，不对外发布归档。
@@ -103,26 +105,14 @@
 
 ## 浏览器实测
 
-[关闭解答](evidence/scale/full-off-browser.json)与[本地模型开启](evidence/scale/full-chat-browser.json)使用同一组检索词。耗时从回车到真实帖子进入视口。最后一列只统计页面上出现了模型生成正文的次数，不评价内容对错，也不表示答案生成已包含在首帖时间内。
+关闭解答后，用桌面及手机模拟两种视口分别提交 32 个关键词和一次 Go 问题。时间从回车到真实帖子标题进入视口，单位为毫秒。
 
-| 视口宽度 | 社区解答 | 次数 | P50 | P95 | 最长 | `go语言有什么特点` | 有模型正文 |
-| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| 桌面 1440 | 关闭 | 33 | 62 | 89 | 228 | 75 | 0 |
-| 桌面 1440 | 本地 Qwen3 | 33 | 87 | 179 | 204 | 90 | 33 |
-| 手机模拟 390 | 关闭 | 33 | 60 | 79 | 82 | 65 | 0 |
-| 手机模拟 390 | 本地 Qwen3 | 33 | 125 | 173 | 237 | 135 | 33 |
+| 视口宽度 | 次数 | P50 | P95 | 最长 | `go语言有什么特点` |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 桌面 1440 | 33 | 62 | 89 | 228 | 75 |
+| 手机模拟 390 | 33 | 60 | 79 | 82 | 65 |
 
-以 500 毫秒为本次检查的参考线，四组首帖可见 P95 都低于它。结果以本机 Chrome 测量为限。搜索页可点击帖子查看原题、代码和回答，生成的解答可在页面上继续追问。
-
-[解答接口计时](evidence/scale/full-chat-http.json)取服务端请求日志，将两组 66 次搜索和 66 次解答按提交顺序与浏览器记录核对。完整解答流的服务端 P95 分别为 2.204 秒和 2.282 秒。单看 `go语言有什么特点`，桌面和手机模拟的首帖可见时间为 90 和 135 毫秒，对应解答接口耗时为 4.110 和 3.933 秒。这里计到服务端关闭流，浏览器渲染还有额外时间。本地使用 RTX 5060 上的 Qwen3-4B-Instruct-2507。66 次都显示了模型生成的正文，64 次附有至少一处引用，长回答展开后可能把帖子推到视口下方，可用收起按钮查看列表。
-
-[桌面 Go](evidence/scale/full-chat-go-1440.png) · [手机 Go](evidence/scale/full-chat-go-390.png) · [Git 搜索](evidence/scale/full-chat-search-1440.png) · [关闭解答](evidence/scale/full-off-search-1440.png)
-
-### 读库、搜索和多轮解答同时发生时
-
-独立加测期间，后台在做全量正文回读。将 `XNS_WEB` 指向 `http://127.0.0.1:5186`，用[多轮浏览器脚本](../../web/bench/conversation.mjs)分别在桌面和手机模拟提交 Go 首问，再追问 channel 示例和超时改写。[六次生成](evidence/scale/dialog-conversation.json)都成功并保留上下文。此问题没有引用社区原文。生成了带缓冲 channel 和 select 的[超时示例](evidence/scale/dialog-turn-2-1440.png)。这轮仅检查回复内容和结构，未执行生成的代码。
-
-同期发起的[20 并发常用词检索](evidence/scale/dialog-while-audit-keyword.json)有 3,200 次，P95 为 138.1 毫秒，每秒完成 256.1 次，失败和空结果均为零。对照[请求时间窗口](evidence/scale/dialog-window.json)，桌面三轮和手机首问与正式压测时段存在重合，手机后两次追问在并发测试结束后发生。这是一次混合运行样本，无法单独分解读库和模型的开销。
+[浏览器原始记录](evidence/scale/full-off-browser.json) · [桌面布局](evidence/scale/full-off-search-1440.png) · [API 问答计时](RAG.md#时延与其他回归)
 
 ## 占用与可重复性
 
@@ -146,7 +136,7 @@
 
 每批最多 250 篇。原文合并为私有对象，按整包 SHA-256 命名。数据库存放包名、偏移、长度和绑定帖子 ID 的正文摘要。详情接口复用原可见性与版本校验，并由服务端[按范围读取](../../internal/postpack/pack.go)。浏览器不获取整包地址。正常发帖仍使用原来的对象路径。
 
-历史导入复用[应用的索引文档构造逻辑](../../internal/search/indexer.go)，批量写入现有 `folio_posts_v3`，从 `folio_posts_read` 检索。逐项核对批量响应，不为每篇历史帖广播 Kafka 发布事件，也不预先计算整库向量。点点可在关键词候选上使用本地模型。基准测量的是应用公开搜索接口并包含数据库回查。
+历史导入复用[应用的索引文档构造逻辑](../../internal/search/indexer.go)，批量写入现有 `folio_posts_v3`，从 `folio_posts_read` 检索。逐项核对批量响应，不为每篇历史帖广播 Kafka 发布事件，也不预先计算整库向量。点点的生成实测另由授权 API 完成。基准测量的是应用公开搜索接口并包含数据库回查。
 
 导入进程持有数据库互斥锁。重跑会重读已校验分片，按批次指纹跳过已完成的数据，补齐未索引批次。重跑日志中已完成的前缀包含跳过的旧批次。若改变输入顺序、格式或内容，检查点会拒绝续写，请保留旧库并使用新的隔离项目。不要直接重建原站或实验库的数据卷。
 
@@ -172,8 +162,7 @@ $site = @{ Project = 'xnsscale01'; Offset = 20000; WebPort = 5186; Offline = $tr
 ./scripts/community.ps1 status @site
 # 重启电脑后需要恢复容器和应用时使用
 ./scripts/community.ps1 deps @site
-# 如果本机模型服务尚未启动，可去掉 -LocalModels，只启动搜索和原文摘录
-./scripts/community.ps1 start @site -LocalModels
+./scripts/community.ps1 start @site
 ./scripts/scale/run.ps1 check
 ```
 
@@ -199,7 +188,7 @@ $site = @{ Project = 'xnsscale02'; Offset = 21000; WebPort = 5187; Offline = $tr
 - `collect` 在 `tmp/scale-01/env` 建立专用 Python 环境。下载只访问输入清单对应的公开归档，失败时重跑可续传。上游文件若改变会停在摘要校验，避免将不同版本混在一起。测试期间曾遇到文件分发节点的 TLS 连接中断，未完成的候选不纳入清单。
 - `load` 默认以净正文 5 GiB 为目标。若要观察增长曲线，在新库首次全量导入前按顺序使用 `-Limit 10000`、`100000`、`300000`、`1000000` 和 `1500000`，每一步完成后执行 `measure`。最后不传 `-Limit` 继续至完整目标。不能用较小的上限回退已有库。
 - `measure` 每档默认 10 轮，`unique` 的短语在每档内只访问一次。`stress` 需要完整导入和前 20 份清洗文件。`sample` 通过实际应用 API 进行跨批次原题抽样。`audit` 耗时较长，逐包回读原文、回查索引并逐篇核对。`endurance` 使用全部 25 份清洗文件，发起 2 万次不同查询。建议按顺序运行，避免其他任务干扰计时。
-- 检查结果存入 `tmp/<项目名>/runs/<UTC 时间>`，每次使用新目录。交付的[原始测量](evidence/scale)保持不变。下列浏览器命令在同一个新站上分别关闭和开启模型，切换时只短暂停止该项目的 API。第二轮需要本地模型已启动。
+- 检查结果存入 `tmp/<项目名>/runs/<UTC 时间>`，每次使用新目录。交付的[原始测量](evidence/scale)保持不变。下列浏览器命令只测关闭生成时的列表，切换时只短暂停止该项目的 API。
 
 ```powershell
 $stats = Get-ChildItem "tmp/$($site.Project)/runs" -Directory |
@@ -212,8 +201,7 @@ $env:XNS_ANSWER_MODE = 'off'
 ./scripts/scale/run.ps1 browser -Project $site.Project -WebPort $site.WebPort -Workload $cases
 ./scripts/community.ps1 pause-api @site
 $env:XNS_ANSWER_MODE = $null
-./scripts/community.ps1 api @site -LocalModels
-./scripts/scale/run.ps1 browser -Project $site.Project -WebPort $site.WebPort -Workload $cases
+./scripts/community.ps1 api @site
 ```
 
 ### 复算现有报告和回归测试

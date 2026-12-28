@@ -32,11 +32,13 @@ var errBadCursor = errors.New("cursor must be a value returned by the previous p
 
 // Service 执行搜索，结果的展示复用 Feed。
 type Service struct {
-	es    *elasticsearch.Client
-	rdb   *redis.Client
-	feed  *feed.Service
-	posts *post.Service
-	pairs pairedQueries
+	es        *elasticsearch.Client
+	rdb       *redis.Client
+	feed      *feed.Service
+	posts     *post.Service
+	pairs     pairedQueries
+	fragments highlightCache
+	titles    titleCache
 }
 
 // NewService 创建搜索服务。
@@ -64,9 +66,13 @@ type Page struct {
 
 // searchResponse 是 ES 搜索响应中用到的部分。
 type searchResponse struct {
-	Hits struct {
+	ranking string
+	Hits    struct {
 		Hits []struct {
 			ID        string              `json:"_id"`
+			Index     string              `json:"_index"`
+			Sequence  *uint64             `json:"_seq_no"`
+			Term      uint64              `json:"_primary_term"`
 			Sort      []json.RawMessage   `json:"sort"`
 			Highlight map[string][]string `json:"highlight"`
 			Fields    struct {
@@ -83,7 +89,11 @@ func (s *Service) Search(ctx context.Context, viewerID uint64, q, tag, cursor st
 
 func (s *Service) searchPage(ctx context.Context, viewerID uint64, q, tag, cursor, requestID string) (Page, error) {
 	byTime := q == ""
-	after, err := decodeCursor(cursor, byTime, tag)
+	raw, signature, err := splitRanking(cursor, byTime)
+	if err != nil {
+		return Page{}, err
+	}
+	after, err := decodeCursor(raw, byTime, tag)
 	if err != nil {
 		return Page{}, err
 	}
@@ -93,7 +103,10 @@ func (s *Service) searchPage(ctx context.Context, viewerID uint64, q, tag, curso
 	} else {
 		query := latestQuery(tag)
 		if !byTime {
-			query = searchQuery(q, tag)
+			query, err = s.nextKeyword(ctx, q, tag, signature)
+			if err != nil {
+				return Page{}, err
+			}
 		}
 		if after != nil {
 			query["search_after"] = after
@@ -143,6 +156,12 @@ func (s *Service) searchPage(ctx context.Context, viewerID uint64, q, tag, curso
 	if hasMore {
 		last := hits[len(hits)-1]
 		page.NextCursor = encodeCursor(last.Sort[0], last.ID, byTime, tag)
+		if after == nil {
+			signature = resp.ranking
+		}
+		if signature != "" {
+			page.NextCursor = signature + "~" + page.NextCursor
+		}
 	}
 	return page, nil
 }
@@ -187,10 +206,11 @@ func searchQuery(q, tag string) map[string]any {
 	}
 
 	return map[string]any{
-		"size":            pageSize + 1,
-		"_source":         false,
-		"docvalue_fields": []string{"revision"},
-		"query":           map[string]any{"bool": boolQuery},
+		"size":             pageSize + 1,
+		"_source":          false,
+		"track_total_hits": false,
+		"docvalue_fields":  []string{"revision"},
+		"query":            map[string]any{"bool": boolQuery},
 		"sort": []any{
 			map[string]any{"_score": "desc"},
 			map[string]any{"post_id": "desc"},

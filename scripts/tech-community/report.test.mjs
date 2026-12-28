@@ -1,4 +1,5 @@
 import test from 'node:test'
+import {fixture} from './batch.fixture.mjs'
 import assert from 'node:assert/strict'
 import {rankStats,verifyCoverage,metrics} from './statistics.mjs'
 import {readFileSync} from 'node:fs'
@@ -23,8 +24,7 @@ test('汇总不能跳过丢题或使用重复题补足样本',()=>{
   verifyCoverage(questions,[{id:'b'},{id:'a'},{id:'c'}])
 })
 test('达标判定包含失败与缺失计时，禁止仅报告幸存样本',()=>{
-  const path='docs/tech-community/evidence/evaluation/t05-rerank-5-cold.json'
-  const sample=JSON.parse(readFileSync(path)).stats
+  const sample=fixture().report.batches.at(-1).stats
   assert.equal(metrics(sample,true).pass,true)
   assert.equal(metrics({...sample,errors:1},true).pass,false)
   assert.equal(metrics({...sample,first:{n:2,p95:1}},true).pass,false)
@@ -57,7 +57,11 @@ test('不同问法使用独立题集，不接受任意文件路径',async()=>{
 
 test('复核停用和超时的返回路径时拒绝遗失提示、额外请求和错误段落',async()=>{
   const {verifyFaults}=await import('./statistics.mjs')
-  const previous=JSON.parse(readFileSync('docs/tech-community/evidence/holdout/u01-failures/checks.json'))
+  const previous=[
+    {code:'ok',answerMode:'extract',timings:{fallback:'model_timeout',model_calls:1},visiblePosts:20,requests:1},
+    {code:'disabled',timings:{model_calls:0,searches:0},visiblePosts:20,requests:1,
+      pagination:{first:20,second:40,requestsForSecondPage:0}},
+  ]
   verifyFaults(previous,false)
   assert.throws(()=>verifyFaults(previous,true))
   const [timeout,off]=previous

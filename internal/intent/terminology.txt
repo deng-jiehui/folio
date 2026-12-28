@@ -1,0 +1,457 @@
+# 别名以 / 分隔。英文首项用于语义查询，后续项仅补充关键词检索。
+# 数据结构与语言
+编程语言 programming language|language
+编译器 compiler
+编译 compile|compiling|compilation
+运行时 runtime
+解释器 interpreter|shell
+命令解释器 shell|interpreter
+语法 syntax
+关键字/关键词 keyword|keywords
+变量 variable|variables
+全局变量 global variable
+常量 constant
+类型转换 type conversion|cast|casting
+类型 type|types
+空指针 null pointer|nil pointer
+指针 pointer|pointers
+引用 reference|references
+对象 object|objects
+实例 instance|instances
+类名 class name
+接口 interface|interfaces
+泛型 generics|generic
+继承 inheritance|inherit
+多态 polymorphism
+重载 overload|overloading
+重写 override|overwrite
+运算符 operator
+表达式 expression
+正则/正则表达式 regex|regular expression|regexp
+闭包 closure|closures
+函数 function|functions
+方法 method|methods
+参数 parameter|argument|parameters|arguments
+返回值 return value|return
+返回 return|returning
+调用 call|invoke|calling
+递归 recursive|recursively|recursion
+迭代 iterate|iteration|loop
+迭代器 iterator
+循环 loop|loops
+条件 condition|conditional
+异常 exception|exceptions
+报错/错误 error|exception|panic
+崩溃 crash|panic
+调试 debug|debugging
+断点 breakpoint|breakpoints
+内存 memory
+内存泄漏 memory leak
+内存分配 allocation|allocate
+垃圾回收 garbage collection|gc
+字符串 string|strings
+字符 character|characters
+字节 byte|bytes
+编码 encoding|encode
+解码 decode|decoding
+序列化 serialization|serialize
+反序列化 deserialize|deserialization
+整数/整型 integer|int|integers
+浮点/浮点数 float|double
+小数 decimal
+数字 number|numeric|numbers
+布尔/布尔值 boolean|bool
+日期 date|datetime
+时区 timezone|time zone
+时间戳 timestamp|timestamps
+时间 time|datetime
+格式 format|formatting
+数组 array|arrays
+矩阵 matrix
+二维 multidimensional|2d|nested
+一维 1d|flat
+列表推导式/列表推导 list comprehension
+列表 list|lists
+链表 linked list
+元组 tuple|tuples
+映射 map|maps|mapping
+字典 dictionary|dict|dictionaries
+键值对 key value|items|keys
+键名 key|keys
+哈希表 hash table|hashmap
+哈希/散列 hash|hashed
+集合 set|sets|collection
+切片 slice|slices
+下标/索引值 index|indices
+队列 queue|queues
+栈帧 stack frame
+堆栈 stack
+二叉树 binary tree
+元素 element|elements|items
+长度 length|len|size
+容量 capacity|cap
+大小 size|length
+初始化 initialize|initialization|create
+未初始化 uninitialized|nil|null
+构造函数 constructor
+嵌套 nested|nesting
+# 数据处理与算法
+算法 algorithm
+复杂度 complexity
+二分查找 binary search
+遍历 iterate|loop|traverse
+展平/扁平化/展开 flatten|expand|unpack
+去重/移除重复/删除重复 remove duplicates|unique|deduplicate|distinct
+重复/重复行 duplicate|duplicates|repeated
+唯一 unique|distinct
+不同 distinct|different
+保留/保持 preserve|keep|maintain
+首次/第一次 first|occurrence
+出现次数/频率/出现几次 occurrences|frequency|count
+顺序 order|ordered|ordering
+排序 sort|sorting|order
+升序 ascending|sort
+降序 descending|reverse
+逆序/倒序 reverse|descending
+追加 append|push|add
+插入 insert|inserting
+更新 update|updating
+合并 merge|combine|join
+拼接 concatenate|concat|join
+拆分/分割 split|separate
+截取 substring|extract|cut
+替换 replace|substitute
+删除/移除 remove|delete|deleting
+过滤/筛选 filter|filtering
+查找/寻找 find|lookup|search
+提取 extract|get
+正序 ascending
+统计/计数 count|counter|counting
+求和 sum|total
+计算 calculate|compute
+最大值 maximum|max|highest
+最小值 minimum|min|lowest
+第二高 second highest
+平均/平均值 average|mean|avg
+随机 random
+转换/转成 convert|conversion|transform
+指定 specify|specific
+匹配 match|matching
+对比/比较 compare|difference|comparison
+相同 same|equal
+包含 contains|include|including
+冲突 conflict|conflicts
+覆盖 overwrite|override
+复制/拷贝 copy|cp|clone
+深拷贝 deep copy|deepcopy
+写入/写回 write|assign|assignment
+读取 read|reading
+解析 parse|parsing
+输入 input|stdin
+输出 output|print
+写法 syntax|example
+# 并发与系统
+并发 concurrency|concurrent|goroutine
+并行 parallel|parallelism
+线程 thread|threads
+线程池 thread pool
+进程 process|processes
+子进程 child process|subprocess
+协程 goroutine|coroutine|goroutines
+通道/信道 channel|channels|chan
+生产者 producer|senders|sender
+消费者 consumer|receiver
+发送 send|sending
+接收 receive|receiving
+关闭 close|closed|closing
+打开 open|opening
+缓冲/缓冲区 buffer|buffered
+阻塞 block|blocking
+同步 synchronize|synchronization|sync
+异步 async|asynchronous
+互斥锁 mutex|lock
+死锁 deadlock
+竞态/竞争条件 race condition|race
+原子操作 atomic
+超时 timeout|deadline
+等待 wait|waiting
+计数器 counter|count
+任务/子任务 task|worker|tasks
+调度 scheduler|scheduling
+信号 signal|signals
+退出 exit|quit
+退出码/退出状态 exit code|exit status
+中断 interrupt
+取消任务 cancel|cancellation
+启动 start|launch|startup
+运行 running|run
+停止 stop|kill|terminate
+重启 restart|reboot
+后台 background|daemon
+# 版本管理
+版本 version|versions
+版本控制 version control|git
+仓库 repository|repo
+分支 branch|branches
+主分支 main|master|branch
+远程分支/远端分支 remote branch|remote
+远程/远端 remote|origin
+本地 local
+上游 upstream|tracking
+跟踪/追踪 track|tracking|tracked
+未跟踪/未追踪 untracked
+推送 push|pushed
+提交 commit|commits|committed
+暂存区/暂存 staging|staged|index|stage
+取消暂存 unstage|unstaging
+工作区/工作树 working directory|working tree|worktree
+改动/变更/修改 changes|modified|change
+撤销/撤回/回退/回滚 undo|revert|reset|rollback
+上次/最近一次/最后一次 last|latest|previous
+差异 diff|differences|difference
+补丁 patch
+拉取 pull|fetch
+克隆 clone
+暂存修改/临时存放/暂存更改 stash
+标签 tag|label|tags|labels
+历史 history|log
+还原/恢复 restore|recover|revert
+# 文件、命令行与运维
+命令行 command line|shell|terminal
+命令 command|commands
+脚本 script|bash|shell
+终端 terminal|console
+标准错误输出/标准错误 stderr|standard error
+标准输出 stdout|standard output
+标准输入 stdin|standard input
+重定向 redirect|redirection
+管道 pipe|pipeline
+文件名 filename|file name
+文件夹 folder|directory
+文件 file|files
+路径 path|paths
+目录 directory|directories|folder
+子目录/子文件夹 subdirectories|subdirectory|subfolders
+隐藏目录/隐藏文件 hidden|dotfiles
+当前目录 current directory|directory
+扩展名/后缀名 extension|extensions|suffix
+通配符 wildcard|glob|globbing
+权限 permission|permissions|access
+空格 space|spaces|whitespace
+空白 whitespace|blank
+分隔符 separator|delimiter
+分隔 separated|delimited|delimiter
+文本 text|file
+每行 line|lines|row
+首列/第一列 first column|first field
+第二列 second column|second field
+列数 columns|fields
+行数 rows|lines|count
+日志 log|logs
+磁盘 disk|drive
+空间 disk space|usage|size
+占用 usage|used
+压缩 compress|compression|zip
+解压 extract|unzip
+安装 install|installation
+卸载 uninstall
+软件包 package|packages
+依赖 dependency|dependencies
+环境变量 environment variable
+虚拟环境 virtual environment|virtualenv|venv
+虚拟机 virtual machine|vm
+容器 container|docker|containers
+镜像/映像 image|images|docker
+宿主机/主机 host|machine
+暴露 expose|exposed
+发布 publish|publishing|published
+交互式 interactive
+构建 build|building
+部署 deploy|deployment
+集群 cluster|kubernetes
+节点 node|nodes
+编号 id|identifier
+服务 service|server
+服务器 server|servers
+默认/默认值 default|defaults
+配置 configuration|config|settings
+# 数据库与检索
+数据库 database|sql|databases
+数据表/表格 table|tables
+字段 field|column|fields
+记录 record|row|records
+数据 data
+查询 query|select|sql
+子查询 subquery
+左连接/左联接/左外连接 left join|left outer join
+右连接/右联接 right join
+内连接/内联接 inner join
+外连接 outer join
+左表 left table|left
+右表 right table|right
+联接 join|joins
+分组 group by|grouping|group
+聚合 aggregate|aggregation
+空值/为空 null|empty|nil
+非空 not null|nonempty
+行号 row number
+数值 numeric|number|value
+工资/薪水/薪资 salary|salaries
+主键 primary key
+外键 foreign key
+事务 transaction|transactions
+索引 index|indexes|indices
+游标 cursor
+连接池 connection pool|pooling
+缓存 cache|caching
+分页 pagination|paging
+存储过程 stored procedure
+视图 view
+约束 constraint|constraints
+执行计划 execution plan|explain
+慢查询 slow query
+备份 backup
+全文搜索/全文检索 full text search
+搜索/检索 search|find
+相关性 relevance
+导入 import|load
+导出 export|dump
+# 网络、Web 与开发工具
+连接 connection|connect
+网络 network|networking
+请求 request|requests
+响应 response
+状态码 status code
+端口 port|ports
+监听 listen|listening
+地址 address|ip
+域名 domain|dns
+套接字 socket|sockets
+协议 protocol
+反向代理 reverse proxy|proxy
+代理 proxy
+证书 certificate|ssl
+跨域 cors|cross origin
+访问 access
+请求头 header|headers
+下载 download|downloading
+上传 upload|uploading
+网页 web page|html
+页面 page
+浏览器 browser
+表单 form
+样式 style|css
+布局 layout
+按钮 button
+事件 event|events
+消息 message|messages
+登录 login|sign in
+用户 user|users
+会话 session
+路由 route|routing
+重试 retry|retries
+包管理 package manager
+测试 test|testing
+测试用例 test case
+单元测试 unit test|testing
+集成测试 integration test
+性能 performance
+优化 optimize|optimization
+吞吐量 throughput
+延迟 latency|delay
+内核 kernel
+驱动 driver
+模型 model|models
+训练 training|train
+预测 predict|prediction
+分类 classification
+图片/图像 image|images
+视频 video
+音频 audio
+矩阵乘法 matrix multiplication
+特征 feature|features
+向量 vector|vectors
+相似度 similarity
+文本框 textbox|input
+图标 icon
+通知 notification
+
+# 算法、数据结构与图搜索
+二叉搜索树/二叉查找树 binary search tree|bst
+平衡树 balanced tree
+前序遍历 preorder traversal
+中序遍历 inorder traversal
+后序遍历 postorder traversal
+深度优先 depth first|dfs
+广度优先 breadth first|bfs
+左子树 left subtree|left child
+右子树 right subtree|right child
+压缩算法 compression
+散列表 hash table
+渐进式 incremental
+滑动窗口 sliding window
+固定长度 fixed size|fixed length
+连续子数组 contiguous subarray|subarray
+子数组 subarray|subarrays
+时间复杂度 time complexity
+空间复杂度 space complexity
+网格 grid|grids
+启发式/启发函数 heuristic|heuristics
+高估 overestimate
+路径规划 pathfinding|path planning
+有向图 directed graph
+最短路/最短路径 shortest path
+对角线 diagonal|diagonals
+单调栈 monotonic stack
+归并排序 merge sort
+快速排序 quicksort|quick sort
+# 数据库、缓存与网络
+分区 partition|partitions
+消息队列 message queue
+发布订阅 publish subscribe|pubsub
+分布式锁 distributed lock
+独立进程 separate processes
+归一化 normalization|normalized
+向量索引 vector index
+余弦相似度 cosine similarity
+点积 dot product
+稠密向量 dense vector
+混合检索 hybrid search
+重排 reranking|rerank
+提示词 prompt|prompts
+前缀 prefix
+前缀缓存 prefix caching|prefix cache
+缓存命中 cache hit|cache hits
+缓存失效 cache invalidation
+过期时间 expiration|expiry
+共享缓存 shared cache
+请求限流 rate limiting
+限流 rate limiting|throttling
+令牌桶 token bucket
+漏桶 leaky bucket
+持久化 persistence|persist
+并发控制 concurrency control
+流式 streaming|stream
+分块 chunk|chunks|chunking
+可写层 writable layer
+只读层 read only layer
+用户命名空间 user namespace
+命名空间 namespace|namespaces
+长连接 persistent connection
+浏览器标签页 browser tabs|tabs
+标签页 tabs|tab
+同步刷新 synchronous update
+渲染 render|rendering
+基准测试 benchmark
+覆盖索引 covering index
+聚簇索引 clustered index
+二级索引 secondary index
+嵌套循环 nested loop
+列式 columnar
+行组 row group|row groups
+跳过 skip|skipping
+跳转 redirect
+动态内容 dynamic content
+文件监听 file watcher|file watching
+批量处理 batch processing
+事件循环 event loop

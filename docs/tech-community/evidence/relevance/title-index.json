@@ -1,0 +1,27 @@
+{
+  "buckets": 2048,
+  "build": {
+    "config": {
+      "batch": 64,
+      "block": 4096,
+      "schema": "e5-small-int8-64-titles-v1",
+      "snapshot": "8054bbf11bbb4ecb546ecfa97945511c72c2cca46e3f07a3d4249b02d93eafb9",
+      "threads": 7
+    },
+    "done": true,
+    "offset": 294952967,
+    "rows": 2086416,
+    "seconds": 3186.595951800002
+  },
+  "bytes": 1182758719,
+  "count": 2086416,
+  "dim": 384,
+  "engine": "faiss-cpu-1.13.2",
+  "index_sha": "a91bd27e835ca9db7483b0ba7b447761a3769fcef818bd61225bb5e22efc9b03",
+  "keys_sha": "21559c971be988f61e96824c1823f1dc63ae59721ec8b7923a26f221f39bb575",
+  "model": "dd476dd0c2514e9b9be83aeb3853fac0763e0bdf4a71645407587d77c48a2d88",
+  "offsets_sha": "d608081edc7059a5dfd829df42e2ce83e2ea0821b698c724630e95cada43c0ac",
+  "probes": 96,
+  "schema": "e5-small-int8-64-titles-v1",
+  "seconds": 44.75738129997626
+}

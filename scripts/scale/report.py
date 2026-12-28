@@ -175,12 +175,7 @@ def collect(folder):
         raise ValueError("分批采样记录不完整")
     labels = [r["q"] for r in read(folder, "full-keyword")["queries"]]
     labels.append("go语言有什么特点")
-    browser = {}
-    for mode in ("off", "chat"):
-        b = read(folder, f"full-{mode}-browser")
-        browser[mode] = [visible(b, w, labels) for w in (1440, 390)]
-    logs = read(folder, "full-chat-http")
-    browser["answer"] = [answer_time(logs, w, labels) for w in (1440, 390)]
+    browser = {"off": [visible(read(folder, "full-off-browser"), w, labels) for w in (1440, 390)]}
     writing = []
     for key in "abc":
         tag = "writing-" + key

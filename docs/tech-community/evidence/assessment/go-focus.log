@@ -1,0 +1,106 @@
+=== RUN   TestWarmPageTracksRefreshAndVisibility
+--- PASS: TestWarmPageTracksRefreshAndVisibility (0.47s)
+=== RUN   TestRepeatKeywordRevalidatesEveryTimeAndIsolatesTags
+--- PASS: TestRepeatKeywordRevalidatesEveryTimeAndIsolatesTags (0.01s)
+=== RUN   TestStaleHighlightsAlwaysRecomputed
+=== RUN   TestStaleHighlightsAlwaysRecomputed/改内容
+=== RUN   TestStaleHighlightsAlwaysRecomputed/换主分片
+=== RUN   TestStaleHighlightsAlwaysRecomputed/切索引
+=== RUN   TestStaleHighlightsAlwaysRecomputed/换帖子
+=== RUN   TestStaleHighlightsAlwaysRecomputed/修订
+=== RUN   TestStaleHighlightsAlwaysRecomputed/缺版本
+=== RUN   TestStaleHighlightsAlwaysRecomputed/无修订
+=== RUN   TestStaleHighlightsAlwaysRecomputed/换分数
+=== RUN   TestStaleHighlightsAlwaysRecomputed/删除
+--- PASS: TestStaleHighlightsAlwaysRecomputed (0.03s)
+    --- PASS: TestStaleHighlightsAlwaysRecomputed/改内容 (0.00s)
+    --- PASS: TestStaleHighlightsAlwaysRecomputed/换主分片 (0.00s)
+    --- PASS: TestStaleHighlightsAlwaysRecomputed/切索引 (0.00s)
+    --- PASS: TestStaleHighlightsAlwaysRecomputed/换帖子 (0.00s)
+    --- PASS: TestStaleHighlightsAlwaysRecomputed/修订 (0.00s)
+    --- PASS: TestStaleHighlightsAlwaysRecomputed/缺版本 (0.00s)
+    --- PASS: TestStaleHighlightsAlwaysRecomputed/无修订 (0.00s)
+    --- PASS: TestStaleHighlightsAlwaysRecomputed/换分数 (0.00s)
+    --- PASS: TestStaleHighlightsAlwaysRecomputed/删除 (0.00s)
+=== RUN   TestProbeFailureNeverReturnsEarlierContent
+--- PASS: TestProbeFailureNeverReturnsEarlierContent (0.00s)
+=== RUN   TestNoReuseOfUnverifiableOrOversizedPages
+--- PASS: TestNoReuseOfUnverifiableOrOversizedPages (0.01s)
+=== RUN   TestHighlightCacheExpiryAndCapacity
+--- PASS: TestHighlightCacheExpiryAndCapacity (0.08s)
+=== RUN   TestConcurrentHighlightReuse
+--- PASS: TestConcurrentHighlightReuse (0.02s)
+=== RUN   TestWarmPageTracksRefreshAndVisibility
+--- PASS: TestWarmPageTracksRefreshAndVisibility (0.47s)
+=== RUN   TestRepeatKeywordRevalidatesEveryTimeAndIsolatesTags
+--- PASS: TestRepeatKeywordRevalidatesEveryTimeAndIsolatesTags (0.01s)
+=== RUN   TestStaleHighlightsAlwaysRecomputed
+=== RUN   TestStaleHighlightsAlwaysRecomputed/改内容
+=== RUN   TestStaleHighlightsAlwaysRecomputed/换主分片
+=== RUN   TestStaleHighlightsAlwaysRecomputed/切索引
+=== RUN   TestStaleHighlightsAlwaysRecomputed/换帖子
+=== RUN   TestStaleHighlightsAlwaysRecomputed/修订
+=== RUN   TestStaleHighlightsAlwaysRecomputed/缺版本
+=== RUN   TestStaleHighlightsAlwaysRecomputed/无修订
+=== RUN   TestStaleHighlightsAlwaysRecomputed/换分数
+=== RUN   TestStaleHighlightsAlwaysRecomputed/删除
+--- PASS: TestStaleHighlightsAlwaysRecomputed (0.03s)
+    --- PASS: TestStaleHighlightsAlwaysRecomputed/改内容 (0.00s)
+    --- PASS: TestStaleHighlightsAlwaysRecomputed/换主分片 (0.00s)
+    --- PASS: TestStaleHighlightsAlwaysRecomputed/切索引 (0.00s)
+    --- PASS: TestStaleHighlightsAlwaysRecomputed/换帖子 (0.00s)
+    --- PASS: TestStaleHighlightsAlwaysRecomputed/修订 (0.00s)
+    --- PASS: TestStaleHighlightsAlwaysRecomputed/缺版本 (0.00s)
+    --- PASS: TestStaleHighlightsAlwaysRecomputed/无修订 (0.00s)
+    --- PASS: TestStaleHighlightsAlwaysRecomputed/换分数 (0.00s)
+    --- PASS: TestStaleHighlightsAlwaysRecomputed/删除 (0.00s)
+=== RUN   TestProbeFailureNeverReturnsEarlierContent
+--- PASS: TestProbeFailureNeverReturnsEarlierContent (0.00s)
+=== RUN   TestNoReuseOfUnverifiableOrOversizedPages
+--- PASS: TestNoReuseOfUnverifiableOrOversizedPages (0.02s)
+=== RUN   TestHighlightCacheExpiryAndCapacity
+--- PASS: TestHighlightCacheExpiryAndCapacity (0.10s)
+=== RUN   TestConcurrentHighlightReuse
+--- PASS: TestConcurrentHighlightReuse (0.02s)
+=== RUN   TestWarmPageTracksRefreshAndVisibility
+--- PASS: TestWarmPageTracksRefreshAndVisibility (0.43s)
+=== RUN   TestRepeatKeywordRevalidatesEveryTimeAndIsolatesTags
+--- PASS: TestRepeatKeywordRevalidatesEveryTimeAndIsolatesTags (0.01s)
+=== RUN   TestStaleHighlightsAlwaysRecomputed
+=== RUN   TestStaleHighlightsAlwaysRecomputed/改内容
+=== RUN   TestStaleHighlightsAlwaysRecomputed/换主分片
+=== RUN   TestStaleHighlightsAlwaysRecomputed/切索引
+=== RUN   TestStaleHighlightsAlwaysRecomputed/换帖子
+=== RUN   TestStaleHighlightsAlwaysRecomputed/修订
+=== RUN   TestStaleHighlightsAlwaysRecomputed/缺版本
+=== RUN   TestStaleHighlightsAlwaysRecomputed/无修订
+=== RUN   TestStaleHighlightsAlwaysRecomputed/换分数
+=== RUN   TestStaleHighlightsAlwaysRecomputed/删除
+--- PASS: TestStaleHighlightsAlwaysRecomputed (0.03s)
+    --- PASS: TestStaleHighlightsAlwaysRecomputed/改内容 (0.00s)
+    --- PASS: TestStaleHighlightsAlwaysRecomputed/换主分片 (0.00s)
+    --- PASS: TestStaleHighlightsAlwaysRecomputed/切索引 (0.00s)
+    --- PASS: TestStaleHighlightsAlwaysRecomputed/换帖子 (0.00s)
+    --- PASS: TestStaleHighlightsAlwaysRecomputed/修订 (0.00s)
+    --- PASS: TestStaleHighlightsAlwaysRecomputed/缺版本 (0.00s)
+    --- PASS: TestStaleHighlightsAlwaysRecomputed/无修订 (0.00s)
+    --- PASS: TestStaleHighlightsAlwaysRecomputed/换分数 (0.00s)
+    --- PASS: TestStaleHighlightsAlwaysRecomputed/删除 (0.00s)
+=== RUN   TestProbeFailureNeverReturnsEarlierContent
+--- PASS: TestProbeFailureNeverReturnsEarlierContent (0.00s)
+=== RUN   TestNoReuseOfUnverifiableOrOversizedPages
+--- PASS: TestNoReuseOfUnverifiableOrOversizedPages (0.01s)
+=== RUN   TestHighlightCacheExpiryAndCapacity
+--- PASS: TestHighlightCacheExpiryAndCapacity (0.08s)
+=== RUN   TestConcurrentHighlightReuse
+--- PASS: TestConcurrentHighlightReuse (0.02s)
+PASS
+ok  	folio/internal/search	3.134s
+=== RUN   TestElasticTransportDoesNotChangeGlobalDefaults
+--- PASS: TestElasticTransportDoesNotChangeGlobalDefaults (0.00s)
+=== RUN   TestElasticTransportDoesNotChangeGlobalDefaults
+--- PASS: TestElasticTransportDoesNotChangeGlobalDefaults (0.00s)
+=== RUN   TestElasticTransportDoesNotChangeGlobalDefaults
+--- PASS: TestElasticTransportDoesNotChangeGlobalDefaults (0.00s)
+PASS
+ok  	folio/internal/infra	1.260s

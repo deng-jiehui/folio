@@ -42,7 +42,11 @@ try {
             if((docker port $container $inside) -ne "127.0.0.1:$outside"){throw "地址不属于隔离库 $svc"}
         }
         $null=Invoke-RestMethod -NoProxy -TimeoutSec 4 "$env:XNS_API/healthz"
-        $null=Invoke-RestMethod -NoProxy -TimeoutSec 4 'http://127.0.0.1:18450/health'
+        if ($Action -in 'run','browser','faults') {
+            if (!$env:XNS_API_KEY -or $env:XNS_AUTHORIZED_ORIGIN -notmatch '^https://[a-z0-9.-]+(:[0-9]+)?$' -or $env:XNS_ANSWER_URL -ne "$($env:XNS_AUTHORIZED_ORIGIN)/v1/chat/completions") {
+                throw '实验需要配置获授权的远端生成 API'
+            }
+        }
         $null=Invoke-RestMethod -NoProxy -TimeoutSec 4 'http://127.0.0.1:18451/health'
     }
     if ($Action -in 'run','seed'){

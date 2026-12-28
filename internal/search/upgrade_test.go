@@ -138,3 +138,55 @@ func TestRetrievalRejectsStaleBatchAndTagMismatch(t *testing.T) {
 		t.Fatal("必须同时匹配来源、修订和标签")
 	}
 }
+
+func TestConcurrentListJoinsOnlyWhileInFlight(t *testing.T) {
+	entered := make(chan struct{})
+	release := make(chan struct{})
+	var calls atomic.Int32
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if calls.Add(1) == 1 {
+			close(entered)
+			select {
+			case <-release:
+			case <-time.After(3 * time.Second):
+			}
+		}
+		w.Header().Set("X-Elastic-Product", "Elasticsearch")
+		w.Header().Set("Content-Type", "application/json")
+		_, _ = w.Write([]byte(`{"hits":{"hits":[]}}`))
+	}))
+	defer server.Close()
+	es, _ := elasticsearch.NewClient(elasticsearch.Config{Addresses: []string{server.URL}})
+	s := NewService(es, nil, nil, nil)
+	result := make(chan bool, 2)
+	query := func() {
+		_, shared, err := s.keyword(t.Context(), "keyword", "tag", "")
+		if err != nil {
+			t.Error(err)
+		}
+		result <- shared
+	}
+	go query()
+	<-entered
+	go query()
+	deadline := time.Now().Add(time.Second)
+	for time.Now().Before(deadline) {
+		s.pairs.mu.Lock()
+		task := s.pairs.active[pairKey{"", "keyword", "tag"}]
+		joined := task != nil && task.waiters == 2
+		s.pairs.mu.Unlock()
+		if joined || calls.Load() > 1 {
+			break
+		}
+		time.Sleep(time.Millisecond)
+	}
+	close(release)
+	first, next := <-result, <-result
+	if first == next || calls.Load() != 1 {
+		t.Fatal("同一首屏并发未合并")
+	}
+	query()
+	if <-result || calls.Load() != 2 {
+		t.Fatal("新的 HTTP 请求没有重新查询")
+	}
+}

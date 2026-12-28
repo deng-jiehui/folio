@@ -1,0 +1,1679 @@
+{
+  "tests": {
+    "pass": 291,
+    "skip": 0,
+    "fail": 0
+  },
+  "subtests": {
+    "pass": 123,
+    "skip": 0,
+    "fail": 0
+  },
+  "blank": 8,
+  "packages": [
+    {
+      "name": "folio/cmd/api",
+      "status": "skip",
+      "seconds": 0,
+      "tests": []
+    },
+    {
+      "name": "folio/cmd/dlq",
+      "status": "skip",
+      "seconds": 0,
+      "tests": []
+    },
+    {
+      "name": "folio/cmd/seed-notes",
+      "status": "skip",
+      "seconds": 0,
+      "tests": []
+    },
+    {
+      "name": "folio/cmd/worker",
+      "status": "skip",
+      "seconds": 0,
+      "tests": []
+    },
+    {
+      "name": "folio/internal/answer",
+      "status": "pass",
+      "seconds": 4.945,
+      "tests": [
+        {
+          "name": "TestUseVerifiedAnswersFromArchive",
+          "status": "pass",
+          "seconds": 0.02
+        },
+        {
+          "name": "TestArchiveWithdrawalDoesNotClaimAnUnshownCitation",
+          "status": "pass",
+          "seconds": 0.01
+        },
+        {
+          "name": "TestArchiveCannotSupplyMachineState",
+          "status": "pass",
+          "seconds": 0
+        },
+        {
+          "name": "TestArchiveSkipsIncompleteOrUnsafeBlocks",
+          "status": "pass",
+          "seconds": 0.01
+        },
+        {
+          "name": "TestArchiveRequiresRequestedTool",
+          "status": "pass",
+          "seconds": 0.02
+        },
+        {
+          "name": "TestSelfContainedDataIgnoresExternalInstances",
+          "status": "pass",
+          "seconds": 0.01
+        },
+        {
+          "name": "TestStrongTitleCannotLiftWeakPassage",
+          "status": "pass",
+          "seconds": 0.01
+        },
+        {
+          "name": "TestSkipRedactedArchiveExamples",
+          "status": "pass",
+          "seconds": 0
+        },
+        {
+          "name": "TestTwoActionClaimsUseIndependentAnchors",
+          "status": "pass",
+          "seconds": 0
+        },
+        {
+          "name": "TestDualReferenceMustNotMixSources",
+          "status": "pass",
+          "seconds": 0.02
+        },
+        {
+          "name": "TestAttributePairsToSettingNotAnUnrelatedNote",
+          "status": "pass",
+          "seconds": 0
+        },
+        {
+          "name": "TestMeasurementNeedsTheRightDirectionAndObjects",
+          "status": "pass",
+          "seconds": 0.01
+        },
+        {
+          "name": "TestStepMustBeAffirmativeAndSpecific",
+          "status": "pass",
+          "seconds": 0
+        },
+        {
+          "name": "TestArticleSourcesRemainSeparateAcrossFollowup",
+          "status": "pass",
+          "seconds": 0.03
+        },
+        {
+          "name": "TestAttributionMustMatchTheActualOperation",
+          "status": "pass",
+          "seconds": 0.01
+        },
+        {
+          "name": "TestCiteOnlyCompatibleExamples",
+          "status": "pass",
+          "seconds": 0.01
+        },
+        {
+          "name": "TestKeepOnlySupportingSentenceWithinBundle",
+          "status": "pass",
+          "seconds": 0
+        },
+        {
+          "name": "TestNeverLoseBothHalvesOfSupportedComparison",
+          "status": "pass",
+          "seconds": 0
+        },
+        {
+          "name": "TestBlogUsesVerifiedParagraphsOnly",
+          "status": "pass",
+          "seconds": 0.03
+        },
+        {
+          "name": "TestTableCannotBorrowResultFromAnotherMetric",
+          "status": "pass",
+          "seconds": 0
+        },
+        {
+          "name": "TestNamedConfigOutranksGenericArticleSample",
+          "status": "pass",
+          "seconds": 0
+        },
+        {
+          "name": "TestHeadingLabelsAndEntitiesContributeDistinctInformation",
+          "status": "pass",
+          "seconds": 0
+        },
+        {
+          "name": "TestMatchedPositionsMaySupportBriefDataRows",
+          "status": "pass",
+          "seconds": 0.01
+        },
+        {
+          "name": "TestBlogCannotReplaceLocalMeasurements",
+          "status": "pass",
+          "seconds": 0
+        },
+        {
+          "name": "TestReportRequiresARecord",
+          "status": "pass",
+          "seconds": 0
+        },
+        {
+          "name": "TestProceduresAndPublishedFiguresDifferFromLocalFacts",
+          "status": "pass",
+          "seconds": 0
+        },
+        {
+          "name": "TestArticleFigureNeedsMatchingRow",
+          "status": "pass",
+          "seconds": 0
+        },
+        {
+          "name": "TestBlogCitationRequiresMoreThanQuestionTerms",
+          "status": "pass",
+          "seconds": 0
+        },
+        {
+          "name": "TestArticleTableCitationMustAgreeOnFigures",
+          "status": "pass",
+          "seconds": 0
+        },
+        {
+          "name": "TestArticleTableFollowsSpecifiedCondition",
+          "status": "pass",
+          "seconds": 0
+        },
+        {
+          "name": "TestArticleFiltersRedundantIntro",
+          "status": "pass",
+          "seconds": 0
+        },
+        {
+          "name": "TestChatBodyAndVerification",
+          "status": "pass",
+          "seconds": 0.03
+        },
+        {
+          "name": "TestBodyLossDoesNotInvalidatePrimary",
+          "status": "pass",
+          "seconds": 0.01
+        },
+        {
+          "name": "TestIndependentBodyRetrievalOverlapsKeyword",
+          "status": "pass",
+          "seconds": 0.01
+        },
+        {
+          "name": "TestChatTechnicalOverview",
+          "status": "pass",
+          "seconds": 0.01
+        },
+        {
+          "name": "TestChatGeneralKnowledgeBoundaries",
+          "status": "pass",
+          "seconds": 0.02
+        },
+        {
+          "name": "TestChatUseOnlySuppliedValues",
+          "status": "pass",
+          "seconds": 0.03
+        },
+        {
+          "name": "TestChatExplanationDoesNotRequestPrograms",
+          "status": "pass",
+          "seconds": 0
+        },
+        {
+          "name": "TestChatWritingAdviceRespectsScope",
+          "status": "pass",
+          "seconds": 0
+        },
+        {
+          "name": "TestChatCanExplainPreviousCitation",
+          "status": "pass",
+          "seconds": 0.01
+        },
+        {
+          "name": "TestChatKeepsWholeRecentProgram",
+          "status": "pass",
+          "seconds": 0.01
+        },
+        {
+          "name": "TestChatChecksHistoryBeforeEmptyEvidence",
+          "status": "pass",
+          "seconds": 0.01
+        },
+        {
+          "name": "TestChatLongHistoryAndOldToken",
+          "status": "pass",
+          "seconds": 0.09
+        },
+        {
+          "name": "TestChatFilteredMarkdown",
+          "status": "pass",
+          "seconds": 0
+        },
+        {
+          "name": "TestChatBoundedOutputAndTimeout",
+          "status": "pass",
+          "seconds": 0.26
+        },
+        {
+          "name": "TestChatFileRulesAndInjection",
+          "status": "pass",
+          "seconds": 0.01
+        },
+        {
+          "name": "TestChatReferencedExampleDoesNotChangeTask",
+          "status": "pass",
+          "seconds": 0.01
+        },
+        {
+          "name": "TestChatRejectsPartialOrCorruptModelStream",
+          "status": "pass",
+          "seconds": 0
+        },
+        {
+          "name": "TestChatGeneralAndFollowUps",
+          "status": "pass",
+          "seconds": 0.02
+        },
+        {
+          "name": "TestChatProtectsCurrentAndPriorSources",
+          "status": "pass",
+          "seconds": 0.03
+        },
+        {
+          "name": "TestChatMissingEvidenceAndFailures",
+          "status": "pass",
+          "seconds": 0.02
+        },
+        {
+          "name": "TestChatFiltersFakeLinksAndSensitiveText",
+          "status": "pass",
+          "seconds": 0.01
+        },
+        {
+          "name": "TestChatStreamsBeforeCompletionAndCancels",
+          "status": "pass",
+          "seconds": 0
+        },
+        {
+          "name": "TestExtractiveCitationsAreLiteralCurrentAndDistinct",
+          "status": "pass",
+          "seconds": 0
+        },
+        {
+          "name": "TestEvidenceFailureCannotBeTurnedIntoAdvice",
+          "status": "pass",
+          "seconds": 0.03
+        },
+        {
+          "name": "TestAllSourcesRecheckedBetweenEventsAndOnFollowUp",
+          "status": "pass",
+          "seconds": 0.02
+        },
+        {
+          "name": "TestModelReceivesOnlyValidRedactedEvidence",
+          "status": "pass",
+          "seconds": 0.09
+        },
+        {
+          "name": "TestTokensVersionAndDanger",
+          "status": "pass",
+          "seconds": 0
+        },
+        {
+          "name": "TestFirstVisibleSentence",
+          "status": "pass",
+          "seconds": 0
+        },
+        {
+          "name": "TestFirstVisibleSentencePreservesFencesAndSecrets",
+          "status": "pass",
+          "seconds": 0
+        },
+        {
+          "name": "TestHTTPStream",
+          "status": "pass",
+          "seconds": 0.01
+        },
+        {
+          "name": "TestTimeoutDisconnectAndUnrelatedFollowUp",
+          "status": "pass",
+          "seconds": 0.03
+        },
+        {
+          "name": "TestModelBoundaries",
+          "status": "pass",
+          "seconds": 0.01
+        },
+        {
+          "name": "TestBundleChoosesComplementaryVerifiedExamples",
+          "status": "pass",
+          "seconds": 0
+        },
+        {
+          "name": "TestUnshownSourceStillControlsContinuation",
+          "status": "pass",
+          "seconds": 0.02
+        },
+        {
+          "name": "TestContextIdentityAccountsForUnshownQuotes",
+          "status": "pass",
+          "seconds": 0
+        },
+        {
+          "name": "TestUsefulCommandMaySupplementNearbyExplanation",
+          "status": "pass",
+          "seconds": 0
+        },
+        {
+          "name": "TestNotEveryCandidateDeservesAttribution",
+          "status": "pass",
+          "seconds": 0
+        },
+        {
+          "name": "TestAllowDistinctEvidenceInOnePost",
+          "status": "pass",
+          "seconds": 0
+        },
+        {
+          "name": "TestUserProvidedDataAndGeneralMethods",
+          "status": "pass",
+          "seconds": 0
+        },
+        {
+          "name": "TestShortAnswersExplainScopeAndChangesWithoutDictatingValues",
+          "status": "pass",
+          "seconds": 0
+        },
+        {
+          "name": "TestAnswerArrayAfterEmphasisAndTentativeVerb",
+          "status": "pass",
+          "seconds": 0
+        },
+        {
+          "name": "TestDataQuestionsDoNotRequestChecklists",
+          "status": "pass",
+          "seconds": 0
+        },
+        {
+          "name": "TestStandaloneFunctionRespectsInputContract",
+          "status": "pass",
+          "seconds": 0
+        },
+        {
+          "name": "TestDoNotAskForInventedPreconditions",
+          "status": "pass",
+          "seconds": 0
+        },
+        {
+          "name": "TestCommandEditsDoNotTurnIntoProgramRequests",
+          "status": "pass",
+          "seconds": 0
+        },
+        {
+          "name": "TestSequenceProvidedWithoutArrayDelimiters",
+          "status": "pass",
+          "seconds": 0.02
+        },
+        {
+          "name": "TestServiceInstanceIsNotAnExampleRequest",
+          "status": "pass",
+          "seconds": 0.01
+        },
+        {
+          "name": "TestFocusedGuidanceIsLimitedToShortTechnicalTasks",
+          "status": "pass",
+          "seconds": 0.01
+        },
+        {
+          "name": "TestNumericOperandsAreNotCitations",
+          "status": "pass",
+          "seconds": 0
+        },
+        {
+          "name": "TestSpecificInputHasPriorityOverExternalExamples",
+          "status": "pass",
+          "seconds": 0
+        },
+        {
+          "name": "TestProgramFormatNotMixedWithFactAdvice",
+          "status": "pass",
+          "seconds": 0
+        },
+        {
+          "name": "TestExplicitCodeFormatUnmodified",
+          "status": "pass",
+          "seconds": 0
+        },
+        {
+          "name": "TestArrayAsComputedValue",
+          "status": "pass",
+          "seconds": 0
+        },
+        {
+          "name": "TestArrayValuesSurviveWithoutFabricatingSources",
+          "status": "pass",
+          "seconds": 0.02
+        },
+        {
+          "name": "TestExplicitDataComesBeforeAssumptions",
+          "status": "pass",
+          "seconds": 0
+        },
+        {
+          "name": "TestHiddenBudgetAndInputRanges",
+          "status": "pass",
+          "seconds": 0
+        },
+        {
+          "name": "TestAnswerCanStandOnItsOwn",
+          "status": "pass",
+          "seconds": 0
+        },
+        {
+          "name": "TestCompactTechnicalAnswer",
+          "status": "pass",
+          "seconds": 0.01
+        },
+        {
+          "name": "TestRelatedEvidenceNeedsIndependentSupport",
+          "status": "pass",
+          "seconds": 0.11
+        },
+        {
+          "name": "TestFlagsAcrossHeadingsAndLiteralAddresses",
+          "status": "pass",
+          "seconds": 0
+        },
+        {
+          "name": "TestSecondIntentMayShareAllTerms",
+          "status": "pass",
+          "seconds": 0
+        },
+        {
+          "name": "TestLateRankingFallsBackToOriginalPage",
+          "status": "pass",
+          "seconds": 0
+        },
+        {
+          "name": "TestLocalAccountingIsConservative",
+          "status": "pass",
+          "seconds": 0
+        },
+        {
+          "name": "TestOneQuestionAndMissingConditions",
+          "status": "pass",
+          "seconds": 0
+        },
+        {
+          "name": "TestIncidentIDRequiresObservedValue",
+          "status": "pass",
+          "seconds": 0
+        },
+        {
+          "name": "TestArchivePassagesRespectSentencesAndFences",
+          "status": "pass",
+          "seconds": 0.01
+        },
+        {
+          "name": "TestDiscardAttributionsAndUnsafeArchiveCommands",
+          "status": "pass",
+          "seconds": 0
+        },
+        {
+          "name": "TestRequestedFlagsOrOperatorsCannotBeReplaced",
+          "status": "pass",
+          "seconds": 0.01
+        },
+        {
+          "name": "TestArchiveDiversityAndBoundedInput",
+          "status": "pass",
+          "seconds": 0.34
+        },
+        {
+          "name": "TestStrongAnswerCanOutweighGenericTitle",
+          "status": "pass",
+          "seconds": 0.01
+        },
+        {
+          "name": "TestArchiveAvoidsCounterexamplesAndOutput",
+          "status": "pass",
+          "seconds": 0.01
+        },
+        {
+          "name": "TestArchiveRejectsOtherStacksAndUntrustedParts",
+          "status": "pass",
+          "seconds": 0
+        },
+        {
+          "name": "TestExplanationsCanCompleteEachOther",
+          "status": "pass",
+          "seconds": 0
+        },
+        {
+          "name": "TestDirectionAndParameterConflicts",
+          "status": "pass",
+          "seconds": 0
+        },
+        {
+          "name": "TestWithdrawWithBothStoresDelayed",
+          "status": "pass",
+          "seconds": 2.08
+        },
+        {
+          "name": "TestBudgetRateAndConcurrency",
+          "status": "pass",
+          "seconds": 0.03
+        },
+        {
+          "name": "TestAccountingOnDedicatedRedisKey",
+          "status": "pass",
+          "seconds": 0.01
+        }
+      ]
+    },
+    {
+      "name": "folio/internal/auth",
+      "status": "pass",
+      "seconds": 3.985,
+      "tests": [
+        {
+          "name": "TestPasswordChangedButLogoutFailed",
+          "status": "pass",
+          "seconds": 1.17
+        },
+        {
+          "name": "TestRefreshRotates",
+          "status": "pass",
+          "seconds": 0.07
+        },
+        {
+          "name": "TestRefreshReuseRevokesAllSessions",
+          "status": "pass",
+          "seconds": 0.04
+        },
+        {
+          "name": "TestLogout",
+          "status": "pass",
+          "seconds": 0.07
+        },
+        {
+          "name": "TestLogoutAll",
+          "status": "pass",
+          "seconds": 0.17
+        },
+        {
+          "name": "TestSessionKeys",
+          "status": "pass",
+          "seconds": 0.08
+        },
+        {
+          "name": "TestLoginErrors",
+          "status": "pass",
+          "seconds": 0
+        },
+        {
+          "name": "TestRequireAuthWhenRedisDown",
+          "status": "pass",
+          "seconds": 0.47
+        },
+        {
+          "name": "TestVerifyAccessRejectsWhenRedisDown",
+          "status": "pass",
+          "seconds": 0.41
+        },
+        {
+          "name": "TestSignAndParse",
+          "status": "pass",
+          "seconds": 0.01
+        },
+        {
+          "name": "TestParseRejectsExpired",
+          "status": "pass",
+          "seconds": 0.04
+        },
+        {
+          "name": "TestParseRejectsWrongType",
+          "status": "pass",
+          "seconds": 0.07
+        },
+        {
+          "name": "TestParseRejectsTampered",
+          "status": "pass",
+          "seconds": 0.06
+        },
+        {
+          "name": "TestParseRejectsOtherKey",
+          "status": "pass",
+          "seconds": 0.07
+        },
+        {
+          "name": "TestParseRejectsAlgorithmConfusion",
+          "status": "pass",
+          "seconds": 0.03
+        }
+      ]
+    },
+    {
+      "name": "folio/internal/config",
+      "status": "skip",
+      "seconds": 0,
+      "tests": []
+    },
+    {
+      "name": "folio/internal/counter",
+      "status": "skip",
+      "seconds": 0,
+      "tests": []
+    },
+    {
+      "name": "folio/internal/esutil",
+      "status": "skip",
+      "seconds": 0,
+      "tests": []
+    },
+    {
+      "name": "folio/internal/feed",
+      "status": "pass",
+      "seconds": 5.138,
+      "tests": [
+        {
+          "name": "TestCursorRoundTrip",
+          "status": "pass",
+          "seconds": 0
+        },
+        {
+          "name": "TestDecodeCursorRejectsGarbage",
+          "status": "pass",
+          "seconds": 0
+        },
+        {
+          "name": "TestParseIDs",
+          "status": "pass",
+          "seconds": 0
+        },
+        {
+          "name": "TestTrashPaginationWithSameDeletionTime",
+          "status": "pass",
+          "seconds": 0.23
+        },
+        {
+          "name": "TestDraftBoxAndPublications",
+          "status": "pass",
+          "seconds": 0.28
+        },
+        {
+          "name": "TestMyPostsCursorUsesCreationTime",
+          "status": "pass",
+          "seconds": 0.29
+        },
+        {
+          "name": "TestMyFavoritesPagination",
+          "status": "pass",
+          "seconds": 0.35
+        },
+        {
+          "name": "TestPublicCatalogPagination",
+          "status": "pass",
+          "seconds": 0.29
+        },
+        {
+          "name": "TestAuthorPublicPostsPagination",
+          "status": "pass",
+          "seconds": 0.39
+        },
+        {
+          "name": "TestAuthorPublicPostsRoutes",
+          "status": "pass",
+          "seconds": 0.03
+        },
+        {
+          "name": "TestViewerStateNotShared",
+          "status": "pass",
+          "seconds": 0.08
+        },
+        {
+          "name": "TestDiscoverySkipsIncompleteDetails",
+          "status": "pass",
+          "seconds": 0.06
+        },
+        {
+          "name": "TestDiscoveryLateFillKeepsNewerDetail",
+          "status": "pass",
+          "seconds": 0.04
+        },
+        {
+          "name": "TestDiscoveryMissChecksVisibilityAndInvalidates",
+          "status": "pass",
+          "seconds": 1.05
+        },
+        {
+          "name": "TestHotCursorKeepsPreviousVersion",
+          "status": "pass",
+          "seconds": 0.32
+        },
+        {
+          "name": "TestPrivatePostRejectsInteractionsWhileDetailIsCached",
+          "status": "pass",
+          "seconds": 0.06
+        },
+        {
+          "name": "TestDiscoverySharesDetailCacheAndRefillsMiss",
+          "status": "pass",
+          "seconds": 0.09
+        },
+        {
+          "name": "TestRecentDeduplicatesAndChecksCurrentAccess",
+          "status": "pass",
+          "seconds": 0.27
+        },
+        {
+          "name": "TestRecentOnlyShowsPublishedPosts",
+          "status": "pass",
+          "seconds": 0.05
+        }
+      ]
+    },
+    {
+      "name": "folio/internal/httpx",
+      "status": "pass",
+      "seconds": 1.278,
+      "tests": [
+        {
+          "name": "TestRecoveryDoesNotDumpQuestionOrSecrets",
+          "status": "pass",
+          "seconds": 0.01
+        }
+      ]
+    },
+    {
+      "name": "folio/internal/idgen",
+      "status": "pass",
+      "seconds": 1.124,
+      "tests": [
+        {
+          "name": "TestUUIDv7StorageAndJSONUseDifferentRepresentations",
+          "status": "pass",
+          "seconds": 0
+        }
+      ]
+    },
+    {
+      "name": "folio/internal/infra",
+      "status": "pass",
+      "seconds": 1.145,
+      "tests": [
+        {
+          "name": "TestCommunitySchemaBeforeStartup",
+          "status": "pass",
+          "seconds": 0.01
+        },
+        {
+          "name": "TestElasticTransportDoesNotChangeGlobalDefaults",
+          "status": "pass",
+          "seconds": 0
+        }
+      ]
+    },
+    {
+      "name": "folio/internal/intent",
+      "status": "pass",
+      "seconds": 1.159,
+      "tests": [
+        {
+          "name": "TestEvidenceTopics",
+          "status": "pass",
+          "seconds": 0.03
+        },
+        {
+          "name": "TestRetrievalSeparatesActionsFromPlaceholderNames",
+          "status": "pass",
+          "seconds": 0
+        },
+        {
+          "name": "TestVocabularyMatchesScope",
+          "status": "pass",
+          "seconds": 0
+        },
+        {
+          "name": "TestEvidencePreservesCompoundDomainTerms",
+          "status": "pass",
+          "seconds": 0
+        },
+        {
+          "name": "TestConcepts",
+          "status": "pass",
+          "seconds": 0
+        },
+        {
+          "name": "TestDefinitions",
+          "status": "pass",
+          "seconds": 0
+        }
+      ]
+    },
+    {
+      "name": "folio/internal/interaction",
+      "status": "pass",
+      "seconds": 1.498,
+      "tests": [
+        {
+          "name": "TestInteractionState",
+          "status": "pass",
+          "seconds": 0.17
+        },
+        {
+          "name": "TestInteractionVisibility",
+          "status": "pass",
+          "seconds": 0.13
+        },
+        {
+          "name": "TestConcurrentLikes",
+          "status": "pass",
+          "seconds": 0.03
+        }
+      ]
+    },
+    {
+      "name": "folio/internal/messaging",
+      "status": "pass",
+      "seconds": 4.188,
+      "tests": [
+        {
+          "name": "TestPostMessageContract",
+          "status": "pass",
+          "seconds": 0
+        },
+        {
+          "name": "TestProcessRetriesTransientFailures",
+          "status": "pass",
+          "seconds": 0.61
+        },
+        {
+          "name": "TestMalformedWaitsForDLQConfirmation",
+          "status": "pass",
+          "seconds": 0.2
+        },
+        {
+          "name": "TestDLQFailurePreventsCommit",
+          "status": "pass",
+          "seconds": 0
+        },
+        {
+          "name": "TestLimitedAttempts",
+          "status": "pass",
+          "seconds": 0.6
+        },
+        {
+          "name": "TestProcessStopsRetryingOnShutdown",
+          "status": "pass",
+          "seconds": 0.3
+        },
+        {
+          "name": "TestBackoff",
+          "status": "pass",
+          "seconds": 0
+        },
+        {
+          "name": "TestCleanupExhaustionRequiresDLQ",
+          "status": "pass",
+          "seconds": 0.2
+        },
+        {
+          "name": "TestPublisherPreservesContractAndResendsUnconfirmed",
+          "status": "pass",
+          "seconds": 0.51
+        },
+        {
+          "name": "TestPublisherSkipsLockedMessagesAndReclaimsExpiredBatch",
+          "status": "pass",
+          "seconds": 0.19
+        },
+        {
+          "name": "TestCleanOutboxUsesConfiguredRetention",
+          "status": "pass",
+          "seconds": 0.15
+        },
+        {
+          "name": "TestDelayedCleanupDelivery",
+          "status": "pass",
+          "seconds": 0.28
+        }
+      ]
+    },
+    {
+      "name": "folio/internal/passage",
+      "status": "pass",
+      "seconds": 1.112,
+      "tests": [
+        {
+          "name": "TestSafetySeparatesNounsFromCommands",
+          "status": "pass",
+          "seconds": 0
+        },
+        {
+          "name": "TestRedaction",
+          "status": "pass",
+          "seconds": 0
+        },
+        {
+          "name": "TestHeadingsAndFencesKeepTheirOriginalLines",
+          "status": "pass",
+          "seconds": 0
+        },
+        {
+          "name": "TestBacktickFenceAndLongUnclosedSections",
+          "status": "pass",
+          "seconds": 0
+        }
+      ]
+    },
+    {
+      "name": "folio/internal/post",
+      "status": "pass",
+      "seconds": 7.06,
+      "tests": [
+        {
+          "name": "TestDetailWaiters",
+          "status": "pass",
+          "seconds": 0
+        },
+        {
+          "name": "TestContentCleanup",
+          "status": "pass",
+          "seconds": 0.27
+        },
+        {
+          "name": "TestCleanupProtectsSharedContentAndTrash",
+          "status": "pass",
+          "seconds": 0.19
+        },
+        {
+          "name": "TestConcurrentSavesCleanOnlyLosingFile",
+          "status": "pass",
+          "seconds": 0.09
+        },
+        {
+          "name": "TestCommunityModerationAndComments",
+          "status": "pass",
+          "seconds": 0.48
+        },
+        {
+          "name": "TestWaiterInvalidatedBeforeDetailSigning",
+          "status": "pass",
+          "seconds": 0.13
+        },
+        {
+          "name": "TestVersionedBodyReads",
+          "status": "pass",
+          "seconds": 0.3
+        },
+        {
+          "name": "TestPublishedImageReferences",
+          "status": "pass",
+          "seconds": 0
+        },
+        {
+          "name": "TestEditHTTP",
+          "status": "pass",
+          "seconds": 0.27
+        },
+        {
+          "name": "TestPublishEditAtomic",
+          "status": "pass",
+          "seconds": 0.28
+        },
+        {
+          "name": "TestPrivateObjects",
+          "status": "pass",
+          "seconds": 0.3
+        },
+        {
+          "name": "TestPostConflictMessages",
+          "status": "pass",
+          "seconds": 0
+        },
+        {
+          "name": "TestPresignUploadRateLimit",
+          "status": "pass",
+          "seconds": 0.13
+        },
+        {
+          "name": "TestDraftPublicationHandoff",
+          "status": "pass",
+          "seconds": 0.13
+        },
+        {
+          "name": "TestDeletedNewDraftCannotPublish",
+          "status": "pass",
+          "seconds": 0.13
+        },
+        {
+          "name": "TestPublishFlow",
+          "status": "pass",
+          "seconds": 0.15
+        },
+        {
+          "name": "TestSaveContentRejects",
+          "status": "pass",
+          "seconds": 0.09
+        },
+        {
+          "name": "TestDetailCache",
+          "status": "pass",
+          "seconds": 0.23
+        },
+        {
+          "name": "TestSaveDraftRollbackAfterUpload",
+          "status": "pass",
+          "seconds": 0.17
+        },
+        {
+          "name": "TestPublishChecksTitleAfterConcurrentEdit",
+          "status": "pass",
+          "seconds": 0.4
+        },
+        {
+          "name": "TestDeleteDuringPublish",
+          "status": "pass",
+          "seconds": 0.42
+        },
+        {
+          "name": "TestSaveContentDuringPublish",
+          "status": "pass",
+          "seconds": 0.42
+        },
+        {
+          "name": "TestDraftConcurrentUpdatesConflict",
+          "status": "pass",
+          "seconds": 0.42
+        },
+        {
+          "name": "TestTrashLifecycle",
+          "status": "pass",
+          "seconds": 0.35
+        },
+        {
+          "name": "TestRestoreKeepsVisibilityAtDeletion",
+          "status": "pass",
+          "seconds": 0.16
+        },
+        {
+          "name": "TestExpiredTrashCannotReturn",
+          "status": "pass",
+          "seconds": 0.16
+        },
+        {
+          "name": "TestPublishAndDiscardCompete",
+          "status": "pass",
+          "seconds": 0.14
+        }
+      ]
+    },
+    {
+      "name": "folio/internal/postpack",
+      "status": "pass",
+      "seconds": 1.13,
+      "tests": [
+        {
+          "name": "TestPackBindsContentToPost",
+          "status": "pass",
+          "seconds": 0
+        },
+        {
+          "name": "TestInvalidPackRange",
+          "status": "pass",
+          "seconds": 0
+        }
+      ]
+    },
+    {
+      "name": "folio/internal/ratelimit",
+      "status": "pass",
+      "seconds": 1.74,
+      "tests": [
+        {
+          "name": "TestTokenBucket",
+          "status": "pass",
+          "seconds": 0.61
+        }
+      ]
+    },
+    {
+      "name": "folio/internal/relation",
+      "status": "pass",
+      "seconds": 1.367,
+      "tests": [
+        {
+          "name": "TestFollowIsIdempotent",
+          "status": "pass",
+          "seconds": 0.05
+        },
+        {
+          "name": "TestListPagination",
+          "status": "pass",
+          "seconds": 0.12
+        },
+        {
+          "name": "TestStatus",
+          "status": "pass",
+          "seconds": 0.03
+        }
+      ]
+    },
+    {
+      "name": "folio/internal/safelog",
+      "status": "pass",
+      "seconds": 1.12,
+      "tests": [
+        {
+          "name": "TestLogDoesNotIncludeRequestOrProviderDetails",
+          "status": "pass",
+          "seconds": 0.01
+        }
+      ]
+    },
+    {
+      "name": "folio/internal/search",
+      "status": "pass",
+      "seconds": 9.296,
+      "tests": [
+        {
+          "name": "TestFusionWithIncompleteVectors",
+          "status": "pass",
+          "seconds": 0
+        },
+        {
+          "name": "TestOnlyRetrievePublicBody",
+          "status": "pass",
+          "seconds": 0
+        },
+        {
+          "name": "TestBilingualExpansion",
+          "status": "pass",
+          "seconds": 0
+        },
+        {
+          "name": "TestLocalTitleRerank",
+          "status": "pass",
+          "seconds": 0.01
+        },
+        {
+          "name": "TestUnavailableTitleServiceKeepsLexical",
+          "status": "pass",
+          "seconds": 0
+        },
+        {
+          "name": "TestLongFirstPageKeepsFreshHighlightedHits",
+          "status": "pass",
+          "seconds": 0
+        },
+        {
+          "name": "TestPageBoundRetainsEveryBoostedRevision",
+          "status": "pass",
+          "seconds": 0
+        },
+        {
+          "name": "TestFrequentHintsSurviveOneOffQueries",
+          "status": "pass",
+          "seconds": 0
+        },
+        {
+          "name": "TestHotHighlightSurvivesButStillRechecks",
+          "status": "pass",
+          "seconds": 0.09
+        },
+        {
+          "name": "TestWarmPageTracksRefreshAndVisibility",
+          "status": "pass",
+          "seconds": 0.28
+        },
+        {
+          "name": "TestRepeatKeywordRevalidatesEveryTimeAndIsolatesTags",
+          "status": "pass",
+          "seconds": 0
+        },
+        {
+          "name": "TestStaleHighlightsAlwaysRecomputed",
+          "status": "pass",
+          "seconds": 0.02
+        },
+        {
+          "name": "TestProbeFailureNeverReturnsEarlierContent",
+          "status": "pass",
+          "seconds": 0
+        },
+        {
+          "name": "TestNoReuseOfUnverifiableOrOversizedPages",
+          "status": "pass",
+          "seconds": 0.01
+        },
+        {
+          "name": "TestHighlightCacheExpiryAndCapacity",
+          "status": "pass",
+          "seconds": 0.05
+        },
+        {
+          "name": "TestConcurrentHighlightReuse",
+          "status": "pass",
+          "seconds": 0
+        },
+        {
+          "name": "TestMissingBodyIsIsolatedAndRepairable",
+          "status": "pass",
+          "seconds": 0.09
+        },
+        {
+          "name": "TestSearchRankingFilterAndRemoval",
+          "status": "pass",
+          "seconds": 0.22
+        },
+        {
+          "name": "TestSearchLikesAffectCardsNotRanking",
+          "status": "pass",
+          "seconds": 0.17
+        },
+        {
+          "name": "TestKeywordSearchReusesOnlyMatchingDetails",
+          "status": "pass",
+          "seconds": 0.18
+        },
+        {
+          "name": "TestSearchHidesPreviousRevision",
+          "status": "pass",
+          "seconds": 0.12
+        },
+        {
+          "name": "TestSearchPagination",
+          "status": "pass",
+          "seconds": 0.91
+        },
+        {
+          "name": "TestTagBrowsePagination",
+          "status": "pass",
+          "seconds": 1
+        },
+        {
+          "name": "TestSuggestFailsClosedWithoutMySQL",
+          "status": "pass",
+          "seconds": 0.1
+        },
+        {
+          "name": "TestSuggestRechecksAllCandidatesAgainstPrimary",
+          "status": "pass",
+          "seconds": 0.21
+        },
+        {
+          "name": "TestSuggest",
+          "status": "pass",
+          "seconds": 0.09
+        },
+        {
+          "name": "TestSuggestLongTitleAndStalePrefix",
+          "status": "pass",
+          "seconds": 0.09
+        },
+        {
+          "name": "TestLatestPaginationAndRefresh",
+          "status": "pass",
+          "seconds": 0.86
+        },
+        {
+          "name": "TestActiveTags",
+          "status": "pass",
+          "seconds": 0.46
+        },
+        {
+          "name": "TestOnlyCurrentPublicTags",
+          "status": "pass",
+          "seconds": 0.17
+        },
+        {
+          "name": "TestCursorRoundTrip",
+          "status": "pass",
+          "seconds": 0
+        },
+        {
+          "name": "TestLatestCursorRoundTrip",
+          "status": "pass",
+          "seconds": 0
+        },
+        {
+          "name": "TestDecodeCursorRejectsGarbage",
+          "status": "pass",
+          "seconds": 0
+        },
+        {
+          "name": "TestSearchQuery",
+          "status": "pass",
+          "seconds": 0
+        },
+        {
+          "name": "TestTechnicalAnchorBoost",
+          "status": "pass",
+          "seconds": 0
+        },
+        {
+          "name": "TestSuggestionFullTitleAndAuthorization",
+          "status": "pass",
+          "seconds": 0
+        },
+        {
+          "name": "TestRankedPageRechecksPublishedRevisions",
+          "status": "pass",
+          "seconds": 0.91
+        },
+        {
+          "name": "TestBoundedFirstPageMatchesFullRanking",
+          "status": "pass",
+          "seconds": 1.82
+        },
+        {
+          "name": "TestStaleIndexCannotRestoreWithdrawnBody",
+          "status": "pass",
+          "seconds": 0.19
+        },
+        {
+          "name": "TestPairedRequestsReuseOnlyTheSameKeywordPage",
+          "status": "pass",
+          "seconds": 0
+        },
+        {
+          "name": "TestCancelLastSearchWaiterStopsElasticsearch",
+          "status": "pass",
+          "seconds": 0
+        },
+        {
+          "name": "TestRetrievalRejectsStaleBatchAndTagMismatch",
+          "status": "pass",
+          "seconds": 0
+        },
+        {
+          "name": "TestConcurrentListJoinsOnlyWhileInFlight",
+          "status": "pass",
+          "seconds": 0
+        }
+      ]
+    },
+    {
+      "name": "folio/internal/semantic",
+      "status": "pass",
+      "seconds": 1.168,
+      "tests": [
+        {
+          "name": "TestEmbeddingIsLocalSanitizedAndBounded",
+          "status": "pass",
+          "seconds": 0.02
+        },
+        {
+          "name": "TestVectorRejectsCorruptData",
+          "status": "pass",
+          "seconds": 0
+        },
+        {
+          "name": "TestScoreReuseKeysIncludeWordsAndOrder",
+          "status": "pass",
+          "seconds": 0
+        },
+        {
+          "name": "TestRankingFailuresNeverPersist",
+          "status": "pass",
+          "seconds": 0
+        },
+        {
+          "name": "TestTitlesAreLocalAndBounded",
+          "status": "pass",
+          "seconds": 0
+        },
+        {
+          "name": "TestRelatedAndRank",
+          "status": "pass",
+          "seconds": 0
+        }
+      ]
+    },
+    {
+      "name": "folio/internal/user",
+      "status": "pass",
+      "seconds": 16.265,
+      "tests": [
+        {
+          "name": "TestNormalizeEmail",
+          "status": "pass",
+          "seconds": 0
+        },
+        {
+          "name": "TestEmailLength",
+          "status": "pass",
+          "seconds": 0
+        },
+        {
+          "name": "TestRejectMobileAccount",
+          "status": "pass",
+          "seconds": 0
+        },
+        {
+          "name": "TestCodeDeliveryIsExplicitAndLocalOnly",
+          "status": "pass",
+          "seconds": 0.01
+        },
+        {
+          "name": "TestSaveCodeCooldown",
+          "status": "pass",
+          "seconds": 0
+        },
+        {
+          "name": "TestVerifyCode",
+          "status": "pass",
+          "seconds": 0.01
+        },
+        {
+          "name": "TestVerifyCodeAttemptsExceeded",
+          "status": "pass",
+          "seconds": 0.01
+        },
+        {
+          "name": "TestRegisterAndLogin",
+          "status": "pass",
+          "seconds": 1.4
+        },
+        {
+          "name": "TestLoginLockedAfterFailures",
+          "status": "pass",
+          "seconds": 2.77
+        },
+        {
+          "name": "TestLoginSuccessResetsAttempts",
+          "status": "pass",
+          "seconds": 2.77
+        },
+        {
+          "name": "TestLoginUnknownAccountNotCounted",
+          "status": "pass",
+          "seconds": 0.01
+        },
+        {
+          "name": "TestChangePassword",
+          "status": "pass",
+          "seconds": 3.44
+        },
+        {
+          "name": "TestChangePasswordSharesLoginAttempts",
+          "status": "pass",
+          "seconds": 3.36
+        },
+        {
+          "name": "TestUpdateProfileConcurrentKeepsBothFields",
+          "status": "pass",
+          "seconds": 1.27
+        },
+        {
+          "name": "TestRegisterRejectsPasswordOverBcryptLimit",
+          "status": "pass",
+          "seconds": 0
+        },
+        {
+          "name": "TestChangePasswordRejectsPasswordOverBcryptLimit",
+          "status": "pass",
+          "seconds": 0
+        }
+      ]
+    },
+    {
+      "name": "folio/scripts/assessment/probes",
+      "status": "pass",
+      "seconds": 1.114,
+      "tests": [
+        {
+          "name": "TestRuntimeCounterexamples",
+          "status": "pass",
+          "seconds": 0
+        }
+      ]
+    },
+    {
+      "name": "folio/scripts/assessment/trace",
+      "status": "pass",
+      "seconds": 1.119,
+      "tests": [
+        {
+          "name": "TestHeaderIsPerRequestAndTracksPool",
+          "status": "pass",
+          "seconds": 0
+        },
+        {
+          "name": "TestNoSideEffectsOnUnobservedRoute",
+          "status": "pass",
+          "seconds": 0
+        }
+      ]
+    },
+    {
+      "name": "folio/scripts/relevance/observations",
+      "status": "skip",
+      "seconds": 0,
+      "tests": []
+    },
+    {
+      "name": "folio/scripts/scale/bench",
+      "status": "pass",
+      "seconds": 1.144,
+      "tests": [
+        {
+          "name": "TestTimingsKeepErrorsAndEmptyResponses",
+          "status": "pass",
+          "seconds": 0
+        },
+        {
+          "name": "TestResultValidation",
+          "status": "pass",
+          "seconds": 0
+        },
+        {
+          "name": "TestChineseSearchCases",
+          "status": "pass",
+          "seconds": 0
+        }
+      ]
+    },
+    {
+      "name": "folio/scripts/scale/loader",
+      "status": "pass",
+      "seconds": 1.185,
+      "tests": [
+        {
+          "name": "TestCheckArchive",
+          "status": "pass",
+          "seconds": 0
+        },
+        {
+          "name": "TestBlogArticleIsNotAnAnswerOrPublicLicense",
+          "status": "pass",
+          "seconds": 0
+        },
+        {
+          "name": "TestBlogInputRecheckedBeforeFirstWrite",
+          "status": "pass",
+          "seconds": 0
+        },
+        {
+          "name": "TestBlogProjectIsIsolated",
+          "status": "pass",
+          "seconds": 0
+        },
+        {
+          "name": "TestBlogPermanentPermalink",
+          "status": "pass",
+          "seconds": 0
+        },
+        {
+          "name": "TestLiteralTildeCannotHideAttribution",
+          "status": "pass",
+          "seconds": 0
+        },
+        {
+          "name": "TestSpreadSamples",
+          "status": "pass",
+          "seconds": 0
+        },
+        {
+          "name": "TestRankAndMissing",
+          "status": "pass",
+          "seconds": 0
+        },
+        {
+          "name": "TestPostUsesRealTextAndAttribution",
+          "status": "pass",
+          "seconds": 0
+        },
+        {
+          "name": "TestRejectInvalidInput",
+          "status": "pass",
+          "seconds": 0
+        },
+        {
+          "name": "TestRejectWrongTarget",
+          "status": "pass",
+          "seconds": 0
+        },
+        {
+          "name": "TestDedupAndLimit",
+          "status": "pass",
+          "seconds": 0
+        },
+        {
+          "name": "TestBulkItemFailure",
+          "status": "pass",
+          "seconds": 0
+        }
+      ]
+    },
+    {
+      "name": "folio/scripts/tech-community",
+      "status": "pass",
+      "seconds": 1.1320000000000001,
+      "tests": [
+        {
+          "name": "TestFreshGoExamples",
+          "status": "pass",
+          "seconds": 0
+        },
+        {
+          "name": "TestGoExamples",
+          "status": "pass",
+          "seconds": 0.01
+        }
+      ]
+    }
+  ]
+}

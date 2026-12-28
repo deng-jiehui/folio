@@ -9,6 +9,21 @@ from release import build_archive, inventory, snapshot, version
 
 
 class ReleaseTests(unittest.TestCase):
+    def test_local_retrieval_fingerprint(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            target = root / "scripts/tech-community"
+            target.mkdir(parents=True)
+            for name in ("title_server.py", "multilingual.py", "test_multilingual.py"):
+                (target / name).touch()
+            self.assertEqual(
+                sorted(version(root)["files"]),
+                [
+                    "scripts/tech-community/multilingual.py",
+                    "scripts/tech-community/title_server.py",
+                ],
+            )
+
     def test_manuals_publish_markdown_and_relative_images(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
@@ -49,9 +64,7 @@ class ReleaseTests(unittest.TestCase):
             for name in ("run.ps1", "sources.jsonl", "fetch.py"):
                 (tools / name).write_text("test", encoding="utf-8")
             (root / "tmp/scale-01/ready").mkdir(parents=True)
-            (root / "tmp/scale-01/ready/001.jsonl").write_text(
-                "body", encoding="utf-8"
-            )
+            (root / "tmp/scale-01/ready/001.jsonl").write_text("body", encoding="utf-8")
             self.assertEqual(
                 sorted(version(root)["files"]),
                 [

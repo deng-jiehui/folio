@@ -1,0 +1,1 @@
+{"inputs":{"program":"384f8532f6cc8895d0277ef562d73a10e1c107bd6393cf0c9937b86db371bbb1","shell":"1d965c7ee7373a09a65eea160871296263799c9cbdcbb33ea07d48422aa1d00d","image":"sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64"},"results":{"go":["3","6 2","blocked","9 true","0 false"],"grep":["1:a.b","2:za.b","1:a.b"]}}

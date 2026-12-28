@@ -73,6 +73,10 @@ type Source struct {
 type evidence struct {
 	Source
 	score                        int
+	archive                      bool
+	blog                         bool
+	bundle                       int
+	subject                      string
 	raw                          string
 	matches                      map[string]bool
 	technical, required, present int
